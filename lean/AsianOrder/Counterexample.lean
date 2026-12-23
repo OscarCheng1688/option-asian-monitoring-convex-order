@@ -50,7 +50,7 @@ theorem cex_hyps :
   · intro r j; norm_num [cexP]
   · intro r; norm_num [cexP, Fintype.sum_bool]
   · intro r x
-    simp only [cexP, cexΦ, Fintype.sum_bool, cond_true, cond_false]
+    simp only [cexP, cexΦ, Fintype.sum_bool, Bool.cond_true, Bool.cond_false]
     split_ifs <;> ring
   · intro r; simp only [cexμ]; split_ifs <;> norm_num
   · intro r; simp only [cexν]; split_ifs <;> norm_num

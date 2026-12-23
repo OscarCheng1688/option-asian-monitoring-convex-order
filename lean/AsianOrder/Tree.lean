@@ -138,7 +138,7 @@ theorem key_estimate (N : ℕ) (hp : ∀ r j, 0 ≤ p r j)
   | zero =>
     intro _ a b x
     apply le_of_eq
-    simp only [V, D, Finset.sum_range_one]
+    simp only [V, D, zero_add, Finset.sum_range_succ, Finset.sum_range_zero]
     ring
   | succ r ih =>
     intro hr a b x
@@ -270,9 +270,9 @@ theorem example_hyps :
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro r j; cases j <;> norm_num [p]
   · intro r; norm_num [p, Fintype.sum_bool]
-  · intro r x; simp only [p, Φ, Fintype.sum_bool, cond_true, cond_false]; ring
+  · intro r x; simp only [p, Φ, Fintype.sum_bool, Bool.cond_true, Bool.cond_false]; ring
   · intro r j x y hxy
-    cases j <;> simp only [Φ, cond_true, cond_false] <;> linarith
+    cases j <;> simp only [Φ, Bool.cond_true, Bool.cond_false] <;> linarith
   · intro r; simp only [μ]; split_ifs <;> norm_num
   · intro r; simp only [ν]; split_ifs <;> norm_num
   · intro r hr
