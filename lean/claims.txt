@@ -36,3 +36,7 @@ C12  AsianOrder.tree_hr_cx_le_gen
 C12  AsianOrder.key_hr_gen
 C12  AsianOrder.V_flat
 C12  AsianOrder.hr_gen_example_weights
+C12  AsianOrder.hr_necessity_core
+C12  AsianOrder.nec_payoff
+C12  AsianOrder.exists_mul_eq
+C12  AsianOrder.hr_necessity_example
