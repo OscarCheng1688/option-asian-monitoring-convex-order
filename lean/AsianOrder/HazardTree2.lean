@@ -1,4 +1,5 @@
 import AsianOrder.HazardTree
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # Theorem 3.5 (C12), sufficiency, with condition (iii) in cross-multiplied form
@@ -98,24 +99,41 @@ theorem key_hr_gen (N : ℕ) (hp : ∀ r j, 0 ≤ p r j) (hp1 : ∀ r, ∑ j, p 
           rw [hS]
           ring
         · have hM0 : V p Φ μ ν (fun A _ => g A * (A - (a + P μ (r + 1) * x))) (r + 1) a b x = 0 := by
-            rw [M_succ p Φ μ ν g r a b x]
-            simp only [V_flat p Φ μ ν hp1 _ r hz, ← h0, zero_mul, add_zero, sub_self, mul_zero,
-              zero_add, Finset.sum_const_zero]
+            first
+            | (rw [M_succ p Φ μ ν g r a b x]
+               simp only [V_flat p Φ μ ν hp1 _ r hz, ← h0, zero_mul, add_zero, sub_self, mul_zero,
+                 zero_add, Finset.sum_const_zero]
+               done)
+            | (rw [M_succ p Φ μ ν g r a b x]
+               apply Finset.sum_eq_zero
+               intro j _
+               rw [V_flat p Φ μ ν hp1
+                   (fun A => g A * (A - ((a + μ (r + 1) * x) + P μ r * Φ (r + 1) x j))) r hz,
+                 V_flat p Φ μ ν hp1 g r hz, ← h0]
+               ring)
           rw [hM0, mul_zero, mul_zero]
       · have hne : P μ r ≠ 0 := ne_of_gt hpos
-        have e : D μ ν r / P μ r * P μ r = D μ ν r := by field_simp
+        have e : D μ ν r / P μ r * P μ r = D μ ν r := by
+          first
+          | exact div_mul_cancel₀ _ hne
+          | rw [div_mul_eq_mul_div, mul_div_assoc, div_self hne, mul_one]
+          | field_simp
         refine ⟨D μ ν r / P μ r, ?_, ?_, ?_⟩
         · intro i hi
           have h1 : D μ ν r / P μ r * P μ i * P μ r = D μ ν r * P μ i := by
             rw [mul_right_comm, e]
-          apply le_of_mul_le_mul_right _ hpos
-          rw [h1]
-          exact hiii i r hi hrlt
+          have h2 : D μ ν r / P μ r * P μ i * P μ r ≤ D μ ν i * P μ r := by
+            rw [h1]; exact hiii i r hi hrlt
+          first
+          | exact le_of_mul_le_mul_right h2 hpos
+          | nlinarith [h2, hpos]
         · rw [← mul_assoc, e]
         · apply mul_le_mul_of_nonneg_right _ hMnn
-          apply le_of_mul_le_mul_right _ hpos
-          rw [e]
-          exact hκ r (Nat.lt_succ_self r)
+          have h2 : κ * P μ r ≤ D μ ν r / P μ r * P μ r := by
+            rw [e]; exact hκ r (Nat.lt_succ_self r)
+          first
+          | exact le_of_mul_le_mul_right h2 hpos
+          | nlinarith [h2, hpos]
     have hIH := ih hrN κ' hcond
     have hstep : ∀ j ∈ (Finset.univ : Finset ι),
         p (r + 1) j * ((b + ν (r + 1) * x - (a + μ (r + 1) * x) + D μ ν r * Φ (r + 1) x j)
@@ -141,7 +159,8 @@ theorem key_hr_gen (N : ℕ) (hp : ∀ r j, 0 ≤ p r j) (hp1 : ∀ r, ∑ j, p 
           + κ' * ∑ j, p (r + 1) j * V p Φ μ ν
               (fun A _ => g A * (A - ((a + μ (r + 1) * x) + P μ r * Φ (r + 1) x j))) r
               (a + μ (r + 1) * x) (b + ν (r + 1) * x) (Φ (r + 1) x j) := by
-      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      rw [Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
+        ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro j _
       rw [hDsucc]
@@ -152,8 +171,7 @@ theorem key_hr_gen (N : ℕ) (hp : ∀ r j, 0 ≤ p r j) (hp1 : ∀ r, ∑ j, p 
               (a + μ (r + 1) * x) (b + ν (r + 1) * x) (Φ (r + 1) x j)
           + P μ r * ∑ j, p (r + 1) j * ((Φ (r + 1) x j - x) *
             V p Φ μ ν (fun A _ => g A) r (a + μ (r + 1) * x) (b + ν (r + 1) * x) (Φ (r + 1) x j)) := by
-      rw [M_succ p Φ μ ν g r a b x]
-      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      rw [M_succ p Φ μ ν g r a b x, Finset.mul_sum, ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro j _
       ring
