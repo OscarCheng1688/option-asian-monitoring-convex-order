@@ -743,7 +743,8 @@ Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{t
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
-C6 (rest), C7--C12 & --- & paper only\\
+Theorem~\ref{thm:hr} (C12) & \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & ingredients only, see (x)\\
+C6 (rest), C7--C11 & --- & paper only\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -812,6 +813,17 @@ This is the computation in the proof of Corollary~\ref{cor:grids}(a) for right e
 satisfying the hypotheses of (i), $R_{N/q_1}\cx R_{N/q_2}$, tested on $f$ with a nondecreasing
 subgradient. The statement about $L$, parts (b) and (c), and the continuous-time setting are not
 formalized.
+\item[(x)] \emph{Theorem~\ref{thm:hr}: ingredients only.} \lean{scale\_step} is the scaling
+lemma~\eqref{eq:scale} for a finitely supported conditional law: if $q_j\ge0$ and
+$\sum_jq_jv_j=0$ (the conditional law of the suffix $V$ given $\mathcal F_{j-1}$, at a node where
+$W=w$), and $f$ has a nondecreasing subgradient, then $\sum_jq_jf(w+\lambda v_j)\le\sum_jq_jf(w+\lambda'v_j)$
+for $0\le\lambda\le\lambda'$. Its proof is the Chebyshev-type argument of Lemma~\ref{lem:cheb} rather
+than conditional Jensen. \lean{uniform\_tail\_ratio} is the inequality
+$\frac{n+2-k}{n+1}\cdot\frac{n+1-l}n\le\frac{n+2-l}{n+1}\cdot\frac{n+1-k}n$ for real $k\le l$ and
+$n>0$ used in Remark~\ref{rem:hr}(c). \lean{scale\_step\_example} shows that the hypotheses of
+\lean{scale\_step} are satisfiable and that its inequality can be strict. The assembly of these
+steps into Theorem~\ref{thm:hr} (the interpolation $Z_0,\dots,Z_m$ and the integration over
+$\mathcal F_{j-1}$) and the necessity part are not formalized.
 \end{enumerate}
 
 \section{Numerical illustration}
