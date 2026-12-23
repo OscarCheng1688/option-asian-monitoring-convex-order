@@ -38,8 +38,8 @@ spaced grids on $[0,T]$ we get the following. Right-endpoint averages decrease i
 under refinement by an integer factor, but not in general when $n>m$ and $m\nmid n$. Every left-endpoint average
 lies below the continuous average, which lies below every right-endpoint average. Calls and puts on
 the $n$-date average differ from those on the continuous average by at most $c_0/n$, where $c_0$ is
-the at-the-money European call price. The order $1/n$ cannot be improved. The finite-tree version
-of the main theorem and the counterexample are formalized in Lean~4 with Mathlib.
+the at-the-money European call price. The order $1/n$ cannot be improved. The finite-tree versions
+of the main theorem and of the characterization, and the counterexample, are formalized in Lean~4 with Mathlib.
 \end{abstract}
 
 \maketitle
@@ -105,7 +105,7 @@ $2.37$ for every $n$).
 statements of Theorem~\ref{thm:sandwich} and Corollary~\ref{cor:rate} hold in increasing convex
 order.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
-Theorem~\ref{thm:main}, Theorem~\ref{thm:char} and Proposition~\ref{prop:cex} are formalized in
+Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, and of Proposition~\ref{prop:cex} are formalized in
 Lean~4 (Section~\ref{sec:lean}).
 \end{itemize}
 
@@ -185,7 +185,7 @@ $\E[h(X)(X-m)]=\E[(h(X)-h(m))(X-m)]+h(m)\E[X-m]\ge0$.
 \end{proof}
 
 \begin{lemma}[Monotone representation]\label{lem:repr}
-Let $S\in\mathcal M$ with kernels $Q_k$ and let $F_{k,x}(y)=Q_k(x,(-\infty,y])$. Define
+Let $S\in\mathcal M$ with kernels $Q_k$, and let\\ $F_{k,x}(y)=Q_k(x,(-\infty,y])$. Define
 \[\Psi_k(x,u)=\inf\{y\in\R:F_{k,x}(y)\ge u\},\qquad x\in\R,\ u\in(0,1).\]
 Then:
 \begin{enumerate}
@@ -558,7 +558,7 @@ Lemma~\ref{lem:abel} (C1) & \lean{abel\_identity} & full\\
 Lemma~\ref{lem:cheb} (C2) & \lean{chebyshev\_step} & finitely supported laws\\
 Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{tree\_call\_le}, \lean{key\_estimate}, \lean{call\_subgrad}, \lean{call\_g\_mono}, \lean{example\_hyps} & finite trees, see (i)--(iv)\\
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
-Theorem~\ref{thm:char} (C4) & \lean{tree\_necessity} (with \lean{tree\_cx\_le}) & finite trees, see (viii)\\
+Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 C6--C10 & --- & paper only\\
 \bottomrule
 \end{tabular}
@@ -597,13 +597,27 @@ the conclusion fails. The values $1/16$ and $0$ are computed exactly.
 hypotheses of \lean{tree\_cx\_le} hold.
 \item[(vii)] Not formalized: Lemmas~\ref{lem:repr}, \ref{lem:lip}, the measure-theoretic versions of
 Theorems~\ref{thm:main} and~\ref{thm:char}, and all of Section~4 (continuous time and grids).
-\item[(viii)] \emph{Necessity.} \lean{tree\_necessity} shows: if $D_k<0$ for some $k<N$, consider the
-tree with $S_0=0$, a single fair $\pm1$ step (arriving at the date with $k$ remaining steps) and
-all other steps deterministic. Its $(p,\Phi)$ satisfy all hypotheses of \lean{tree\_cx\_le} on
-$(p,\Phi)$, and $\E|A_\nu|<\E|A_\mu|$. This is weaker than Theorem~\ref{thm:char}: the witness starts
-at $0$, not at a given $s_0>0$, and is additive rather than one of the multiplicative models of
-Theorem~\ref{thm:char}(ii). The equal-mass part of (ii)$\Rightarrow$(iii) (constant chain) is not
-formalized.
+\item[(viii)] \emph{Characterization.} \lean{tree\_characterization} is the finite-tree form of
+(ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}. Let $s_0>0$ and $\mu,\nu\ge0$. The following
+are equivalent:
+(a) consider every tree in which the step arriving at the date with $r$ remaining steps multiplies the
+price by $R_r(\mathrm{true})$ or $R_r(\mathrm{false})$, each with probability $\frac12$, where both
+returns are positive and have mean $1$; in each such tree started at $s_0$,
+$\E f(A_\mu)\le\E f(A_\nu)$ for every $f$ with a nondecreasing subgradient;
+(b) $D_N=0$ and $D_k\ge0$ for $k<N$.
+There are three differences from the paper.
+\begin{itemize}
+\item The probabilities in (ii) are fixed to $\frac12$. This makes the Lean necessity direction stronger
+and its sufficiency direction weaker; sufficiency for general finite trees is \lean{tree\_cx\_le}.
+\item Convex functions are represented as in (iii).
+\item The witnesses take $\theta=\frac12$ in the proof of Theorem~\ref{thm:char}. If $D_N\ne0$, the
+declaration \lean{tree\_necessity\_mass} uses the constant tree and $f=\pm\mathrm{id}$. If $D_k<0$, the
+declaration \lean{tree\_necessity\_pos} uses a single step with returns $\frac32,\frac12$ and
+$f(x)=|x-T_\mu(0)s_0|$.
+\end{itemize}
+Statement (i) of Theorem~\ref{thm:char} (all of $\mathcal M$) rests on the measure-theoretic
+Theorem~\ref{thm:main} and is not formalized. \lean{tree\_necessity} is an earlier and weaker variant:
+it starts at $S_0=0$ and uses an additive $\pm1$ step.
 \end{enumerate}
 
 \section{Numerical illustration}
