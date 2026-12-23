@@ -1,7 +1,7 @@
 import AsianOrder.Tree
 
 /-!
-# Monotonicity cannot be dropped (paper: Proposition 3.4, C5)
+# Monotonicity cannot be dropped (paper: Proposition 3.3, C5)
 
 A four-step martingale tree in the framework of `AsianOrder.Tree` that satisfies every
 hypothesis of `tree_call_le` except the monotonicity of `x ↦ Φ r x j`, and for which the

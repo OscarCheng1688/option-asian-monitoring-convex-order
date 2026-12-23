@@ -4,8 +4,12 @@ import AsianOrder.Tree
 # Necessity of the tail condition (paper: Theorem 3.2, C4, finite-tree version)
 
 If the tail-sum condition of `tree_cx_le` is violated at some date, i.e. `D μ ν k < 0` for some
-`k < N` (in the paper: `T_μ(N - k) > T_ν(N - k)` with `N - k ≥ 1`), then there is a tree in the
-class of `tree_cx_le` in which `E |A_ν| < E |A_μ|`. Since `|·|` is convex, `A_μ ≤cx A_ν` fails.
+`k < N` (in the paper: `T_μ(N - k) > T_ν(N - k)` with `N - k ≥ 1`), then there is a tree whose
+`(p, Φ)` satisfy all hypotheses of `tree_cx_le` on `(p, Φ)` (the weight hypothesis fails by
+assumption), started at `S₀ = 0`, in which `E |A_ν| < E |A_μ|`. Since `|·|` is convex,
+`A_μ ≤cx A_ν` fails. This is weaker than Theorem 3.2 of the paper in two respects: the witness
+starts at `0` (not at a given `s₀ > 0`) and uses an additive step, and the equal-total-mass part
+of the necessity is not formalized.
 
 The tree: `S₀ = 0`, a single fair `± 1` step (the step arriving at the date with `k` remaining
 steps), all other steps deterministic. This is an independent-increment tree (Example 2.2(b) of the
@@ -73,9 +77,9 @@ theorem V_above (F : ℝ → ℝ → ℝ) (k : ℕ) (hΦ : ∀ r, k + 1 < r → 
         rw [hΦ (r + 1) (by omega) 0 j, ih h]
       rw [Finset.sum_congr rfl (fun j _ => e j), ← Finset.sum_mul, hp1, one_mul]
 
-/-- **C4 (finite-tree version).** If `D μ ν k < 0` for some `k < N`, a tree satisfying all
-hypotheses of `tree_cx_le` (fair coin, maps `x ↦ x` or `x ↦ x ± 1`, monotone and
-mean-preserving) has `E |A_ν| < E |A_μ|`. -/
+/-- **C4 (finite-tree version, tail part).** If `D μ ν k < 0` for some `k < N`, a tree whose
+`(p, Φ)` satisfy all hypotheses of `tree_cx_le` on `(p, Φ)` (fair coin, maps `x ↦ x` or
+`x ↦ x ± 1`, monotone and mean-preserving), started at `0`, has `E |A_ν| < E |A_μ|`. -/
 theorem tree_necessity (N k : ℕ) (hk : k < N) (hμ : ∀ r, 0 ≤ μ r) (hν : ∀ r, 0 ≤ ν r)
     (hD : D μ ν k < 0) :
     let p : ℕ → Bool → ℝ := fun _ _ => 1 / 2

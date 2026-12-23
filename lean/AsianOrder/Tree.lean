@@ -29,8 +29,10 @@ The weights are `μ r, ν r ≥ 0` (weight of the date with `r` remaining steps)
 dates with `r, r-1, …, 0` remaining steps, given that the price at the date with `r` remaining
 steps is `x`. Hence `V F N 0 0 S₀ = E[F(A_μ, A_ν)]`; in particular
 `V (fun a _ => f a) N 0 0 S₀ = E f(A_μ)` and `V (fun _ b => f b) N 0 0 S₀ = E f(A_ν)`.
-This recursion *is* the expectation in the product-noise tree (tower property), and we take it
-as the definition.
+When `∑ j, p r j = 1` for every `r`, this recursion *is* the expectation in the product-noise
+tree (tower property), and we take it as the definition. The normalisation `∑ j, p r j = 1` is
+not needed as a hypothesis of the theorems below (they hold for any nonnegative `p`), but only
+under it is `V` an expectation.
 
 ## Hypothesis on the weights
 

@@ -9,7 +9,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Positivity
 
 /-!
-# Two elementary lemmas (paper: Lemma 2.1 = C1, Lemma 2.2 = C2)
+# Two elementary lemmas (paper: Lemma 2.3 = C1, Lemma 2.4 = C2)
 
 * `abel_identity` (C1): for weights `μ` and prices `S` on the dates `0, …, N`,
   `∑_{i=0}^{N} μ_i S_i = (∑_{i=0}^{N} μ_i) S_0 + ∑_{k=0}^{N-1} (∑_{i=k+1}^{N} μ_i) (S_{k+1} - S_k)`.

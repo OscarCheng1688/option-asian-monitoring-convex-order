@@ -96,7 +96,8 @@ $\mathcal M$ violates the comparison), and $L_n\cx R_m$ for all $n,m$.
 for all $n,m\ge1$.
 \item Corollary~\ref{cor:rate} (C8): $0\le\E(R_n-K)^+-\E(A-K)^+\le c_0/n$ and
 $0\le\E(A-K)^+-\E(L_n-K)^+\le c_0/n$ for all strikes $K$, where $c_0=\E(S_T-S_0)^+$.
-The same bounds hold for puts. Proposition~\ref{prop:bach} (C9) shows in the Bachelier model
+The same bounds hold for puts. Proposition~\ref{prop:sharpc} (C11) shows that the constant $c_0/n$
+cannot be lowered uniformly over the class, for any fixed $n$. Proposition~\ref{prop:bach} (C9) shows in the Bachelier model
 that the order $1/n$ is optimal; at the money, $c_0$ exceeds the true first-order constant
 by the factor $4/\sqrt3$ asymptotically as $n\to\infty$ (and by a factor between $4/\sqrt3$ and
 $2.37$ for every $n$).
@@ -157,7 +158,7 @@ centred (e.g.\ the Bachelier model with time-dependent volatility).
 (d) \emph{Two-point local volatility.} $S_k=S_{k-1}+\sigma_k(S_{k-1})\varepsilon_k$ with
 $\sigma_k\ge0$ Borel and $\varepsilon_k=\pm1$ fair coins, independent. Here
 $Q_k(x,\cdot)=\frac12(\delta_{x-\sigma_k(x)}+\delta_{x+\sigma_k(x)})$, and (iii) holds if and
-only if $x\mapsto x-\sigma_k(x)$ and $x\mapsto x+\sigma_k(x)$ are both nondecreasing, i.e.\
+only if (for this kernel, defined at every $x$) $x\mapsto x-\sigma_k(x)$ and $x\mapsto x+\sigma_k(x)$ are both nondecreasing, i.e.\
 $|\sigma_k(x)-\sigma_k(x')|\le|x-x'|$. (The two quantile functions are ordered iff the lower
 and the upper points are ordered.) The chain of Proposition~\ref{prop:cex} below is of this form
 with $\sigma_3=4\cdot\mathbf 1_{(-\infty,10)}$, which is not $1$-Lipschitz.
@@ -325,11 +326,23 @@ and $n\big(\E(R_n-s_0)^+-\E(A-s_0)^+\big)\to\frac{\sqrt3}{4}\,c_0$ as $n\to\inft
 $c_0=\sigma\sqrt T/\sqrt{2\pi}$.
 \end{proposition}
 
+\begin{proposition}[The constant $c_0$ is best possible; C11]\label{prop:sharpc}
+For every $n\ge1$, $s_0>0$ and $\varepsilon\in(0,1)$, there is a Black--Scholes model with
+deterministic volatility (so $(\mathcal M_c)$ holds) with $c_0>0$ and
+\[
+\E(R_n-s_0)^+-\E(A-s_0)^+\ge(1-\varepsilon)\frac{c_0}n,\qquad
+\E(A-s_0)^+-\E(L_n-s_0)^+\ge(1-\varepsilon)\frac{c_0}n .
+\]
+Hence the constant $1$ in front of $c_0/n$ in Corollary~\ref{cor:rate} cannot be lowered uniformly
+over models satisfying $(\mathcal M_c)$, for any fixed $n$.
+\end{proposition}
+
+
 \begin{corollary}[Deterministic interest rate; C10]\label{cor:rate-r}
 Let $r\ge0$ and let $S=(S_t)_{t\in[0,T]}$ be c\`adl\`ag with $S_0=s_0\ge0$. Suppose that the
 discounted price $\tilde S_t=e^{-rt}S_t$ is a martingale (with respect to its natural filtration)
 satisfying $(\mathcal M_c)$. Define $R_n$, $L_n$ and $A$ as above, from the undiscounted prices $S$.
-Then $L_n\icx A\icx R_m$ for all $n,m\ge1$, and for every $K\in\R$ and $n\ge1$
+Then $A$ is integrable, $L_n\icx A\icx R_m$ for all $n,m\ge1$, and for every $K\in\R$ and $n\ge1$
 \[
 0\le\E(R_n-K)^+-\E(A-K)^+\le\frac{c_r}n,\qquad 0\le\E(A-K)^+-\E(L_n-K)^+\le\frac{c_r}n,
 \qquad c_r=\E(S_T-s_0)^+ .
@@ -471,9 +484,27 @@ $(K-x)^+=(x-K)^+-(x-K)$ and $\E R_n=\E A=\E L_n=s_0$: each difference of put exp
 the corresponding difference of call expectations, e.g.\
 $\E(K-R_n)^+-\E(K-A)^+=\E(R_n-K)^+-\E(A-K)^+$. \qed
 
+\subsection{Proof of Proposition~\ref{prop:sharpc}}
+Let $0<\delta\le\varepsilon T/(4n)$ (so $\delta<T/n$), and let $S$ be the Black--Scholes model with
+volatility $\mathbf 1_{(T-\delta,T]}(t)$:
+$S_t=s_0\exp(W_t-W_{T-\delta}-\frac12(t-T+\delta))$ for $t>T-\delta$ and $S_t=s_0$ otherwise. Then
+$c_0=\E(S_T-s_0)^+>0$. All monitoring times of $R_n$ except $T$ are at most $(n-1)T/n<T-\delta$, so
+$R_n=s_0+(S_T-s_0)/n$ and $\E(R_n-s_0)^+=c_0/n$. Since $S_t-s_0=\E[S_T-s_0\mid\mathcal F_t]$,
+Jensen gives $\E|S_t-s_0|\le\E|S_T-s_0|=2c_0$. Since $S_t=s_0$ for $t\le T-\delta$, we get
+\[
+\E(A-s_0)^+\le\E|A-s_0|\le\frac1T\int_{T-\delta}^T\E|S_t-s_0|\,dt\le\frac{2\delta c_0}T\le\frac{\varepsilon c_0}{2n} .
+\]
+This proves the first inequality. For the second, use the volatility $\mathbf 1_{(0,\delta]}$ instead:
+$S_t=S_T$ for $t\ge\delta$. All monitoring times of $L_n$ except $0$ are $\ge T/n>\delta$, so
+$L_n=s_0+(1-\frac1n)(S_T-s_0)$ and $\E(L_n-s_0)^+=(1-\frac1n)c_0$. Also
+$A-s_0=(S_T-s_0)-\frac1T\int_0^\delta(S_T-S_t)\,dt$, and
+$\E|S_T-S_t|\le\E|S_T-s_0|+\E|S_t-s_0|\le4c_0$, so $\E(A-s_0)^+\ge c_0-\frac{4\delta c_0}T$. Hence
+$\E(A-s_0)^+-\E(L_n-s_0)^+\ge\frac{c_0}n-\frac{4\delta c_0}T\ge(1-\varepsilon)\frac{c_0}{n}$.
+\qed
+
 \subsection{Proof of Corollary~\ref{cor:rate-r}}
 Write $e(u)=e^{ru}$, a nondecreasing function. Fix $n,m$ and $J\ge1$, and let $M=nmJ$ and $t_l=lT/M$.
-On this grid, $R_n,L_n,R_{nJ},L_{nJ},R_m$ and $L_{mJ}$ are weighted averages of
+On this grid, $R_n,L_n,R_{nJ},R_m$ and $L_{mJ}$ are weighted averages of
 $\tilde S_{t_0},\dots,\tilde S_{t_M}$ with nonnegative weights: a monitoring date $t$ carries weight
 $e(t)$ times its weight in the undiscounted average. For a grid of mesh $h=T/q$ ($q\mid M$), the
 right-endpoint average puts weight $\frac1qe(ih)$ on $ih$ ($1\le i\le q$) and the left-endpoint
@@ -493,7 +524,7 @@ T_{L}(l)\le\frac1T\int_{t_l}^Te(u)\,du\le T_{R}(l)
 for any left-endpoint average $L$ and any right-endpoint average $R$ whose dates lie on the grid. By
 Theorem~\ref{thm:main}(b), applied to the chain $(\tilde S_{t_l})_l$ (in $\mathcal M$ by
 $(\mathcal M_c)$, with $\tilde S_0=s_0\ge0$), $L_n\icx R_{nJ}$ and $L_{mJ}\icx R_m$. As in the proof
-of Theorem~\ref{thm:sandwich}, $\E|R_{nJ}-A|\to0$ and $\E|L_{mJ}-A|\to0$ as $J\to\infty$. Indeed,
+of Theorem~\ref{thm:sandwich}, $A$ is integrable ($\E|A|\le e(T)\E|\tilde S_T|$), $\E|R_{nJ}-A|\to0$ and $\E|L_{mJ}-A|\to0$ as $J\to\infty$. Indeed,
 $S_t=e(t)\tilde S_t$ is right-continuous, $\{S_u:u\le T\}$ is uniformly integrable because
 $|S_u|\le e(T)\E[|\tilde S_T|\mid\mathcal F_u]$, and $R_q-L_q=(S_T-s_0)/q$. For nondecreasing convex
 Lipschitz $f$ we obtain $\E f(L_n)\le\E f(A)\le\E f(R_m)$, and Lemma~\ref{lem:lip} gives
@@ -544,8 +575,9 @@ This covers Example~\ref{ex:M}(a),(b) with finitely supported returns or increme
 tree). It does not cover general chains in $\mathcal M$, nor kernels that are martingale kernels
 only on the reachable states.
 \item[(ii)] \emph{Expectations} are defined by backward recursion (\lean{V}); dates are indexed by
-the number $r$ of remaining steps. \lean{V F N 0 0 s0} is
-$\E F(A_\mu,A_\nu)$. The recursion is the tower property in the product-noise tree; in Lean it is
+the number $r$ of remaining steps. When $\sum_jp_r(j)=1$, \lean{V F N 0 0 s0} is
+$\E F(A_\mu,A_\nu)$. The theorems do not need this normalisation as a hypothesis (they hold for
+every $p\ge0$); \lean{example\_hyps} includes it. The recursion is the tower property in the product-noise tree; in Lean it is
 the definition, not a theorem about a measure space.
 \item[(iii)] \emph{Payoffs.} \lean{tree\_cx\_le} is stated for every $f$ that admits a
 nondecreasing $g$ with $f(x)+g(x)(y-x)\le f(y)$. Every convex $f$ on $\R$ has one (its right
@@ -565,12 +597,13 @@ the conclusion fails. The values $1/16$ and $0$ are computed exactly.
 hypotheses of \lean{tree\_cx\_le} hold.
 \item[(vii)] Not formalized: Lemmas~\ref{lem:repr}, \ref{lem:lip}, the measure-theoretic versions of
 Theorems~\ref{thm:main} and~\ref{thm:char}, and all of Section~4 (continuous time and grids).
-\item[(viii)] \emph{Necessity.} \lean{tree\_necessity} shows: if $D_k<0$ for some $k<N$, then the
+\item[(viii)] \emph{Necessity.} \lean{tree\_necessity} shows: if $D_k<0$ for some $k<N$, consider the
 tree with $S_0=0$, a single fair $\pm1$ step (arriving at the date with $k$ remaining steps) and
-all other steps deterministic satisfies every hypothesis of \lean{tree\_cx\_le}, and
-$\E|A_\nu|<\E|A_\mu|$. This is the additive analogue of the multiplicative two-point model used in
-the proof of Theorem~\ref{thm:char}. The equal-mass part of (ii)$\Rightarrow$(iii) (constant chain)
-is not formalized.
+all other steps deterministic. Its $(p,\Phi)$ satisfy all hypotheses of \lean{tree\_cx\_le} on
+$(p,\Phi)$, and $\E|A_\nu|<\E|A_\mu|$. This is weaker than Theorem~\ref{thm:char}: the witness starts
+at $0$, not at a given $s_0>0$, and is additive rather than one of the multiplicative models of
+Theorem~\ref{thm:char}(ii). The equal-mass part of (ii)$\Rightarrow$(iii) (constant chain) is not
+formalized.
 \end{enumerate}
 
 \section{Numerical illustration}
