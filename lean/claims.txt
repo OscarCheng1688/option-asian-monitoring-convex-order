@@ -1,0 +1,16 @@
+# root: AsianOrder
+# 每行：ClaimID  完整声明名
+C1  AsianOrder.abel_identity
+C2  AsianOrder.chebyshev_step
+C3  AsianOrder.tree_cx_le
+C3  AsianOrder.tree_icx_le
+C3  AsianOrder.tree_call_le
+C3  AsianOrder.call_subgrad
+C3  AsianOrder.call_g_mono
+C3  AsianOrder.key_estimate
+C3  AsianOrder.example_hyps
+C5  AsianOrder.cex_hyps
+C5  AsianOrder.cex_not_monotone
+C5  AsianOrder.cex_fine_value
+C5  AsianOrder.cex_coarse_value
+C5  AsianOrder.cex_call_reversed
