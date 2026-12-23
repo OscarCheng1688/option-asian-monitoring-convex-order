@@ -69,6 +69,7 @@ The build link points to the last CI run in which the Lean code changed.
 * `lean/` — Lean 4 project (`AsianOrder/Basic.lean`, `Tree.lean`, `Counterexample.lean`, `Necessity.lean`, `NecessityPos.lean`, `Characterization.lean`, `Grid.lean`),
   `claims.txt` lists the formalized declarations
 * `numerics/crr_check.py` — exact enumeration in a synthetic CRR tree (consistency check only)
+* `numerics/hr_check.py` — random synthetic martingale trees for Theorem 3.5 (consistency check only)
 
 ## Reproducing the Lean build
 
