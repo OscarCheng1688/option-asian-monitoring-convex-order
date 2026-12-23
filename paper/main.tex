@@ -149,7 +149,7 @@ Corollary~\ref{cor:rate} hold in increasing convex order.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
 Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, of
 Proposition~\ref{prop:cex}, of the statement $R_n\cx R_m$ ($m\mid n$) in Corollary~\ref{cor:grids}(a), and of
-(iii)$\Rightarrow$(i) in Theorem~\ref{thm:hr} (in ratio form) are formalized in Lean~4 (Section~\ref{sec:lean}).
+(iii)$\Rightarrow$(i) in Theorem~\ref{thm:hr} are formalized in Lean~4 (Section~\ref{sec:lean}).
 \end{itemize}
 
 The proof of Theorem~\ref{thm:main} is short. By convexity,
@@ -743,7 +743,7 @@ Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{t
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
-Theorem~\ref{thm:hr} (C12) & \lean{tree\_hr\_cx\_le}, \lean{key\_hr}, \lean{M\_nonneg}, \lean{V\_id}, \lean{hr\_example\_weights}, \lean{hr\_example\_tree}, \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & (iii)$\Rightarrow$(i) in finite trees, ratio form; see (x)\\
+Theorem~\ref{thm:hr} (C12) & \lean{tree\_hr\_cx\_le\_gen}, \lean{key\_hr\_gen}, \lean{V\_flat}, \lean{hr\_gen\_example\_weights}, \lean{tree\_hr\_cx\_le}, \lean{key\_hr}, \lean{M\_nonneg}, \lean{V\_id}, \lean{hr\_example\_weights}, \lean{hr\_example\_tree}, \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & (iii)$\Rightarrow$(i) in finite trees; see (x)\\
 C6 (rest), C7--C11 & --- & paper only\\
 \bottomrule
 \end{tabular}
@@ -830,8 +830,14 @@ conditional mean). \lean{hr\_example\_weights} and \lean{hr\_example\_tree} show
 satisfiable ($N=2$, $\mu$ the average of the dates $1,2$, $\nu$ the last date, fair $\pm1$ steps).
 \lean{scale\_step} is the scaling lemma~\eqref{eq:scale} for a finitely supported conditional law,
 \lean{uniform\_tail\_ratio} is the inequality behind Remark~\ref{rem:hr}(c), and
-\lean{scale\_step\_example} shows that \lean{scale\_step} can be strict. The necessity part
-(ii)$\Rightarrow$(iii) is not formalized.
+\lean{scale\_step\_example} shows that \lean{scale\_step} can be strict. \lean{tree\_hr\_cx\_le\_gen} removes the ratio form: it assumes $\mu\ge0$ and (iii) itself in the
+remaining-steps indexing, namely $D_rP_\mu(i)\le D_iP_\mu(r)$ for $i<r<N$ (the pairs of dates
+$1\le k<l$), $D_i\ge0$ for $i<N$ (the pairs $(0,l)$ when the total mass is positive) and $D_N=0$.
+Zero tails of $\mu$ are allowed (\lean{V\_flat}: if $\mu$ vanishes on the remaining dates,
+$A_\mu$ is already known). Its induction \lean{key\_hr\_gen} uses the coefficient
+$\kappa'=D_r/P_\mu(r)$ when $P_\mu(r)>0$ and $\kappa'=0$ otherwise.
+\lean{hr\_gen\_example\_weights} gives weights with $P_\mu(0)=0<P_\nu(0)$ that satisfy the hypotheses.
+The necessity part (ii)$\Rightarrow$(iii) is not formalized.
 \end{enumerate}
 
 \section{Numerical illustration}
