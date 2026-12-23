@@ -42,7 +42,7 @@ Asian prices?
 
 | Claim | Complete proof in paper | Lean | Last passing build | Review |
 |---|---|---|---|---|
-| C1 Abel summation (Lemma 2.3) | yes | formalized (finite sums; exact statement) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51435648333) | reviewed (latest: f8f0bf6): no errors found |
+| C1 Abel summation (Lemma 2.3) | yes | formalized (finite sums; exact statement) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51436471320) | reviewed (latest: f8f0bf6): no errors found |
 | C2 Chebyshev step (Lemma 2.4) | yes | formalized (finitely supported laws) | same | reviewed (latest: f8f0bf6): no errors found |
 | C3 Sufficiency theorem (Theorem 3.1; part (a) known, BPR 2012 Thm 5.2) | yes | formalized (finite trees): finite random-map trees; general case paper only | same | reviewed (latest: f8f0bf6): no errors found |
 | C4 Characterization (Theorem 3.2) | yes | formalized (finite trees): (ii)⇔(iii) for fair-coin two-point multiplicative trees (`tree_characterization`); statement (i) paper only | same | reviewed (latest: f8f0bf6): no errors found |
@@ -51,7 +51,7 @@ Asian prices?
 | C7 Sandwich (Theorem 4.2) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
 | C8 Explicit rate c_0/n (Corollary 4.3) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
 | C9 Optimality of 1/n (Proposition 4.4) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
-| C12 All martingales: hazard rate order (Theorem 3.5) | yes | partial: sufficiency (iii)⇒(i) formalized in finite trees without monotonicity (`tree_hr_cx_le_gen`); necessity: only the two-increment core formalized (`hr_necessity_core`), reduction paper only; Remark 3.6(c) weights checked for all n (`unif_weights_hr`, `tree_unif_growing_cx`) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51435648333) | reviewed (0d5fc30 to f8f0bf6): paper proof checked, no errors found; Lean faithful to the restricted finite-tree model; later commits not yet reviewed |
+| C12 All martingales: hazard rate order (Theorem 3.5) | yes | partial: sufficiency (iii)⇒(i) formalized in finite trees without monotonicity (`tree_hr_cx_le_gen`); necessity: equal masses and case k = 0 via C4's `tree_necessity_mass`/`tree_necessity_pos`; for k ≥ 1 only the two-increment core (`hr_necessity_core`), reduction paper only; Remark 3.6(c) weights checked for all n (`unif_weights_hr`, `tree_unif_growing_cx`) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51436471320) | reviewed (0d5fc30 to f8f0bf6): paper proof checked, no errors found; Lean faithful to the restricted finite-tree model; later commits not yet reviewed |
 | C10 Interest rate and dividend yield, r ≥ q (Corollary 4.6) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
 | C11 Constant c_0/n best possible (Proposition 4.5) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
 

@@ -865,7 +865,11 @@ $h>0$, $K$, $u>0$ and $q\in(0,1)$ with $(1-q)u-q=0$ such that, for the law of $(
 $\E(bX+b'Y-K)^+=0<\E(aX+a'Y-K)^+$, written as explicit three-term sums (\lean{nec\_payoff}).
 The choice of $h$ and $K$ is a particular instance of the choice in the proof.
 \lean{hr\_necessity\_example} instantiates it. The reduction from the chain to $(X,Y)$ (Abel
-summation, positivity, membership in class (ii)) and the case $k=0$ are not formalized.
+summation, positivity, membership in class (ii)) is not formalized. The equal-mass part and the
+case $k=0$ are reduced in the proof to Theorem~\ref{thm:char}; in the finite trees they are covered by
+\lean{tree\_necessity\_mass} and \lean{tree\_necessity\_pos} of (viii) (for $\mu,\nu\ge0$, equal masses and
+$T_\mu(l)>T_\nu(l)$ with $l\ge1$, i.e.\ $D_{N-l}<0$), whose trees have positive states and martingale
+kernels with two atoms, so they belong to class (ii) of Theorem~\ref{thm:hr}.
 \end{enumerate}
 
 \section{Numerical illustration}
