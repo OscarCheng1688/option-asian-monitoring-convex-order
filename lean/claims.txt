@@ -18,3 +18,4 @@ C5  AsianOrder.cex_call_reversed
 C4  AsianOrder.V_above_gen
 C4  AsianOrder.tree_necessity_mass
 C4  AsianOrder.tree_necessity_pos
+C4  AsianOrder.tree_characterization
