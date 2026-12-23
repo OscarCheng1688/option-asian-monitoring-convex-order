@@ -19,3 +19,7 @@ C4  AsianOrder.V_above_gen
 C4  AsianOrder.tree_necessity_mass
 C4  AsianOrder.tree_necessity_pos
 C4  AsianOrder.tree_characterization
+C6  AsianOrder.gridR_partial
+C6  AsianOrder.gridR_total
+C6  AsianOrder.gridR_tail
+C6  AsianOrder.tree_grid_cx_le

@@ -4,3 +4,4 @@ import AsianOrder.Counterexample
 import AsianOrder.Necessity
 import AsianOrder.NecessityPos
 import AsianOrder.Characterization
+import AsianOrder.Grid
