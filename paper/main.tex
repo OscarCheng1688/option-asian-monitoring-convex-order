@@ -151,7 +151,8 @@ yield $q$ such that $r\ge q$, the call statements of Theorem~\ref{thm:sandwich} 
 Corollary~\ref{cor:rate} hold in increasing convex order.
 \item Corollary~\ref{cor:float} (C13): for independent returns, floating-strike Asian calls and
 puts are ordered in the \emph{reverse} direction: more weight on early dates (larger head sums)
-gives larger prices, and $F(R_m)\le F(R_n)\le F(L_n)\le F(L_m)$ for $m\mid n$. The reduction to
+gives larger prices, and $F(R_m)\le F(R_n)\le F(L_n)\le F(L_m)$ for $m\mid n$; the head-sum condition
+is also necessary within this model class. The reduction to
 Theorem~\ref{thm:main}(a) is the change of num\'eraire and time reversal of~\cite{EP05}.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
 Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, of
@@ -487,8 +488,8 @@ These are not functions of $A_\mu$ alone, but for independent returns a change o
 num\'eraire and a time reversal reduce them to Theorem~\ref{thm:main}(a).
 
 \begin{corollary}[Floating strike; C13]\label{cor:float}
-(a) Let $s_0>0$ and $S_k=s_0R_1\cdots R_k$ ($0\le k\le N$), where $R_1,\dots,R_N$ are independent,
-$R_k>0$ a.s.\ and $\E R_k=1$. Let $\mu,\nu\in[0,\infty)^{N+1}$ with $H_\mu(N)=H_\nu(N)$ and
+(a) Let $s_0>0$ and $S_k=s_0\rho_1\cdots\rho_k$ ($0\le k\le N$), where the returns $\rho_1,\dots,\rho_N$ are
+independent, $\rho_k>0$ a.s.\ and $\E\rho_k=1$ (so $S$ is a martingale as in Section~\ref{sec:setting}). Let $\mu,\nu\in[0,\infty)^{N+1}$ with $H_\mu(N)=H_\nu(N)$ and
 $H_\mu(k)\le H_\nu(k)$ for $0\le k\le N-1$. Then for every convex $g:\R\to\R$
 \[\E\bigl[S_N\,g(A_\mu/S_N)\bigr]\le\E\bigl[S_N\,g(A_\nu/S_N)\bigr]\quad\text{in }(-\infty,\infty].\]
 In particular, for every $\lambda\in\R$,
@@ -497,21 +498,25 @@ $\E(S_N-\lambda A_\mu)^+\le\E(S_N-\lambda A_\nu)^+$ and $\E(\lambda A_\mu-S_N)^+
 (b) Let $S_t=s_0Z_t$ ($t\in[0,T]$) with $s_0>0$, $Z_0=1$, $Z>0$, such that for all
 $0=t_0<t_1<\dots<t_N\le T$ the ratios $Z_{t_k}/Z_{t_{k-1}}$ ($1\le k\le N$) are independent with mean~$1$
 (Black--Scholes with deterministic volatility, exponential L\'evy martingales). Fix $\lambda\in\R$ and
-let $F(X)$ denote either $\E(S_T-\lambda X)^+$ or $\E(\lambda X-S_T)^+$. With $R_n,L_n$ as above,
-for all $n,m\ge1$:
+let $F(X)$ denote either $\E(S_T-\lambda X)^+$ or $\E(\lambda X-S_T)^+$. With the grid averages
+$R_n,L_n$ of Section~\ref{sec:grids} (no assumption $(\mathcal M_c)$ is needed here), for all $n,m\ge1$:
 \begin{enumerate}
 \item[(i)] if $m\mid n$ then $F(R_m)\le F(R_n)\le F(L_n)\le F(L_m)$;
 \item[(ii)] $F(R_m)\le F(L_n)$.
 \end{enumerate}
+(c) Conversely, let $s_0>0$ and $\mu,\nu\in[0,\infty)^{N+1}$. If both inequalities
+$\E(S_N-\lambda A_\mu)^+\le\E(S_N-\lambda A_\nu)^+$ and $\E(\lambda A_\mu-S_N)^+\le\E(\lambda A_\nu-S_N)^+$
+hold for every $\lambda\in\R$ and every $S$ as in (a) in which each $\rho_k$ takes at most two values, then
+$H_\mu(N)=H_\nu(N)$ and $H_\mu(k)\le H_\nu(k)$ for $0\le k\le N-1$.
 \end{corollary}
 
 So for floating strikes the direction is the reverse of Theorem~\ref{thm:main}: moving averaging
 weight to \emph{earlier} dates (larger head sums) increases both floating-strike prices, and
-refining a right-endpoint grid increases them. The reduction in the proof (share measure, time
+refining a right-endpoint grid increases them, while refining a left-endpoint grid decreases them. The reduction in the proof (share measure, time
 reversal) is the argument of~\cite[Theorem~3.1]{EP05}, which proves the equivalence of
 floating- and fixed-strike Asian options for exponential L\'evy processes; we use it only for
 independent returns in discrete time, where it is elementary. We have not found the ordering in
-(a) or (b) stated in~\cite{EP05}. Necessity of the head-sum condition is not addressed here.
+(a) or (b) stated in~\cite{EP05}. Part (c) shows that the head-sum condition is also necessary within the model class of (a).
 
 \section{Proofs}\label{sec:proofs}
 
@@ -758,11 +763,11 @@ $L_n\icx A\icx R_m$. The upper bounds follow as in Corollary~\ref{cor:rate}: $R_
 and $(x-K)^+-(y-K)^+\le(x-y)^+$. \qed
 
 \subsection{Proof of Corollary~\ref{cor:float}}
-(a) \emph{Share measure.} $D=S_N/s_0=R_1\cdots R_N>0$ has $\E D=1$ by independence. Let
-$d\hat{\mathbb P}=D\,d\mathbb P$. Since $D$ is a product of functions of the independent $R_k$, each
-with mean one, under $\hat{\mathbb P}$ the $R_k$ are independent and $R_k$ has law
-$r\,\mathbb P(R_k\in dr)$; hence $\hat\E[1/R_k]=\E[R_k\cdot R_k^{-1}]=1$.
-\emph{Time reversal.} Put $V_j=1/R_{N-j+1}$ and $Y_j=S_{N-j}/S_N=V_1\cdots V_j$ ($0\le j\le N$),
+(a) \emph{Share measure.} $D=S_N/s_0=\rho_1\cdots\rho_N>0$ has $\E D=1$ by independence. Let
+$d\hat{\mathbb P}=D\,d\mathbb P$. Since $D$ is a product of functions of the independent $\rho_k$, each
+with mean one, under $\hat{\mathbb P}$ the $\rho_k$ are independent and $\rho_k$ has law
+$r\,\mathbb P(\rho_k\in dr)$; hence $\hat\E[1/\rho_k]=\int r\cdot r^{-1}\,\mathbb P(\rho_k\in dr)=1$.
+\emph{Time reversal.} Put $V_j=1/\rho_{N-j+1}$ and $Y_j=S_{N-j}/S_N=V_1\cdots V_j$ ($0\le j\le N$),
 so $Y_0=1$. Under $\hat{\mathbb P}$ the $V_j$ are independent, positive, with mean one, so $Y$ is a
 martingale in class $\mathcal M$ by Example~\ref{ex:M}(a). With $\tilde\mu_j=\mu_{N-j}$,
 \[A_\mu/S_N=\sum_{i=0}^N\mu_iY_{N-i}=\sum_{j=0}^N\tilde\mu_jY_j=A_{\tilde\mu}(Y),\qquad
@@ -787,7 +792,20 @@ $(k+1)/n=l/m+(r+1)/n\le l/m+p/n=(l+1)/m$. So (a) gives the three inequalities.
 (ii) Use the grid $t_j=jT/(nm)$, $N=nm$. For $0\le k\le nm-1$,
 $H_{R_m}(k)=\lfloor k/n\rfloor/m$ and $H_{L_n}(k)=(\lfloor k/m\rfloor+1)/n$, and
 $n\lfloor k/n\rfloor\le k<m(\lfloor k/m\rfloor+1)$ gives $H_{R_m}(k)\le H_{L_n}(k)$; both totals are $1$.
-\qed
+
+(c) \emph{Equal totals.} The constant chain ($\rho_k\equiv1$, $S\equiv s_0$) is allowed. Write
+$a=H_\mu(N)$, $b=H_\nu(N)$; then $A_\mu=s_0a$, $A_\nu=s_0b$. The put inequality with $\lambda\to\infty$
+(divide by $\lambda$) gives $a\le b$. If $b>0$, the call inequality with $\lambda=1/b$ gives
+$(1-a/b)^+\le0$, so $a\ge b$; if $b=0$ then $a\le b$ gives $a=0$. Hence $a=b=:\tau$.
+\emph{Head sums.} Suppose $H_\mu(i)>H_\nu(i)$ for some $0\le i\le N-1$; then $\tau\ge H_\mu(i)>0$. Fix
+$\theta\in(0,1)$, let $\rho_{i+1}$ take the values $1/(1+\theta)$ and $1/(1-\theta)$ with probabilities
+$(1+\theta)/2$ and $(1-\theta)/2$ (so $\E\rho_{i+1}=1$), and $\rho_j\equiv1$ for $j\ne i+1$. Then
+$S_j=s_0$ for $j\le i$ and $S_j=s_0\rho_{i+1}=S_N$ for $j\ge i+1$, so
+$A_\mu=s_0H_\mu(i)+(\tau-H_\mu(i))S_N$. With $\lambda=1/\tau$,
+\[(\lambda A_\mu-S_N)^+=\frac{s_0H_\mu(i)}{\tau}(1-\rho_{i+1})^+,\qquad
+\E(1-\rho_{i+1})^+=\frac{1+\theta}2\Bigl(1-\frac1{1+\theta}\Bigr)=\frac\theta2,\]
+so $\E(\lambda A_\mu-S_N)^+=s_0H_\mu(i)\theta/(2\tau)>s_0H_\nu(i)\theta/(2\tau)=\E(\lambda A_\nu-S_N)^+$, a
+contradiction. \qed
 
 \subsection{Proof of Proposition~\ref{prop:bach}}
 Write $\Delta_k=W_{kT/n}-W_{(k-1)T/n}$. Lemma~\ref{lem:abel} gives
@@ -975,8 +993,8 @@ comparison theorems for one-dimensional SDEs. We have not verified the needed hy
 $(3+\sqrt3)/2$ times the true error, and $4/\sqrt3$ times asymptotically (Proposition~\ref{prop:bach}). A sharp
 constant for general strikes and models is not addressed.
 \item Floating-strike Asian payoffs $(S_T-\lambda A)^+$ are not functions of $A$ alone. They are
-covered only for independent returns (Corollary~\ref{cor:float}), and only the sufficiency direction;
-whether the head-sum condition is necessary, and what holds beyond independent returns, is open here.
+covered only for independent returns (Corollary~\ref{cor:float}); what holds beyond independent
+returns (e.g.\ an analogue of Theorem~\ref{thm:hr}) is open here.
 \end{enumerate}
 
 \begin{thebibliography}{99}

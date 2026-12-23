@@ -41,7 +41,8 @@ Asian prices?
   calls `E(S_N − λA_μ)^+` and puts `E(λA_μ − S_N)^+` increase when weight moves to *earlier* dates
   (head sums `H_μ(k) = Σ_{i≤k} μ_i` larger, equal totals); on equally spaced grids
   `F(R_m) ≤ F(R_n) ≤ F(L_n) ≤ F(L_m)` for `m | n`. The reduction (change of numéraire and time
-  reversal) is that of Eberlein–Papapantoleon (2005); only sufficiency is proved.
+  reversal) is that of Eberlein–Papapantoleon (2005). Within this model class the head-sum condition
+  is also necessary.
 
 ## Status
 
