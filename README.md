@@ -33,7 +33,7 @@ Asian prices?
 
 | Claim | Complete proof in paper | Lean | Last passing build | Review |
 |---|---|---|---|---|
-| C1 Abel summation (Lemma 2.3) | yes | formalized | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51392931334) | not yet reviewed |
+| C1 Abel summation (Lemma 2.3) | yes | formalized | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51396144119) | not yet reviewed |
 | C2 Chebyshev step (Lemma 2.4) | yes | formalized (finitely supported laws) | same | not yet reviewed |
 | C3 Main theorem (Theorem 3.1) | yes | formalized for finite random-map trees; general case paper only | same | not yet reviewed |
 | C4 Characterization (Theorem 3.2) | yes | partial: tail part of necessity for finite trees (additive ±1 step from S₀ = 0) | same | not yet reviewed |
