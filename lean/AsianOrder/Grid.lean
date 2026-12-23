@@ -1,5 +1,4 @@
 import AsianOrder.Tree
-import Mathlib.Data.Nat.Defs
 
 /-!
 # Equally spaced right-endpoint grids (paper: Corollary 4.1(a), C6, finite-tree version)
@@ -75,7 +74,7 @@ theorem gridR_tail (N q₁ q₂ : ℕ) (hq₁ : 0 < q₁) (hq : q₁ ∣ q₂) (
     have hlt : r < q₂ * (r / q₂ + 1) := Nat.lt_mul_div_succ r hq₂
     obtain ⟨c, hc⟩ := Nat.dvd_trans hq (Nat.dvd_mul_right q₂ (r / q₂ + 1))
     have hlt' : r < q₁ * c := by rw [← hc]; exact hlt
-    have hdiv : r / q₁ < c := Nat.div_lt_of_lt_mul hlt'
+    have hdiv : r / q₁ < c := (Nat.div_lt_iff_lt_mul hq₁).mpr (by rw [Nat.mul_comm]; exact hlt')
     have hnat : q₁ * (r / q₁ + 1) ≤ q₂ * (r / q₂ + 1) := by
       rw [hc]
       exact Nat.mul_le_mul le_rfl (by omega)
