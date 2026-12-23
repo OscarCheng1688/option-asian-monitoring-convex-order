@@ -334,11 +334,13 @@ and condition~(i) of \cite[Theorem~5.2]{BPR12} cannot simply be dropped.
 Let $\mu,\nu\in[0,\infty)^{N+1}$ and $s_0>0$. The following are equivalent:
 \begin{enumerate}
 \item[(i)] $A_\mu\cx A_\nu$ for every integrable martingale $S$ with $S_0=s_0$ (Section~\ref{sec:setting});
-\item[(ii)] $A_\mu\cx A_\nu$ for every finite-state Markov chain $S$ with $S_0=s_0$, values in
-$(0,\infty)$, and martingale kernels each of which has at most two support points;
+\item[(ii)] $A_\mu\cx A_\nu$ for every finite-state process $S$ with $S_0=s_0$ and values in
+$(0,\infty)$ that satisfies (i) and (ii) of Definition~\ref{def:M} with kernels $Q_k(x,\cdot)$
+having at most two support points for every $x\in\R$;
 \item[(iii)] $T_\mu(0)=T_\nu(0)$ and
 $T_\nu(k)\,T_\mu(l)\le T_\nu(l)\,T_\mu(k)$ for all $0\le k<l\le N$.
 \end{enumerate}
+The implication (iii)$\Rightarrow$(i) holds for every deterministic $s_0\in\R$.
 \end{theorem}
 
 \begin{remark}\label{rem:hr}
@@ -351,19 +353,26 @@ for monotone Markov martingales the stochastic order of the weights is the right
 
 (b) The weights of Proposition~\ref{prop:cex} violate (iii) with $(k,l)=(2,3)$:
 $T_\nu(2)T_\mu(3)=\frac12>\frac38=T_\nu(3)T_\mu(2)$. These are the weights of $R_4$ and $R_2$ on a
-four-step grid, so $R_4\cx R_2$ fails for some martingale.
+four-step grid (here $R_n=\frac1n\sum_{i=1}^nS_i$ on dates $0,\dots,n$, as in Section~\ref{sec:grids}
+with $T=n$), so $R_4\cx R_2$ fails for some martingale. More generally, let $m\ge2$, $J\ge2$
+and $n=Jm$, and let $\mu$, $\nu$ be the weights of $R_n$ and $R_m$ on the $n$-step grid. Then
+$T_\mu(J)=\frac{n-J+1}n$, $T_\nu(J)=1$ and $T_\mu(J+1)=T_\nu(J+1)=\frac{m-1}m>0$, so
+$T_\nu(J)T_\mu(J+1)=\frac{m-1}m>\frac{m-1}m\cdot\frac{n-J+1}n=T_\nu(J+1)T_\mu(J)$ and (iii) fails.
+So the refinement statement $R_n\cx R_m$ of Corollary~\ref{cor:grids}(a) does not extend to general
+martingales when $m\ge2$. For $m=1$ it does, since $R_1=S_T$ and $R_n\cx S_T$ by Jensen's inequality.
 
 (c) Uniform averages over growing horizons satisfy (iii). If $\mu$ is uniform on $\{1,\dots,n\}$ and
 $\nu$ uniform on $\{1,\dots,n+1\}$ (dates $0,\dots,n+1$), then $T_\mu(k)=\frac{n+1-k}n$ and
 $T_\nu(k)=\frac{n+2-k}{n+1}$ for $1\le k\le n$, $T_\mu(n+1)=0$, and
 $T_\nu(k)/T_\mu(k)=\frac n{n+1}\cdot\frac{n+2-k}{n+1-k}$ is nondecreasing in $1\le k\le n$ and equals
-$1$ at $k=0,1$. Hence $\frac1n\sum_{i=1}^nS_i$ is increasing in convex order in $n$ for every
-martingale. This is a discrete-time analogue of the result of~\cite{HPRY11} on
+$1$ at $k=0,1$. Applying (iii)$\Rightarrow$(i) to $(S_0,\dots,S_{n+1})$ for each $n$, we get: for every
+integrable martingale $(S_i)_{i\ge0}$ with deterministic $S_0$, $\frac1n\sum_{i=1}^nS_i$ is increasing in
+convex order in $n$. This is a discrete-time analogue of the result of~\cite{HPRY11} on
 $\frac1{\alpha(t)}\int_0^tM_u\,d\alpha(u)$ recalled in~\cite[Section~5]{BPR12}. We have not checked
 whether it can be derived from that result.
 \end{remark}
 
-\section{Equally spaced grids and the continuous average}
+\section{Equally spaced grids and the continuous average}\label{sec:grids}
 
 Let $T>0$ and let $S=(S_t)_{t\in[0,T]}$ be a c\`adl\`ag martingale (with respect to its natural
 filtration) with $S_0=s_0$. Assume:
@@ -529,7 +538,8 @@ $\operatorname{Var}A_\mu=\frac12\cdot\frac9{16}+\frac14\cdot\frac{25}{16}+\frac1
 
 \subsection{Proof of Theorem~\ref{thm:hr}}
 \emph{A scaling lemma.} Let $S$ be an integrable martingale, $1\le j\le N$, let $W$ be integrable and
-$\mathcal F_{j-1}$-measurable, and let $V=\sum_{k=j}^Nc_k\Delta S_k$ with real $c_k$. For convex
+$\mathcal F_{j-1}$-measurable, and let $V=\sum_{k=j}^N\gamma_k\Delta S_k$ with real $\gamma_k$ (some of
+which may vanish). For convex
 Lipschitz $f$, the function $\phi(\lambda)=\E f(W+\lambda V)$ is finite and convex on $\R$. Since
 $\E[V\mid\mathcal F_{j-1}]=0$, conditional Jensen gives $\phi(\lambda)\ge\E f(W)=\phi(0)$ for every
 $\lambda$. A convex function on $\R$ with a minimum at $0$ is nondecreasing on $[0,\infty)$. Hence
@@ -548,18 +558,24 @@ A_\mu=cs_0+\sum_{k=1}^mT_\mu(k)\Delta S_k,\qquad A_\nu=cs_0+\sum_{k=1}^NT_\nu(k)
 For $0\le j\le m$ put $Z_j=cs_0+\sum_{k=1}^m r_{\min(k,j)}T_\mu(k)\Delta S_k$, so that
 $Z_0=A_\mu$ and $Z_m=cs_0+\sum_{k\le m}T_\nu(k)\Delta S_k$. For $1\le j\le m$,
 $Z_{j-1}=W+r_{j-1}V$ and $Z_j=W+r_jV$ with $W=cs_0+\sum_{k<j}r_kT_\mu(k)\Delta S_k$
-($\mathcal F_{j-1}$-measurable) and $V=\sum_{k=j}^mT_\mu(k)\Delta S_k$. By~\eqref{eq:scale},
+($\mathcal F_{j-1}$-measurable) and $V=\sum_{k=j}^mT_\mu(k)\Delta S_k$ (that is, $\gamma_k=T_\mu(k)$ for
+$j\le k\le m$ and $\gamma_k=0$ for $k>m$). By~\eqref{eq:scale},
 $\E f(Z_{j-1})\le\E f(Z_j)$. Finally $A_\nu=Z_m+\sum_{k=m+1}^NT_\nu(k)\Delta S_k$, and~\eqref{eq:scale}
 with $W=Z_m$, $\lambda=0$, $\lambda'=1$ gives $\E f(Z_m)\le\E f(A_\nu)$ (nothing to do if $m=N$).
 
-\emph{(i)$\Rightarrow$(ii)} is clear.
+\emph{(i)$\Rightarrow$(ii).} A finite-state process is integrable, and (i)--(ii) of
+Definition~\ref{def:M} give $\E[S_k\mid\mathcal F_{k-1}]=\int y\,Q_k(S_{k-1},dy)=S_{k-1}$, so every process
+in (ii) is a martingale with $S_0=s_0$.
 
 \emph{(ii)$\Rightarrow$(iii).} The constant chain $S\equiv s_0$ belongs to (ii); with $f(x)=\pm x$ it
-gives $T_\mu(0)s_0=T_\nu(0)s_0$, so $T_\mu(0)=T_\nu(0)$. Suppose now that
-$T_\nu(k)T_\mu(l)>T_\nu(l)T_\mu(k)$ for some $0\le k<l\le N$. If $k=0$ this says
-$T_\mu(l)>T_\nu(l)$. Then the tail condition fails, and Theorem~\ref{thm:char} ((ii)$\Rightarrow$(iii))
-gives a chain with independent two-valued positive returns, which belongs to (ii), with
-$A_\mu\cx A_\nu$ false. So let $k\ge1$ and write $a=T_\mu(k)$, $a'=T_\mu(l)$, $b=T_\nu(k)$,
+gives $T_\mu(0)s_0=T_\nu(0)s_0$, so $c:=T_\mu(0)=T_\nu(0)$ (here $s_0\neq0$ is used). Suppose now that
+$T_\nu(k)T_\mu(l)>T_\nu(l)T_\mu(k)$ for some $0\le k<l\le N$. If $k=0$ this reads
+$c\,T_\mu(l)>T_\nu(l)\,c$, which forces $c>0$ and $T_\mu(l)>T_\nu(l)$. Then the tail condition fails,
+and by Theorem~\ref{thm:char} ((ii)$\Rightarrow$(iii)) there is a chain of the form of
+Example~\ref{ex:M}(a), with each return taking at most two positive values, for which
+$A_\mu\cx A_\nu$ fails. That chain belongs to (ii): it has at most $2^N$ states, all positive since
+$s_0>0$, and its kernels $Q_j(x,\cdot)=\operatorname{Law}(xR_j)$ are defined for all $x\in\R$, have mean
+$x$, and have at most two atoms. So let $k\ge1$ and write $a=T_\mu(k)$, $a'=T_\mu(l)$, $b=T_\nu(k)$,
 $b'=T_\nu(l)$. Then $a'b>ab'\ge0$, so $a'>0$, $b>0$ and $a\ge a'>0$.
 
 Choose $h>0$ and $K>0$ as follows. If $b'=0$, take $h>a/a'$ and $K=\frac12(a'h-a)$. If $b'>0$, choose
@@ -569,18 +585,18 @@ $b/b'<h<(b-a)/(b'-a')$, and this interval is nonempty because $b(b'-a')<b'(b-a)$
 $ab'<a'b$. In both cases $a'h-a-K>0$, and $b'h-b-K\le0$ (it equals $0$ if $b'>0$, and $-b-K<0$ if
 $b'=0$).
 
-Now take $q\in(0,1)$ so small that $u=q/(1-q)$ satisfies $bu\le K$, and $\varepsilon>0$ with
-$\varepsilon(1+h)<s_0$. Let $S_i=s_0$ for $i<k$. At step $k$, $S_k=s_0+\varepsilon u$ with probability
-$1-q$ and $S_k=s_0-\varepsilon$ with probability $q$. Let $S_i=S_k$ for $k\le i<l$. At step $l$, from
-$s_0-\varepsilon$ the chain moves to $s_0-\varepsilon\pm\varepsilon h$ with probability $\frac12$
-each, and from $s_0+\varepsilon u$ it stays. Let $S_i=S_l$ for $i>l$. Each kernel (defined on the
+Now take $q\in(0,1)$ so small that $u=q/(1-q)$ satisfies $bu\le K$, and $\eta>0$ with
+$\eta(1+h)<s_0$. Let $S_i=s_0$ for $i<k$. At step $k$, $S_k=s_0+\eta u$ with probability
+$1-q$ and $S_k=s_0-\eta$ with probability $q$. Let $S_i=S_k$ for $k\le i<l$. At step $l$, from
+$s_0-\eta$ the chain moves to $s_0-\eta\pm\eta h$ with probability $\frac12$
+each, and from $s_0+\eta u$ it stays. Let $S_i=S_l$ for $i>l$. Each kernel (defined on the
 finitely many states, and as $\delta_x$ elsewhere) is a martingale kernel with at most two support
-points, all values are positive, and $S$ is Markov because the two states at dates $k,\dots,l-1$
-are distinct. Write $\Delta S_k=\varepsilon X$ and $\Delta S_l=\varepsilon Y$, so $X\in\{u,-1\}$ and
-$Y\in\{0,\pm h\}$, and all other increments vanish. By Lemma~\ref{lem:abel}, $A_\mu=cs_0+\varepsilon Z_a$
-and $A_\nu=cs_0+\varepsilon Z_b$ with $Z_a=aX+a'Y$ and $Z_b=bX+b'Y$. $Z_b$ takes the values $bu$
-(probability $1-q$) and $-b\pm b'h$ (probability $q/2$ each), all $\le K$. Hence $\E(Z_b-K)^+=0$,
-while $\E(Z_a-K)^+\ge\frac q2(a'h-a-K)>0$. For the convex function $f(x)=(x-cs_0-\varepsilon K)^+$
+points, all values are positive, and $S$ satisfies (i) of Definition~\ref{def:M} with date-dependent
+kernels, because the two states at dates $k,\dots,l-1$ are distinct. Write $\Delta S_k=\eta X$ and $\Delta S_l=\eta Y$, so $X\in\{u,-1\}$ and
+$Y\in\{0,\pm h\}$, and all other increments vanish. By Lemma~\ref{lem:abel}, $A_\mu=cs_0+\eta G_\mu$
+and $A_\nu=cs_0+\eta G_\nu$ with $G_\mu=aX+a'Y$ and $G_\nu=bX+b'Y$. $G_\nu$ takes the values $bu$
+(probability $1-q$) and $-b\pm b'h$ (probability $q/2$ each), all $\le K$. Hence $\E(G_\nu-K)^+=0$,
+while $\E(G_\mu-K)^+\ge\frac q2(a'h-a-K)>0$. For the convex function $f(x)=(x-cs_0-\eta K)^+$
 we get $\E f(A_\mu)>0=\E f(A_\nu)$. So $A_\mu\cx A_\nu$ fails for a chain in (ii). \qed
 
 \subsection{Proof of Corollary~\ref{cor:grids}}
