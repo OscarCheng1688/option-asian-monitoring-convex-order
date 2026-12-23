@@ -23,7 +23,8 @@ Asian prices?
   So the comparison property studied by Bogso–Profeta–Roynette does not hold for every martingale.
 * **C12 (Theorem 3.5).** For *all* martingales (no monotonicity), with `S_0 > 0`, `A_μ ≤cx A_ν`
   holds iff the masses are equal and `T_ν(k)T_μ(l) ≤ T_ν(l)T_μ(k)` for `k < l` (so `T_ν(k)/T_μ(k)` is
-  nondecreasing in `k` while `T_μ(k) > 0`; hazard rate order of the weights), where `T_μ(k) = Σ_{i≥k} μ_i`. In particular `(1/n)Σ_{i≤n} S_i` increases in convex order in `n`
+  nondecreasing in `k` while `T_μ(k) > 0`; hazard rate order of the weights), where `T_μ(k) = Σ_{i≥k} μ_i`. As a special case it recovers the known fact (a discrete form of a result of
+  Hirsch–Profeta–Roynette–Yor, see Remark 3.6(c)) that `(1/n)Σ_{i≤n} S_i` increases in convex order in `n`
   for every martingale.
 * **C6–C7 (Corollary 4.1, Theorem 4.2).** For equally spaced grids, right-endpoint averages satisfy
   `R_n ≤cx R_m` iff `m | n`, in the sense that a Black–Scholes model with deterministic volatility
@@ -41,22 +42,23 @@ Asian prices?
 
 | Claim | Complete proof in paper | Lean | Last passing build | Review |
 |---|---|---|---|---|
-| C1 Abel summation (Lemma 2.3) | yes | formalized (finite sums; exact statement) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51432452388) | checkpoint review of c832917: proof checked, no errors found |
-| C2 Chebyshev step (Lemma 2.4) | yes | formalized (finitely supported laws) | same | checkpoint review of c832917: proof checked, no errors found |
-| C3 Sufficiency theorem (Theorem 3.1; part (a) known, BPR 2012 Thm 5.2) | yes | formalized (finite trees): finite random-map trees; general case paper only | same | checkpoint review of c832917: proof checked, no errors found |
-| C4 Characterization (Theorem 3.2) | yes | formalized (finite trees): (ii)⇔(iii) for fair-coin two-point multiplicative trees (`tree_characterization`); statement (i) paper only | same | checkpoint review of c832917: proof checked, no errors found |
-| C5 Counterexample (Proposition 3.3) | yes | formalized (finite tree, exact values) | same | checkpoint review of c832917: proof checked, no errors found |
-| C6 Grids (Corollary 4.1) | yes | partial: R_n ≤cx R_m for m∣n formalized in finite trees (`tree_grid_cx_le`); rest paper only | same | checkpoint review of c832917: proof checked, no errors found |
-| C7 Sandwich (Theorem 4.2) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
-| C8 Explicit rate c_0/n (Corollary 4.3) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
-| C9 Optimality of 1/n (Proposition 4.4) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
-| C12 All martingales: hazard rate order (Theorem 3.5) | yes | partial: sufficiency (iii)⇒(i) formalized in finite trees without monotonicity (`tree_hr_cx_le_gen`); necessity: only the two-increment core formalized (`hr_necessity_core`), reduction paper only | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51432452388) | not yet reviewed |
-| C10 Interest rate and dividend yield, r ≥ q (Corollary 4.6) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
-| C11 Constant c_0/n best possible (Proposition 4.5) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
+| C1 Abel summation (Lemma 2.3) | yes | formalized (finite sums; exact statement) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51435648333) | reviewed (latest: f8f0bf6): no errors found |
+| C2 Chebyshev step (Lemma 2.4) | yes | formalized (finitely supported laws) | same | reviewed (latest: f8f0bf6): no errors found |
+| C3 Sufficiency theorem (Theorem 3.1; part (a) known, BPR 2012 Thm 5.2) | yes | formalized (finite trees): finite random-map trees; general case paper only | same | reviewed (latest: f8f0bf6): no errors found |
+| C4 Characterization (Theorem 3.2) | yes | formalized (finite trees): (ii)⇔(iii) for fair-coin two-point multiplicative trees (`tree_characterization`); statement (i) paper only | same | reviewed (latest: f8f0bf6): no errors found |
+| C5 Counterexample (Proposition 3.3) | yes | formalized (finite tree, exact values) | same | reviewed (latest: f8f0bf6): no errors found |
+| C6 Grids (Corollary 4.1) | yes | partial: R_n ≤cx R_m for m∣n formalized in finite trees (`tree_grid_cx_le`); rest paper only | same | reviewed (latest: f8f0bf6): no errors found |
+| C7 Sandwich (Theorem 4.2) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
+| C8 Explicit rate c_0/n (Corollary 4.3) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
+| C9 Optimality of 1/n (Proposition 4.4) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
+| C12 All martingales: hazard rate order (Theorem 3.5) | yes | partial: sufficiency (iii)⇒(i) formalized in finite trees without monotonicity (`tree_hr_cx_le_gen`); necessity: only the two-increment core formalized (`hr_necessity_core`), reduction paper only; Remark 3.6(c) weights checked for all n (`unif_weights_hr`, `tree_unif_growing_cx`) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51435648333) | reviewed (0d5fc30 to f8f0bf6): paper proof checked, no errors found; Lean faithful to the restricted finite-tree model; later commits not yet reviewed |
+| C10 Interest rate and dividend yield, r ≥ q (Corollary 4.6) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
+| C11 Constant c_0/n best possible (Proposition 4.5) | yes | paper only | — | reviewed (latest: f8f0bf6): no errors found |
 
-The checkpoint review of commit c832917 found no mathematical errors and asked for a comparison with the
-conditional-monotonicity literature; this comparison is now in Section 1 of the paper (Theorem 3.1(a) is
-known, see above). Later versions have not been reviewed yet.
+The "Review" column summarizes the independent review reports written for handed-off commits (it is
+maintained by the repository author, not by the reviewer). Reviews of commits c832917 to f8f0bf6 found no
+mathematical errors; the requested literature comparison is in Section 1 of the paper (Theorem 3.1(a) and
+Remark 3.6(c) are known results, see above). Commits after f8f0bf6 have not been reviewed yet.
 
 "Formalized" means zero `sorry`, only the standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`) according to the CI report, and a Lean statement checked against the paper. The exact

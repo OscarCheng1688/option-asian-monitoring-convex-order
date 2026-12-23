@@ -128,8 +128,9 @@ in~\cite[Section~5]{BPR12} does not hold for every martingale.
 if and only if the masses are equal and $T_\nu(k)T_\mu(l)\le T_\nu(l)T_\mu(k)$ for $k<l$ (that is,
 $T_\nu(k)/T_\mu(k)$ is nondecreasing in $k$ while $T_\mu(k)>0$), i.e.\ the
 normalized weights are ordered in the hazard rate order. Two-valued Markov martingale kernels
-already detect a violation. As a special case, $\frac1n\sum_{i=1}^nS_i$ is increasing in convex order in
-$n$ for every martingale (Remark~\ref{rem:hr}).
+already detect a violation. As a special case we recover the known fact (a discrete form of a result
+of~\cite{HPRY11}) that $\frac1n\sum_{i=1}^nS_i$ is increasing in convex order in $n$ for every
+martingale (Remark~\ref{rem:hr}(c)).
 \item Corollary~\ref{cor:grids} (C6): for equally spaced grids, right-endpoint averages satisfy
 $R_n\cx R_m$ if and only if $m\mid n$ (the ``only if'' in the sense that some model in
 $\mathcal M$ violates the comparison), and $L_n\cx R_m$ for all $n,m$. The ``if'' parts follow from
@@ -369,9 +370,22 @@ $T_\nu(k)=\frac{n+2-k}{n+1}$ for $1\le k\le n$, $T_\mu(n+1)=0$, and
 $T_\nu(k)/T_\mu(k)=\frac n{n+1}\cdot\frac{n+2-k}{n+1-k}$ is nondecreasing in $1\le k\le n$ and equals
 $1$ at $k=0,1$. Applying (iii)$\Rightarrow$(i) to $(S_0,\dots,S_{n+1})$ for each $n$, we get: for every
 integrable martingale $(S_i)_{i\ge0}$ with deterministic $S_0$, $\frac1n\sum_{i=1}^nS_i$ is increasing in
-convex order in $n$. This is a discrete-time analogue of the result of~\cite{HPRY11} on
-$\frac1{\alpha(t)}\int_0^tM_u\,d\alpha(u)$ recalled in~\cite[Section~5]{BPR12}. We have not checked
-whether it can be derived from that result.
+convex order in $n$. This statement is not new: it follows from the result of Hirsch, Profeta,
+Roynette and Yor~\cite{HPRY11}, recalled in~\cite[Section~5]{BPR12}, that for a martingale $M$ in
+$H^1_{\mathrm{loc}}$ and a continuous strictly increasing $\alpha:\R_+\to\R_+$ with $\alpha(0)=0$ the process
+$\frac1{\alpha(t)}\int_0^tM_u\,d\alpha(u)$ is increasing in convex order. Indeed, let
+$M_t=S_{\lfloor t\rfloor}$ (a martingale for the filtration $(\mathcal F_{\lfloor t\rfloor})$, in
+$H^1_{\mathrm{loc}}$ because $\sup_{u\le t}|M_u|\le\sum_{i\le t}|S_i|$), and for $\varepsilon\in(0,1)$ let
+$d\alpha_\varepsilon(u)=\sum_{i\ge1}\varepsilon^{-1}\mathbf 1_{[i,i+\varepsilon]}(u)\,du+\varepsilon e^{-u}\,du$.
+Since $M$ is constant on each $[i,i+1)$,
+$\int_0^{n+\varepsilon}M\,d\alpha_\varepsilon=\sum_{i=1}^nS_i+\varepsilon\int_0^{n+\varepsilon}M_ue^{-u}\,du$ and
+$\alpha_\varepsilon(n+\varepsilon)=n+\varepsilon(1-e^{-n-\varepsilon})$. Hence the average at time
+$n+\varepsilon$ converges in $L^1$ to $\frac1n\sum_{i=1}^nS_i$ as $\varepsilon\to0$, and the convex
+order between the times $n+\varepsilon<n+1+\varepsilon$ passes to the limit (the functions
+$x\mapsto(x-K)^+$ are $1$-Lipschitz and the means are equal). So (c) is a known result, which we
+recover as an instance of (iii)$\Rightarrow$(i). Theorem~\ref{thm:hr} extends this to all weight
+pairs satisfying (iii), and its necessity part shows that (iii) cannot be weakened for the class
+of all martingales.
 \end{remark}
 
 \section{Equally spaced grids and the continuous average}\label{sec:grids}
@@ -815,30 +829,35 @@ This is the computation in the proof of Corollary~\ref{cor:grids}(a) for right e
 satisfying the hypotheses of (i), $R_{N/q_1}\cx R_{N/q_2}$, tested on $f$ with a nondecreasing
 subgradient. The statement about $L$, parts (b) and (c), and the continuous-time setting are not
 formalized.
-\item[(x)] \emph{Theorem~\ref{thm:hr}, sufficiency.} \lean{tree\_hr\_cx\_le} is (iii)$\Rightarrow$(i) in the
-finite random-map trees of (i) \emph{without} the monotonicity hypothesis on $x\mapsto\Phi_r(x,j)$, with
-$\sum_jp_r(j)=1$, for $f$ with a nondecreasing subgradient. The weights may be any real numbers.
-Condition (iii) is assumed in ratio form: there is $\rho$ with $P_\nu(r)=\rho_rP_\mu(r)$ for $r<N$
-(written $D_r=(\rho_r-1)P_\mu(r)$, where $P_\mu(r)=\sum_{i\le r}\mu_i$ is the tail sum at the date with
-$r$ remaining steps), $\rho$ nonincreasing in $r$ (nondecreasing in the date), $\rho_r\ge1$ for $r<N$,
-and $D_N=0$. If all tails of $\mu$ are positive, this is equivalent to (iii). It excludes the case
-in which $\nu$ charges dates after the last date charged by $\mu$, which the paper covers. The Lean
-proof is not the interpolation of Section~\ref{sec:proofs}. It is a first-order argument:
-$\E f(A_\nu)-\E f(A_\mu)\ge\E[g(A_\mu)(A_\nu-A_\mu)]$, and the backward induction \lean{key\_hr} shows
-$\E[g(A_\mu)(A_\nu-A_\mu)\mid\text{node}]\ge(b-a+D_rx)\,\E[g(A_\mu)\mid\text{node}]+\kappa M$ for
-$\kappa\le\rho_i-1$ ($i<r$), where $M=\E[g(A_\mu)(A_\mu-a-P_\mu(r)x)\mid\text{node}]\ge0$
+\item[(x)] \emph{Theorem~\ref{thm:hr}, sufficiency.} The Lean model is the finite random-map tree
+of (i) \emph{without} the monotonicity hypothesis on $x\mapsto\Phi_r(x,j)$: Markov (price-only)
+transitions $S_{r}\mapsto\Phi_r(S_r,j)$ driven by independent noise with finitely many values $j$,
+$\sum_jp_r(j)=1$, martingale condition $\sum_jp_r(j)(\Phi_r(x,j)-x)=0$, and $f$ with a nondecreasing
+subgradient. The main statement is \lean{tree\_hr\_cx\_le\_gen}: it assumes $\mu\ge0$ and condition (iii)
+itself in the remaining-steps indexing ($P_\mu(r)=\sum_{i\le r}\mu_i$ is the tail sum at the date with
+$r$ remaining steps, $D_r=P_\nu(r)-P_\mu(r)$), namely $D_rP_\mu(i)\le D_iP_\mu(r)$ for $i<r<N$ (the pairs
+of dates $1\le k<l$), $D_i\ge0$ for $i<N$ (the pairs $(0,l)$ when the total mass is positive) and
+$D_N=0$. For $\mu,\nu\ge0$ these hypotheses are equivalent to (iii). Zero tails of $\mu$ are allowed
+(\lean{V\_flat}: if $\mu$ vanishes on the remaining dates, $A_\mu$ is already known). The Lean proof is
+not the interpolation of Section~\ref{sec:proofs}. It is a first-order argument:
+$\E f(A_\nu)-\E f(A_\mu)\ge\E[g(A_\mu)(A_\nu-A_\mu)]$, and the backward induction \lean{key\_hr\_gen} shows
+$\E[g(A_\mu)(A_\nu-A_\mu)\mid\text{node}]\ge(b-a+D_rx)\,\E[g(A_\mu)\mid\text{node}]+\kappa M$ whenever
+$\kappa P_\mu(i)\le D_i$ for $i<r$, where $M=\E[g(A_\mu)(A_\mu-a-P_\mu(r)x)\mid\text{node}]\ge0$
 (\lean{M\_nonneg}, a Chebyshev inequality for the centred future part of $A_\mu$; \lean{V\_id} is the
-conditional mean). \lean{hr\_example\_weights} and \lean{hr\_example\_tree} show that the hypotheses are
-satisfiable ($N=2$, $\mu$ the average of the dates $1,2$, $\nu$ the last date, fair $\pm1$ steps).
-\lean{scale\_step} is the scaling lemma~\eqref{eq:scale} for a finitely supported conditional law,
-\lean{uniform\_tail\_ratio} is the inequality behind Remark~\ref{rem:hr}(c), and
-\lean{scale\_step\_example} shows that \lean{scale\_step} can be strict. \lean{tree\_hr\_cx\_le\_gen} removes the ratio form: it assumes $\mu\ge0$ and (iii) itself in the
-remaining-steps indexing, namely $D_rP_\mu(i)\le D_iP_\mu(r)$ for $i<r<N$ (the pairs of dates
-$1\le k<l$), $D_i\ge0$ for $i<N$ (the pairs $(0,l)$ when the total mass is positive) and $D_N=0$.
-Zero tails of $\mu$ are allowed (\lean{V\_flat}: if $\mu$ vanishes on the remaining dates,
-$A_\mu$ is already known). Its induction \lean{key\_hr\_gen} uses the coefficient
-$\kappa'=D_r/P_\mu(r)$ when $P_\mu(r)>0$ and $\kappa'=0$ otherwise.
+conditional mean); the step uses $\kappa'=D_r/P_\mu(r)$ when $P_\mu(r)>0$ and $\kappa'=0$ otherwise.
 \lean{hr\_gen\_example\_weights} gives weights with $P_\mu(0)=0<P_\nu(0)$ that satisfy the hypotheses.
+\emph{Remark~\ref{rem:hr}(c).} \lean{unif\_weights\_hr} proves that for every $n\ge1$ the uniform
+weights on the dates $1,\dots,n$ and $1,\dots,n+1$ (with $N=n+1$) satisfy all weight hypotheses of
+\lean{tree\_hr\_cx\_le\_gen}, and \lean{tree\_unif\_growing\_cx} is the resulting statement of
+Remark~\ref{rem:hr}(c) in the finite trees.
+\emph{Earlier ratio-form version.} \lean{tree\_hr\_cx\_le} (with \lean{key\_hr}) is the same result
+under a stronger hypothesis: $P_\nu(r)=\rho_rP_\mu(r)$ for $r<N$ with $\rho$ nonincreasing in $r$,
+$\rho_r\ge1$, and $D_N=0$ (arbitrary real weights). It needs positive tails of $\mu$ and is
+superseded by \lean{tree\_hr\_cx\_le\_gen}; \lean{hr\_example\_weights} and \lean{hr\_example\_tree}
+show its hypotheses are satisfiable. \lean{scale\_step} is the scaling lemma~\eqref{eq:scale} for a
+finitely supported conditional law, \lean{scale\_step\_example} shows that it can be strict, and
+\lean{uniform\_tail\_ratio} is the cross-multiplied inequality of Remark~\ref{rem:hr}(c) for
+$1\le k\le l\le n$.
 For the necessity part (ii)$\Rightarrow$(iii), only the two-increment core of the case $k\ge1$ is
 formalized: \lean{hr\_necessity\_core} states that if $0\le a'\le a$, $b'\ge0$ and $ab'<a'b$, there are
 $h>0$, $K$, $u>0$ and $q\in(0,1)$ with $(1-q)u-q=0$ such that, for the law of $(X,Y)$ in the proof

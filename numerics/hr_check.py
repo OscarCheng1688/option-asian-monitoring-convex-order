@@ -1,6 +1,5 @@
 # Consistency check for Theorem 3.5 (C12); not part of any proof. Synthetic random trees only.
-# Run: python3 numerics/hr_check.py  (fixed seed). Part (2) uses q=1e-3 fixed; the proof chooses q
-# small enough after h, so a near-boundary case may print as "without violation" here.
+# Run: python3 numerics/hr_check.py  (fixed seed). Part (2) chooses h, K, u, q as in the proof.
 # Check C12: (1) hr-ordered weights => no violation in random general martingale trees;
 # (2) explicit necessity tree gives violation whenever ratio condition fails.
 import numpy as np
@@ -46,11 +45,14 @@ for trial in range(3000):
     pairs=[(k,l) for k in range(1,N+1) for l in range(k+1,N+1) if Tn[k]*Tm[l]>Tn[l]*Tm[k]+1e-9]
     if not pairs: continue
     k,l=pairs[0]; a,a2,b,b2=Tm[k],Tm[l],Tn[k],Tn[l]
-    if b2==0: h=(a+b+1)/a2*2
-    elif b2<=a2: h=2*b/b2+1
+    # h, K, u, q exactly as in the proof of Theorem 3.5 (necessity, case k>=1)
+    if b2==0: h=2*a/a2+1; K=0.5*(a2*h-a)
     else:
-        lo,hi=b/b2,(b-a)/(b2-a2); h=(lo+hi)/2
-    q=1e-3; u=q/(1-q)
+        if a2>b2: h=max(b/b2,(a-b)/(a2-b2))+1
+        elif a2==b2: h=b/b2+1
+        else: h=0.5*(b/b2+(b-a)/(b2-a2))
+        K=b2*h-b
+    u=min(1.0,K/b) if b>0 else 1.0; q=u/(1+u)  # u=q/(1-q), b*u<=K
     # paths: X=u (1-q): Y=0 ; X=-1 (q): Y=+-h
     S=[]; prs=[]
     for X,pX,Ys in [(u,1-q,[0.0]),(-1.0,q,[h,-h])]:
