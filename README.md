@@ -21,6 +21,10 @@ Asian prices?
 * **C5 (Proposition 3.3).** Without monotonicity it fails. In an explicit 4-date martingale tree,
   refining the grid `{2,4}` to `{1,2,3,4}` raises the call price with strike 11 from `0` to `1/16`.
   So the comparison property studied by Bogso–Profeta–Roynette does not hold for every martingale.
+* **C12 (Theorem 3.5).** For *all* martingales (no monotonicity), with `S_0 > 0`, `A_μ ≤cx A_ν`
+  holds iff the masses are equal and `T_ν(k)/T_μ(k)` is nondecreasing in `k` (hazard rate order of the
+  weights), where `T_μ(k) = Σ_{i≥k} μ_i`. In particular `(1/n)Σ_{i≤n} S_i` increases in convex order in `n`
+  for every martingale.
 * **C6–C7 (Corollary 4.1, Theorem 4.2).** For equally spaced grids, right-endpoint averages satisfy
   `R_n ≤cx R_m` iff `m | n`, in the sense that a Black–Scholes model with deterministic volatility
   violates the comparison otherwise. In continuous time,
@@ -46,6 +50,7 @@ Asian prices?
 | C7 Sandwich (Theorem 4.2) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
 | C8 Explicit rate c_0/n (Corollary 4.3) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
 | C9 Optimality of 1/n (Proposition 4.4) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
+| C12 All martingales: hazard rate order (Theorem 3.5) | yes | paper only | — | not yet reviewed |
 | C10 Interest rate and dividend yield, r ≥ q (Corollary 4.6) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
 | C11 Constant c_0/n best possible (Proposition 4.5) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
 

@@ -36,7 +36,9 @@ and Roynette (2012). We give a self-contained proof and an increasing-convex-ord
 unequal masses. Our further results are as follows. For $S_0>0$ the tail condition is also
 necessary for the comparison to hold in all such models. Without monotonicity it is not
 sufficient, even for Markov martingales: an explicit four-date tree shows that refining the
-monitoring grid $\{2,4\}$ to $\{1,2,3,4\}$ can increase a call price. For equally spaced grids on
+monitoring grid $\{2,4\}$ to $\{1,2,3,4\}$ can increase a call price. For general martingales we show that the right condition is the hazard rate
+order of the weights: $A_\mu\cx A_\nu$ holds for every martingale if and only if the masses are equal
+and $\sum_{i\ge k}\nu_i/\sum_{i\ge k}\mu_i$ is nondecreasing in $k$. For equally spaced grids on
 $[0,T]$, right-endpoint averages decrease in convex order under refinement by an integer factor,
 but not in general when $n>m$ and $m\nmid n$. Calls and puts on the $n$-date (left- or
 right-endpoint) average differ from those on the continuous average by at most $c_0/n$, where $c_0$
@@ -95,7 +97,8 @@ options, Asian options included, between \emph{different models}. They used orde
 characteristics and propagation of convexity. Propagation of convexity by martingale diffusions
 was recently revisited by Backhoff, Ley and Unterberger~\cite{BLU26}. We did not find in the
 literature a necessity statement of the form of Theorem~\ref{thm:char}, a counterexample of the
-form of Proposition~\ref{prop:cex}, or a non-asymptotic discrete-versus-continuous bound of the
+form of Proposition~\ref{prop:cex}, a characterization for all martingales as in
+Theorem~\ref{thm:hr}, or a non-asymptotic discrete-versus-continuous bound of the
 form given in Corollary~\ref{cor:rate}. Our searches (arXiv API, OpenAlex, HAL, zbMATH Open and
 general web search, December 2026, with keywords combining Asian option, arithmetic average, convex
 order, peacock, conditional monotonicity, monitoring dates) did not find such results. We could not
@@ -120,6 +123,11 @@ martingale tree that is Markov but not stochastically monotone satisfies the tai
 the grids $\{2,4\}\subset\{1,2,3,4\}$, yet the call with strike $11$ on the finer average costs
 $1/16$ and on the coarser average $0$. In particular, the comparison property studied
 in~\cite[Section~5]{BPR12} does not hold for every martingale.
+\item Theorem~\ref{thm:hr} (C12): for \emph{all} martingales (with $S_0>0$), $A_\mu\cx A_\nu$ holds
+if and only if the masses are equal and $T_\nu(k)/T_\mu(k)$ is nondecreasing in $k$, i.e.\ the
+normalized weights are ordered in the hazard rate order. Two-valued Markov martingale kernels
+already detect a violation. As a special case, $\frac1n\sum_{i=1}^nS_i$ is increasing in convex order in
+$n$ for every martingale (Remark~\ref{rem:hr}).
 \item Corollary~\ref{cor:grids} (C6): for equally spaced grids, right-endpoint averages satisfy
 $R_n\cx R_m$ if and only if $m\mid n$ (the ``only if'' in the sense that some model in
 $\mathcal M$ violates the comparison), and $L_n\cx R_m$ for all $n,m$. The ``if'' parts follow from
@@ -153,7 +161,7 @@ precisely this monotonicity failing.
 
 \section{Preliminaries}
 
-\subsection{Setting and standing assumptions}
+\subsection{Setting and standing assumptions}\label{sec:setting}
 Fix $N\ge1$ and dates $0,1,\dots,N$. On a probability space $(\Omega,\mathcal F,\mathbb P)$ let
 $S=(S_0,\dots,S_N)$ be real-valued and integrable, with $S_0=s_0\in\R$ deterministic. Let
 $\mathcal F_k=\sigma(S_0,\dots,S_k)$, and assume $S$ is a martingale with respect to
@@ -322,6 +330,39 @@ $\bar\mu=\mu$. So the comparison property of \cite[Section~5]{BPR12} is not shar
 and condition~(i) of \cite[Theorem~5.2]{BPR12} cannot simply be dropped.
 \end{remark}
 
+\begin{theorem}[All martingales; C12]\label{thm:hr}
+Let $\mu,\nu\in[0,\infty)^{N+1}$ and $s_0>0$. The following are equivalent:
+\begin{enumerate}
+\item[(i)] $A_\mu\cx A_\nu$ for every integrable martingale $S$ with $S_0=s_0$ (Section~\ref{sec:setting});
+\item[(ii)] $A_\mu\cx A_\nu$ for every finite-state Markov chain $S$ with $S_0=s_0$, values in
+$(0,\infty)$, and martingale kernels each of which has at most two support points;
+\item[(iii)] $T_\mu(0)=T_\nu(0)$ and
+$T_\nu(k)\,T_\mu(l)\le T_\nu(l)\,T_\mu(k)$ for all $0\le k<l\le N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}\label{rem:hr}
+(a) Taking $k=0$ in (iii) gives $T_\mu(l)\le T_\nu(l)$, so (iii) implies the tail condition of
+Theorem~\ref{thm:main}. If $c=T_\mu(0)>0$, (iii) says that $T_\nu(k)/T_\mu(k)$ is nondecreasing in
+$k$ as long as $T_\mu(k)>0$: the normalized weights $\bar\nu=\nu/c$ dominate $\bar\mu=\mu/c$ in the
+\emph{hazard rate order} on $\{0,\dots,N\}$, which is stronger than the usual stochastic order. So
+for monotone Markov martingales the stochastic order of the weights is the right condition
+(Theorems~\ref{thm:main} and~\ref{thm:char}), and for all martingales it is the hazard rate order.
+
+(b) The weights of Proposition~\ref{prop:cex} violate (iii) with $(k,l)=(2,3)$:
+$T_\nu(2)T_\mu(3)=\frac12>\frac38=T_\nu(3)T_\mu(2)$. These are the weights of $R_4$ and $R_2$ on a
+four-step grid, so $R_4\cx R_2$ fails for some martingale.
+
+(c) Uniform averages over growing horizons satisfy (iii). If $\mu$ is uniform on $\{1,\dots,n\}$ and
+$\nu$ uniform on $\{1,\dots,n+1\}$ (dates $0,\dots,n+1$), then $T_\mu(k)=\frac{n+1-k}n$ and
+$T_\nu(k)=\frac{n+2-k}{n+1}$ for $1\le k\le n$, $T_\mu(n+1)=0$, and
+$T_\nu(k)/T_\mu(k)=\frac n{n+1}\cdot\frac{n+2-k}{n+1-k}$ is nondecreasing in $1\le k\le n$ and equals
+$1$ at $k=0,1$. Hence $\frac1n\sum_{i=1}^nS_i$ is increasing in convex order in $n$ for every
+martingale. This is a discrete-time analogue of the result of~\cite{HPRY11} on
+$\frac1{\alpha(t)}\int_0^tM_u\,d\alpha(u)$ recalled in~\cite[Section~5]{BPR12}. We have not checked
+whether it can be derived from that result.
+\end{remark}
+
 \section{Equally spaced grids and the continuous average}
 
 Let $T>0$ and let $S=(S_t)_{t\in[0,T]}$ be a c\`adl\`ag martingale (with respect to its natural
@@ -486,6 +527,62 @@ $\E(A_\nu-11)^+=0$ and $\E(A_\mu-11)^+=\frac14\cdot\frac14=\frac1{16}$. Both mea
 $\operatorname{Var}A_\nu=\frac12\cdot1+\frac14\cdot1+\frac14\cdot9=3$ and
 $\operatorname{Var}A_\mu=\frac12\cdot\frac9{16}+\frac14\cdot\frac{25}{16}+\frac14\cdot\frac{121}{16}=\frac{41}{16}$. \qed
 
+\subsection{Proof of Theorem~\ref{thm:hr}}
+\emph{A scaling lemma.} Let $S$ be an integrable martingale, $1\le j\le N$, let $W$ be integrable and
+$\mathcal F_{j-1}$-measurable, and let $V=\sum_{k=j}^Nc_k\Delta S_k$ with real $c_k$. For convex
+Lipschitz $f$, the function $\phi(\lambda)=\E f(W+\lambda V)$ is finite and convex on $\R$. Since
+$\E[V\mid\mathcal F_{j-1}]=0$, conditional Jensen gives $\phi(\lambda)\ge\E f(W)=\phi(0)$ for every
+$\lambda$. A convex function on $\R$ with a minimum at $0$ is nondecreasing on $[0,\infty)$. Hence
+\begin{equation}\label{eq:scale}
+0\le\lambda\le\lambda'\ \Longrightarrow\ \E f(W+\lambda V)\le\E f(W+\lambda' V).
+\end{equation}
+
+\emph{(iii)$\Rightarrow$(i).} Let $c=T_\mu(0)=T_\nu(0)$. By Lemma~\ref{lem:lip} it suffices to show
+$\E f(A_\mu)\le\E f(A_\nu)$ for convex Lipschitz $f$. If $T_\mu(1)=0$ then $A_\mu=cs_0=\E A_\nu$
+and Jensen's inequality applies. Otherwise $c\ge T_\mu(1)>0$. Let
+$m=\max\{k\ge1:T_\mu(k)>0\}$ and $r_k=T_\nu(k)/T_\mu(k)$ for $0\le k\le m$. Dividing (iii) by
+$T_\mu(k)T_\mu(l)>0$ gives $1=r_0\le r_1\le\dots\le r_m$. By Lemma~\ref{lem:abel},
+\[
+A_\mu=cs_0+\sum_{k=1}^mT_\mu(k)\Delta S_k,\qquad A_\nu=cs_0+\sum_{k=1}^NT_\nu(k)\Delta S_k .
+\]
+For $0\le j\le m$ put $Z_j=cs_0+\sum_{k=1}^m r_{\min(k,j)}T_\mu(k)\Delta S_k$, so that
+$Z_0=A_\mu$ and $Z_m=cs_0+\sum_{k\le m}T_\nu(k)\Delta S_k$. For $1\le j\le m$,
+$Z_{j-1}=W+r_{j-1}V$ and $Z_j=W+r_jV$ with $W=cs_0+\sum_{k<j}r_kT_\mu(k)\Delta S_k$
+($\mathcal F_{j-1}$-measurable) and $V=\sum_{k=j}^mT_\mu(k)\Delta S_k$. By~\eqref{eq:scale},
+$\E f(Z_{j-1})\le\E f(Z_j)$. Finally $A_\nu=Z_m+\sum_{k=m+1}^NT_\nu(k)\Delta S_k$, and~\eqref{eq:scale}
+with $W=Z_m$, $\lambda=0$, $\lambda'=1$ gives $\E f(Z_m)\le\E f(A_\nu)$ (nothing to do if $m=N$).
+
+\emph{(i)$\Rightarrow$(ii)} is clear.
+
+\emph{(ii)$\Rightarrow$(iii).} The constant chain $S\equiv s_0$ belongs to (ii); with $f(x)=\pm x$ it
+gives $T_\mu(0)s_0=T_\nu(0)s_0$, so $T_\mu(0)=T_\nu(0)$. Suppose now that
+$T_\nu(k)T_\mu(l)>T_\nu(l)T_\mu(k)$ for some $0\le k<l\le N$. If $k=0$ this says
+$T_\mu(l)>T_\nu(l)$. Then the tail condition fails, and Theorem~\ref{thm:char} ((ii)$\Rightarrow$(iii))
+gives a chain with independent two-valued positive returns, which belongs to (ii), with
+$A_\mu\cx A_\nu$ false. So let $k\ge1$ and write $a=T_\mu(k)$, $a'=T_\mu(l)$, $b=T_\nu(k)$,
+$b'=T_\nu(l)$. Then $a'b>ab'\ge0$, so $a'>0$, $b>0$ and $a\ge a'>0$.
+
+Choose $h>0$ and $K>0$ as follows. If $b'=0$, take $h>a/a'$ and $K=\frac12(a'h-a)$. If $b'>0$, choose
+$h$ with $b'h>b$ and $(a'-b')h>a-b$, and put $K=b'h-b$. Such $h$ exists: if $a'>b'$, take $h$ large;
+if $a'=b'$, the second condition reads $b>a$, which holds because $a'b>ab'=aa'$; if $a'<b'$, we need
+$b/b'<h<(b-a)/(b'-a')$, and this interval is nonempty because $b(b'-a')<b'(b-a)$ is equivalent to
+$ab'<a'b$. In both cases $a'h-a-K>0$, and $b'h-b-K\le0$ (it equals $0$ if $b'>0$, and $-b-K<0$ if
+$b'=0$).
+
+Now take $q\in(0,1)$ so small that $u=q/(1-q)$ satisfies $bu\le K$, and $\varepsilon>0$ with
+$\varepsilon(1+h)<s_0$. Let $S_i=s_0$ for $i<k$. At step $k$, $S_k=s_0+\varepsilon u$ with probability
+$1-q$ and $S_k=s_0-\varepsilon$ with probability $q$. Let $S_i=S_k$ for $k\le i<l$. At step $l$, from
+$s_0-\varepsilon$ the chain moves to $s_0-\varepsilon\pm\varepsilon h$ with probability $\frac12$
+each, and from $s_0+\varepsilon u$ it stays. Let $S_i=S_l$ for $i>l$. Each kernel (defined on the
+finitely many states, and as $\delta_x$ elsewhere) is a martingale kernel with at most two support
+points, all values are positive, and $S$ is Markov because the two states at dates $k,\dots,l-1$
+are distinct. Write $\Delta S_k=\varepsilon X$ and $\Delta S_l=\varepsilon Y$, so $X\in\{u,-1\}$ and
+$Y\in\{0,\pm h\}$, and all other increments vanish. By Lemma~\ref{lem:abel}, $A_\mu=cs_0+\varepsilon Z_a$
+and $A_\nu=cs_0+\varepsilon Z_b$ with $Z_a=aX+a'Y$ and $Z_b=bX+b'Y$. $Z_b$ takes the values $bu$
+(probability $1-q$) and $-b\pm b'h$ (probability $q/2$ each), all $\le K$. Hence $\E(Z_b-K)^+=0$,
+while $\E(Z_a-K)^+\ge\frac q2(a'h-a-K)>0$. For the convex function $f(x)=(x-cs_0-\varepsilon K)^+$
+we get $\E f(A_\mu)>0=\E f(A_\nu)$. So $A_\mu\cx A_\nu$ fails for a chain in (ii). \qed
+
 \subsection{Proof of Corollary~\ref{cor:grids}}
 Fix $n,m$ and let $M=nm$. All monitoring times lie on the grid $t_j=jT/M$, $0\le j\le M$, and
 $(S_{t_0},\dots,S_{t_M})\in\mathcal M$ by $(\mathcal M_c)$. On this grid, the weight vectors of
@@ -630,7 +727,7 @@ Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{t
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
-C6 (rest), C7--C11 & --- & paper only\\
+C6 (rest), C7--C12 & --- & paper only\\
 \bottomrule
 \end{tabular}
 \end{center}
