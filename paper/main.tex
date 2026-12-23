@@ -149,6 +149,10 @@ $4/\sqrt3\approx2.309$.
 \item Corollary~\ref{cor:rate-r} (C10): with a constant interest rate $r$ and a constant dividend
 yield $q$ such that $r\ge q$, the call statements of Theorem~\ref{thm:sandwich} and
 Corollary~\ref{cor:rate} hold in increasing convex order.
+\item Corollary~\ref{cor:float} (C13): for independent returns, floating-strike Asian calls and
+puts are ordered in the \emph{reverse} direction: more weight on early dates (larger head sums)
+gives larger prices, and $F(R_m)\le F(R_n)\le F(L_n)\le F(L_m)$ for $m\mid n$. The reduction to
+Theorem~\ref{thm:main}(a) is the change of num\'eraire and time reversal of~\cite{EP05}.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
 Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, of
 Proposition~\ref{prop:cex}, of the statement $R_n\cx R_m$ ($m\mid n$) in Corollary~\ref{cor:grids}(a), and of
@@ -476,6 +480,39 @@ The call prices are these expectations multiplied by $e^{-rT}$. If $r<q$ the fun
 $u\mapsto e^{bu}$ below is decreasing and the proof does not apply.
 \end{corollary}
 
+\subsection*{Floating-strike payoffs}
+For weights $\mu$ write $H_\mu(k)=\sum_{i=0}^k\mu_i$ for the \emph{head sums} ($0\le k\le N$).
+A floating-strike Asian call pays $(S_N-\lambda A_\mu)^+$ and the put pays $(\lambda A_\mu-S_N)^+$.
+These are not functions of $A_\mu$ alone, but for independent returns a change of
+num\'eraire and a time reversal reduce them to Theorem~\ref{thm:main}(a).
+
+\begin{corollary}[Floating strike; C13]\label{cor:float}
+(a) Let $s_0>0$ and $S_k=s_0R_1\cdots R_k$ ($0\le k\le N$), where $R_1,\dots,R_N$ are independent,
+$R_k>0$ a.s.\ and $\E R_k=1$. Let $\mu,\nu\in[0,\infty)^{N+1}$ with $H_\mu(N)=H_\nu(N)$ and
+$H_\mu(k)\le H_\nu(k)$ for $0\le k\le N-1$. Then for every convex $g:\R\to\R$
+\[\E\bigl[S_N\,g(A_\mu/S_N)\bigr]\le\E\bigl[S_N\,g(A_\nu/S_N)\bigr]\quad\text{in }(-\infty,\infty].\]
+In particular, for every $\lambda\in\R$,
+$\E(S_N-\lambda A_\mu)^+\le\E(S_N-\lambda A_\nu)^+$ and $\E(\lambda A_\mu-S_N)^+\le\E(\lambda A_\nu-S_N)^+$.
+
+(b) Let $S_t=s_0Z_t$ ($t\in[0,T]$) with $s_0>0$, $Z_0=1$, $Z>0$, such that for all
+$0=t_0<t_1<\dots<t_N\le T$ the ratios $Z_{t_k}/Z_{t_{k-1}}$ ($1\le k\le N$) are independent with mean~$1$
+(Black--Scholes with deterministic volatility, exponential L\'evy martingales). Fix $\lambda\in\R$ and
+let $F(X)$ denote either $\E(S_T-\lambda X)^+$ or $\E(\lambda X-S_T)^+$. With $R_n,L_n$ as above,
+for all $n,m\ge1$:
+\begin{enumerate}
+\item[(i)] if $m\mid n$ then $F(R_m)\le F(R_n)\le F(L_n)\le F(L_m)$;
+\item[(ii)] $F(R_m)\le F(L_n)$.
+\end{enumerate}
+\end{corollary}
+
+So for floating strikes the direction is the reverse of Theorem~\ref{thm:main}: moving averaging
+weight to \emph{earlier} dates (larger head sums) increases both floating-strike prices, and
+refining a right-endpoint grid increases them. The reduction in the proof (share measure, time
+reversal) is the argument of~\cite[Theorem~3.1]{EP05}, which proves the equivalence of
+floating- and fixed-strike Asian options for exponential L\'evy processes; we use it only for
+independent returns in discrete time, where it is elementary. We have not found the ordering in
+(a) or (b) stated in~\cite{EP05}. Necessity of the head-sum condition is not addressed here.
+
 \section{Proofs}\label{sec:proofs}
 
 \subsection{Proof of Theorem~\ref{thm:main}}
@@ -720,6 +757,38 @@ Lipschitz $f$ we obtain $\E f(L_n)\le\E f(A)\le\E f(R_m)$, and Lemma~\ref{lem:li
 $L_n\icx A\icx R_m$. The upper bounds follow as in Corollary~\ref{cor:rate}: $R_n-L_n=(S_T-s_0)/n$,
 and $(x-K)^+-(y-K)^+\le(x-y)^+$. \qed
 
+\subsection{Proof of Corollary~\ref{cor:float}}
+(a) \emph{Share measure.} $D=S_N/s_0=R_1\cdots R_N>0$ has $\E D=1$ by independence. Let
+$d\hat{\mathbb P}=D\,d\mathbb P$. Since $D$ is a product of functions of the independent $R_k$, each
+with mean one, under $\hat{\mathbb P}$ the $R_k$ are independent and $R_k$ has law
+$r\,\mathbb P(R_k\in dr)$; hence $\hat\E[1/R_k]=\E[R_k\cdot R_k^{-1}]=1$.
+\emph{Time reversal.} Put $V_j=1/R_{N-j+1}$ and $Y_j=S_{N-j}/S_N=V_1\cdots V_j$ ($0\le j\le N$),
+so $Y_0=1$. Under $\hat{\mathbb P}$ the $V_j$ are independent, positive, with mean one, so $Y$ is a
+martingale in class $\mathcal M$ by Example~\ref{ex:M}(a). With $\tilde\mu_j=\mu_{N-j}$,
+\[A_\mu/S_N=\sum_{i=0}^N\mu_iY_{N-i}=\sum_{j=0}^N\tilde\mu_jY_j=A_{\tilde\mu}(Y),\qquad
+T_{\tilde\mu}(k)=\sum_{j=k}^N\mu_{N-j}=H_\mu(N-k).\]
+So the hypothesis says $T_{\tilde\mu}(0)=T_{\tilde\nu}(0)$ and $T_{\tilde\mu}(k)\le T_{\tilde\nu}(k)$ for
+$1\le k\le N$, and Theorem~\ref{thm:main}(a), applied under $\hat{\mathbb P}$ to $Y$, gives
+$\hat\E g(A_{\tilde\mu}(Y))\le\hat\E g(A_{\tilde\nu}(Y))$ for convex $g$.
+\emph{Back to $\mathbb P$.} Choose $a,b$ with $g(x)\ge a+bx$. Then
+$S_Ng(A_\mu/S_N)=S_N h(A_\mu/S_N)+aS_N+bA_\mu$ with $h=g-a-b\,\mathrm{id}\ge0$. For the
+nonnegative part, $\E[S_Nh(A_\mu/S_N)]=s_0\hat\E[h(A_{\tilde\mu}(Y))]$ by definition of $\hat{\mathbb P}$;
+the remaining terms are integrable with $\E[aS_N+bA_\mu]=s_0(a+bH_\mu(N))=s_0\hat\E[a+bA_{\tilde\mu}(Y)]$,
+using $\E S_i=s_0$ and $\hat\E Y_j=1$. Hence $\E[S_Ng(A_\mu/S_N)]=s_0\hat\E g(A_{\tilde\mu}(Y))$, the same
+holds for $\nu$, and the inequality follows. Since $S_N>0$, $g(x)=(1-\lambda x)^+$ and
+$g(x)=(\lambda x-1)^+$ give the call and the put.
+
+(b) Apply (a) on a common grid; the ratios of $Z$ over consecutive grid dates are independent
+with mean one, so (a) applies with $S_k=S_{t_k}$. (i) Use the grid $t_j=jT/n$, $N=n$, and $p=n/m$.
+For $0\le k\le n-1$ write $k=pl+r$ with $0\le r\le p-1$. The head sums are
+$H_{R_n}(k)=k/n$, $H_{R_m}(k)=\lfloor k/p\rfloor/m=l/m$, $H_{L_n}(k)=(k+1)/n$ and
+$H_{L_m}(k)=(l+1)/m$, and all four totals equal $1$. Now $l/m=pl/n\le k/n\le(k+1)/n$ and
+$(k+1)/n=l/m+(r+1)/n\le l/m+p/n=(l+1)/m$. So (a) gives the three inequalities.
+(ii) Use the grid $t_j=jT/(nm)$, $N=nm$. For $0\le k\le nm-1$,
+$H_{R_m}(k)=\lfloor k/n\rfloor/m$ and $H_{L_n}(k)=(\lfloor k/m\rfloor+1)/n$, and
+$n\lfloor k/n\rfloor\le k<m(\lfloor k/m\rfloor+1)$ gives $H_{R_m}(k)\le H_{L_n}(k)$; both totals are $1$.
+\qed
+
 \subsection{Proof of Proposition~\ref{prop:bach}}
 Write $\Delta_k=W_{kT/n}-W_{(k-1)T/n}$. Lemma~\ref{lem:abel} gives
 $R_n-s_0=\sigma\sum_{k=1}^n\frac{n-k+1}n\Delta_k$, a centred Gaussian variable with variance
@@ -760,7 +829,7 @@ Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
 Theorem~\ref{thm:hr} (C12) & \lean{tree\_hr\_cx\_le\_gen}, \lean{hr\_necessity\_core}, \lean{nec\_payoff}, \lean{exists\_mul\_eq}, \lean{hr\_necessity\_example}, \lean{key\_hr\_gen}, \lean{V\_flat}, \lean{hr\_gen\_example\_weights}, \lean{tree\_hr\_cx\_le}, \lean{key\_hr}, \lean{M\_nonneg}, \lean{V\_id}, \lean{hr\_example\_weights}, \lean{hr\_example\_tree}, \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & (iii)$\Rightarrow$(i) in finite trees; two-increment core of (ii)$\Rightarrow$(iii); see (x)\\
-C6 (rest), C7--C11 & --- & paper only\\
+C6 (rest), C7--C11, C13 & --- & paper only\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -869,7 +938,7 @@ summation, positivity, membership in class (ii)) is not formalized. The equal-ma
 case $k=0$ are reduced in the proof to Theorem~\ref{thm:char}; in the finite trees they are covered by
 \lean{tree\_necessity\_mass} and \lean{tree\_necessity\_pos} of (viii) (for $\mu,\nu\ge0$, equal masses and
 $T_\mu(l)>T_\nu(l)$ with $l\ge1$, i.e.\ $D_{N-l}<0$), whose trees have positive states and martingale
-kernels with two atoms, so they belong to class (ii) of Theorem~\ref{thm:hr}.
+kernels with at most two atoms, so they belong to class (ii) of Theorem~\ref{thm:hr}.
 \end{enumerate}
 
 \section{Numerical illustration}
@@ -888,6 +957,11 @@ check, not evidence used in any proof.
 \input{crr_table.tex}
 \end{center}
 
+As a consistency check of Corollary~\ref{cor:float}(a) (not part of its proof),
+\texttt{numerics/floating\_check.py} computes floating-strike calls and puts exactly by enumeration for
+i.i.d.\ three-point mean-one returns, $N\in\{2,\dots,5\}$, $\lambda\in\{0.5,1,1.5\}$ and $188$ random
+pairs of weights with $H_\mu\le H_\nu$ and equal totals; no violation of the inequality was found.
+
 \section{Limitations and open questions}
 \begin{enumerate}
 \item The class $\mathcal M$ excludes stochastic-volatility models: a two-dimensional Markov
@@ -900,7 +974,9 @@ comparison theorems for one-dimensional SDEs. We have not verified the needed hy
 \item In the Bachelier at-the-money case the bound $c_0/n$ of Corollary~\ref{cor:rate} is at most
 $(3+\sqrt3)/2$ times the true error, and $4/\sqrt3$ times asymptotically (Proposition~\ref{prop:bach}). A sharp
 constant for general strikes and models is not addressed.
-\item Floating-strike Asian payoffs $(S_T-A)^+$ are not functions of $A$ alone and are not covered.
+\item Floating-strike Asian payoffs $(S_T-\lambda A)^+$ are not functions of $A$ alone. They are
+covered only for independent returns (Corollary~\ref{cor:float}), and only the sufficiency direction;
+whether the head-sum condition is necessary, and what holds beyond independent returns, is open here.
 \end{enumerate}
 
 \begin{thebibliography}{99}
@@ -921,6 +997,8 @@ duration on prices of Asian options}, Finance Res.\ Lett.\ 5 (2008), no.~3, 162-
 doi:10.1016/j.frl.2008.05.001.
 \bibitem{Dal68} D.~J.~Daley, \emph{Stochastically monotone Markov chains}, Z.\ Wahrscheinlichkeitstheorie
 verw.\ Gebiete 10 (1968), 305--317, doi:10.1007/BF00531852.
+\bibitem{EP05} E.~Eberlein, A.~Papapantoleon, \emph{Equivalence of floating and fixed strike Asian
+and lookback options}, Stochastic Process.\ Appl.\ 115 (2005), 31--40, doi:10.1016/j.spa.2004.07.003.
 \bibitem{EY18} C.-O.~Ewald, M.~Yor, \emph{On peacocks and lyrebirds: Australian options, Brownian
 bridges, and the average of submartingales}, Math.\ Finance 28 (2018), no.~2, 536--549,
 doi:10.1111/mafi.12144.
