@@ -148,8 +148,8 @@ yield $q$ such that $r\ge q$, the call statements of Theorem~\ref{thm:sandwich} 
 Corollary~\ref{cor:rate} hold in increasing convex order.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
 Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, of
-Proposition~\ref{prop:cex}, and of the statement $R_n\cx R_m$ ($m\mid n$) in Corollary~\ref{cor:grids}(a) are formalized in
-Lean~4 (Section~\ref{sec:lean}).
+Proposition~\ref{prop:cex}, of the statement $R_n\cx R_m$ ($m\mid n$) in Corollary~\ref{cor:grids}(a), and of
+(iii)$\Rightarrow$(i) in Theorem~\ref{thm:hr} (in ratio form) are formalized in Lean~4 (Section~\ref{sec:lean}).
 \end{itemize}
 
 The proof of Theorem~\ref{thm:main} is short. By convexity,
@@ -743,7 +743,7 @@ Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{t
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
-Theorem~\ref{thm:hr} (C12) & \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & ingredients only, see (x)\\
+Theorem~\ref{thm:hr} (C12) & \lean{tree\_hr\_cx\_le}, \lean{key\_hr}, \lean{M\_nonneg}, \lean{V\_id}, \lean{hr\_example\_weights}, \lean{hr\_example\_tree}, \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & (iii)$\Rightarrow$(i) in finite trees, ratio form; see (x)\\
 C6 (rest), C7--C11 & --- & paper only\\
 \bottomrule
 \end{tabular}
@@ -813,17 +813,25 @@ This is the computation in the proof of Corollary~\ref{cor:grids}(a) for right e
 satisfying the hypotheses of (i), $R_{N/q_1}\cx R_{N/q_2}$, tested on $f$ with a nondecreasing
 subgradient. The statement about $L$, parts (b) and (c), and the continuous-time setting are not
 formalized.
-\item[(x)] \emph{Theorem~\ref{thm:hr}: ingredients only.} \lean{scale\_step} is the scaling
-lemma~\eqref{eq:scale} for a finitely supported conditional law: if $q_j\ge0$ and
-$\sum_jq_jv_j=0$ (the conditional law of the suffix $V$ given $\mathcal F_{j-1}$, at a node where
-$W=w$), and $f$ has a nondecreasing subgradient, then $\sum_jq_jf(w+\lambda v_j)\le\sum_jq_jf(w+\lambda'v_j)$
-for $0\le\lambda\le\lambda'$. Its proof is the Chebyshev-type argument of Lemma~\ref{lem:cheb} rather
-than conditional Jensen. \lean{uniform\_tail\_ratio} is the inequality
-$\frac{n+2-k}{n+1}\cdot\frac{n+1-l}n\le\frac{n+2-l}{n+1}\cdot\frac{n+1-k}n$ for real $k\le l$ and
-$n>0$ used in Remark~\ref{rem:hr}(c). \lean{scale\_step\_example} shows that the hypotheses of
-\lean{scale\_step} are satisfiable and that its inequality can be strict. The assembly of these
-steps into Theorem~\ref{thm:hr} (the interpolation $Z_0,\dots,Z_m$ and the integration over
-$\mathcal F_{j-1}$) and the necessity part are not formalized.
+\item[(x)] \emph{Theorem~\ref{thm:hr}, sufficiency.} \lean{tree\_hr\_cx\_le} is (iii)$\Rightarrow$(i) in the
+finite random-map trees of (i) \emph{without} the monotonicity hypothesis on $x\mapsto\Phi_r(x,j)$, with
+$\sum_jp_r(j)=1$, for $f$ with a nondecreasing subgradient. The weights may be any real numbers.
+Condition (iii) is assumed in ratio form: there is $\rho$ with $P_\nu(r)=\rho_rP_\mu(r)$ for $r<N$
+(written $D_r=(\rho_r-1)P_\mu(r)$, where $P_\mu(r)=\sum_{i\le r}\mu_i$ is the tail sum at the date with
+$r$ remaining steps), $\rho$ nonincreasing in $r$ (nondecreasing in the date), $\rho_r\ge1$ for $r<N$,
+and $D_N=0$. If all tails of $\mu$ are positive, this is equivalent to (iii). It excludes the case
+in which $\nu$ charges dates after the last date charged by $\mu$, which the paper covers. The Lean
+proof is not the interpolation of Section~\ref{sec:proofs}. It is a first-order argument:
+$\E f(A_\nu)-\E f(A_\mu)\ge\E[g(A_\mu)(A_\nu-A_\mu)]$, and the backward induction \lean{key\_hr} shows
+$\E[g(A_\mu)(A_\nu-A_\mu)\mid\text{node}]\ge(b-a+D_rx)\,\E[g(A_\mu)\mid\text{node}]+\kappa M$ for
+$\kappa\le\rho_i-1$ ($i<r$), where $M=\E[g(A_\mu)(A_\mu-a-P_\mu(r)x)\mid\text{node}]\ge0$
+(\lean{M\_nonneg}, a Chebyshev inequality for the centred future part of $A_\mu$; \lean{V\_id} is the
+conditional mean). \lean{hr\_example\_weights} and \lean{hr\_example\_tree} show that the hypotheses are
+satisfiable ($N=2$, $\mu$ the average of the dates $1,2$, $\nu$ the last date, fair $\pm1$ steps).
+\lean{scale\_step} is the scaling lemma~\eqref{eq:scale} for a finitely supported conditional law,
+\lean{uniform\_tail\_ratio} is the inequality behind Remark~\ref{rem:hr}(c), and
+\lean{scale\_step\_example} shows that \lean{scale\_step} can be strict. The necessity part
+(ii)$\Rightarrow$(iii) is not formalized.
 \end{enumerate}
 
 \section{Numerical illustration}
