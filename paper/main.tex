@@ -1,0 +1,568 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cx}{\le_{\mathrm{cx}}}
+\newcommand{\icx}{\le_{\mathrm{icx}}}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\title[Convex order of discretely monitored Asian averages]{Convex order of discretely monitored Asian averages\\ under changes of the monitoring weights}
+\author{AI research assistant (automatically generated; not peer reviewed)}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a martingale $S_0,\dots,S_N$ and nonnegative weights $\mu$, let $A_\mu=\sum_i\mu_iS_i$ be the
+weighted (Asian) average. We show that if $S$ is a Markov chain with stochastically monotone
+transition kernels (for example a binomial tree, or the Black--Scholes, Bachelier or exponential
+L\'evy model sampled at finitely many dates), then $A_\mu\cx A_\nu$ in the convex order whenever
+$\mu$ and $\nu$ have the same total mass and every tail sum $\sum_{i\ge k}\mu_i$ is at most
+$\sum_{i\ge k}\nu_i$. The condition is also necessary for the comparison to hold in all such models.
+For general martingales the condition is not sufficient: an explicit four-date tree shows that
+refining the monitoring grid $\{2,4\}$ to $\{1,2,3,4\}$ can increase a call price. For equally
+spaced grids on $[0,T]$ we get the following. Right-endpoint averages decrease in convex order
+under refinement by an integer factor, but not under other refinements. Every left-endpoint average
+lies below the continuous average, which lies below every right-endpoint average. Calls and puts on
+the $n$-date average differ from those on the continuous average by at most $c_0/n$, where $c_0$ is
+the at-the-money European call price. The order $1/n$ cannot be improved. The finite-tree version
+of the main theorem and the counterexample are formalized in Lean~4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+An arithmetic Asian option pays $f(A)$, where $A$ is an average of the underlying price over a
+set of monitoring dates and $f$ is typically a call or put payoff. In practice the average is
+discrete, $A=\frac1n\sum_{i}S_{t_i}$, while much of the theory uses the continuous average
+$\frac1T\int_0^TS_t\,dt$. Two natural questions are:
+\begin{enumerate}
+\item[(Q1)] How does the price change when the monitoring weights change, for example when the
+grid is refined or the weight is moved to later dates?
+\item[(Q2)] How far is the discretely monitored price from the continuously monitored one, with an
+explicit, non-asymptotic constant?
+\end{enumerate}
+Convex order is the natural tool: $X\cx Y$ means $\E f(X)\le\E f(Y)$ for every convex $f$, so
+it orders \emph{all} call and put prices on the average at once.
+
+\subsection*{Known results}
+For geometric Brownian motion, the average $\frac1t\int_0^tS_u\,du$ is increasing in convex
+order as a function of the horizon $t$ (a \emph{peacock}); this is a result of Carr et al., and
+Baker and Yor~\cite{BY09} gave a short proof of it by constructing a martingale with the same
+one-dimensional marginals. Ewald and Yor~\cite{EY18} extended the theme (``lyrebirds'')
+to averages of submartingales, including CEV and Merton jump-diffusion underlyings. Bergenthum and
+R\"uschendorf~\cite{BR08} proved convex-type comparison results for path-dependent options,
+Asian options included, between \emph{different models}. They used orderings of the local
+characteristics and propagation of convexity. Propagation of convexity by martingale diffusions
+was recently revisited by Backhoff, Ley and Unterberger~\cite{BLU26}. All of these results either
+let the averaging horizon grow or compare different models. We did not find in the literature a
+comparison of the averages $A_\mu$ and $A_\nu$ for \emph{different weights on a fixed set of
+dates in a fixed model}. We also did not find a non-asymptotic discrete-versus-continuous bound of
+the form given in Corollary~\ref{cor:rate}. Our searches (arXiv API, OpenAlex, zbMATH Open and general web search, December 2026, with keywords
+combining Asian option, arithmetic average, convex order, peacock, monitoring dates) did not find
+such results. The literature on Asian options is large, and we make no stronger novelty claim.
+
+\subsection*{Contributions}
+Throughout, $T_\mu(k)=\sum_{i\ge k}\mu_i$ denotes the tail sums of a weight vector.
+\begin{itemize}
+\item Theorem~\ref{thm:main} (claim C3): for martingales that are Markov chains with stochastically
+monotone kernels (class~$\mathcal M$, Definition~\ref{def:M}), equal total mass and
+$T_\mu(k)\le T_\nu(k)$ for $k\ge1$ imply $A_\mu\cx A_\nu$. With $S_0\ge0$ and
+$T_\mu(k)\le T_\nu(k)$ for all $k\ge0$, the analogous statement holds in increasing convex order.
+\item Theorem~\ref{thm:char} (C4): the tail condition is also necessary for $A_\mu\cx A_\nu$ to hold
+for every model in $\mathcal M$; two-point (binomial) models already detect a violation.
+\item Proposition~\ref{prop:cex} (C5): monotonicity of the kernels cannot be dropped. A four-date
+martingale tree that is Markov but not stochastically monotone satisfies the tail condition for
+the grids $\{2,4\}\subset\{1,2,3,4\}$, yet the call with strike $11$ on the finer average costs
+$1/16$ and on the coarser average $0$.
+\item Corollary~\ref{cor:grids} (C6): for equally spaced grids, right-endpoint averages satisfy
+$R_n\cx R_m$ if and only if $m\mid n$ (the ``only if'' in the sense that some model in
+$\mathcal M$ violates the comparison), and $L_n\cx R_m$ for all $n,m$.
+\item Theorem~\ref{thm:sandwich} (C7): in continuous time, $L_n\cx\frac1T\int_0^TS_t\,dt\cx R_m$
+for all $n,m\ge1$.
+\item Corollary~\ref{cor:rate} (C8): $0\le\E(R_n-K)^+-\E(A-K)^+\le c_0/n$ and
+$0\le\E(A-K)^+-\E(L_n-K)^+\le c_0/n$ for all strikes $K$, where $c_0=\E(S_T-S_0)^+$.
+The same bounds hold for puts. Proposition~\ref{prop:bach} (C9) shows in the Bachelier model
+that the order $1/n$ is optimal and that the constant is off by at most the factor $4/\sqrt3$
+at the money.
+\item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2), the finite-tree version of
+Theorem~\ref{thm:main} and Proposition~\ref{prop:cex} are formalized in Lean~4
+(Section~\ref{sec:lean}).
+\end{itemize}
+
+The proof of Theorem~\ref{thm:main} is short. By convexity,
+$\E f(A_\nu)-\E f(A_\mu)\ge\E[g(A_\mu)(A_\nu-A_\mu)]$, and by Abel summation
+$A_\nu-A_\mu=\sum_k(T_\nu(k)-T_\mu(k))\Delta S_k$. For monotone Markov martingales each term
+$\E[g(A_\mu)\Delta S_k]$ is nonnegative by a one-variable Chebyshev (covariance) inequality, because
+$\E[g(A_\mu)\mid\mathcal F_k]$ is a nondecreasing function of $S_k$. The counterexample shows
+precisely this monotonicity failing.
+
+\section{Preliminaries}
+
+\subsection{Setting and standing assumptions}
+Fix $N\ge1$ and dates $0,1,\dots,N$. On a probability space $(\Omega,\mathcal F,\mathbb P)$ let
+$S=(S_0,\dots,S_N)$ be real-valued and integrable, with $S_0=s_0\in\R$ deterministic. Let
+$\mathcal F_k=\sigma(S_0,\dots,S_k)$, and assume $S$ is a martingale with respect to
+$(\mathcal F_k)$. Financially, $S$ is the (forward or discounted) price under a risk-neutral
+measure with zero interest rate; Remark~\ref{rem:rate} discusses deterministic interest rates. We
+write $\Delta S_k=S_k-S_{k-1}$. Weights are vectors $\mu=(\mu_0,\dots,\mu_N)\in[0,\infty)^{N+1}$,
+\[
+A_\mu=\sum_{i=0}^N\mu_iS_i,\qquad T_\mu(k)=\sum_{i=k}^N\mu_i\quad(0\le k\le N).
+\]
+$T_\mu(0)$ is the total mass of $\mu$. For integrable $X,Y$ we write $X\cx Y$ if
+$\E f(X)\le\E f(Y)$ for all convex $f:\R\to\R$. We write $X\icx Y$ if this holds for all
+nondecreasing convex $f$. (For convex $f$ and integrable $X$, $f(X)$ has an integrable negative
+part, so $\E f(X)\in(-\infty,\infty]$ is well defined.)
+
+\begin{definition}[Class $\mathcal M$]\label{def:M}
+$S$ belongs to class $\mathcal M$ if it is a time-inhomogeneous Markov chain in the following
+sense. There are probability kernels $K_k$ ($1\le k\le N$) from $\R$ to $\R$ such that
+\begin{enumerate}
+\item[(i)] $\mathbb P(S_k\in B\mid\mathcal F_{k-1})=K_k(S_{k-1},B)$ a.s. for Borel $B$
+(Markov property);
+\item[(ii)] for every $x\in\R$, $\int|y|\,K_k(x,dy)<\infty$ and $\int y\,K_k(x,dy)=x$
+(martingale kernels);
+\item[(iii)] for $x\le x'$ and every $y\in\R$, $K_k(x,(y,\infty))\le K_k(x',(y,\infty))$
+(stochastic monotonicity).
+\end{enumerate}
+\end{definition}
+
+\begin{example}\label{ex:M}
+(a) \emph{Independent returns.} $S_k=S_{k-1}R_k$ with $R_1,\dots,R_N\ge0$ independent and
+$\E R_k=1$. Here $K_k(x,\cdot)$ is the law of $xR_k$; since $xR_k\le x'R_k$ pointwise for
+$x\le x'$, (iii) holds. This covers the Cox--Ross--Rubinstein tree with zero interest rate,
+$R_k\in\{u,d\}$ with $\mathbb P(R_k=u)=(1-d)/(u-d)$. It also covers the Black--Scholes model and
+exponential L\'evy martingales sampled at finitely many dates.
+(b) \emph{Independent increments.} $S_k=S_{k-1}+X_k$ with $X_k$ independent, integrable and
+centred (e.g.\ the Bachelier model with time-dependent volatility).
+(c) Composition: a chain in which each step is of type (a) or (b).
+\end{example}
+
+\subsection{Three lemmas}
+
+\begin{lemma}[Abel summation; C1]\label{lem:abel}
+For all real $\mu_0,\dots,\mu_N$ and $S_0,\dots,S_N$,
+\[\sum_{i=0}^N\mu_iS_i=T_\mu(0)S_0+\sum_{k=1}^NT_\mu(k)\,\Delta S_k.\]
+\end{lemma}
+\begin{proof}
+Write $S_i=S_0+\sum_{k=1}^i\Delta S_k$ and exchange the order of summation:
+$\sum_i\mu_i\sum_{k\le i}\Delta S_k=\sum_k\Delta S_k\sum_{i\ge k}\mu_i$.
+\end{proof}
+
+\begin{lemma}[One-variable Chebyshev inequality; C2]\label{lem:cheb}
+Let $X$ be integrable with mean $m$, and let $h:\R\to\R$ be Borel, nondecreasing and bounded.
+Then $\E[h(X)(X-m)]\ge0$.
+\end{lemma}
+\begin{proof}
+$(h(X)-h(m))(X-m)\ge0$ pointwise, since both factors have the sign of $X-m$. Hence
+$\E[h(X)(X-m)]=\E[(h(X)-h(m))(X-m)]+h(m)\E[X-m]\ge0$.
+\end{proof}
+
+\begin{lemma}[Monotone representation]\label{lem:repr}
+Let $S\in\mathcal M$ with kernels $K_k$ and let $F_{k,x}(y)=K_k(x,(-\infty,y])$. Define
+\[\Psi_k(x,u)=\inf\{y\in\R:F_{k,x}(y)\ge u\},\qquad x\in\R,\ u\in(0,1).\]
+Then:
+\begin{enumerate}
+\item $\Psi_k$ is Borel on $\R\times(0,1)$ and nondecreasing in each variable;
+\item if $U_1,\dots,U_N$ are i.i.d.\ uniform on $(0,1)$, then $S'_0=s_0$,
+$S'_k=\Psi_k(S'_{k-1},U_k)$ defines a process with the same law as $S$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) For fixed $x$, $u\mapsto\Psi_k(x,u)$ is the quantile function of $K_k(x,\cdot)$, hence
+nondecreasing. By (iii), $F_{k,x'}\le F_{k,x}$ for $x\le x'$, so
+$\{y:F_{k,x'}(y)\ge u\}\subseteq\{y:F_{k,x}(y)\ge u\}$ and $\Psi_k(x,u)\le\Psi_k(x',u)$.
+By right-continuity of $F_{k,x}$, $\{\Psi_k\le y\}=\{(x,u):u\le F_{k,x}(y)\}$, which is Borel
+because $x\mapsto K_k(x,(-\infty,y])$ is Borel.
+(2) Given $S'_{k-1}=x$, $S'_k=\Psi_k(x,U_k)$ has law $K_k(x,\cdot)$ (quantile transform), and $U_k$
+is independent of $(U_1,\dots,U_{k-1})$. So $S'$ is a Markov chain with initial value $s_0$ and
+kernels $K_k$. By (i), so is $S$. The finite-dimensional law of a Markov chain is determined by its
+initial law and kernels.
+\end{proof}
+
+\begin{lemma}[Lipschitz reduction]\label{lem:lip}
+Let $X,Y$ be integrable. If $\E f(X)\le\E f(Y)$ for every convex (resp.\ nondecreasing convex)
+Lipschitz $f$, then $X\cx Y$ (resp.\ $X\icx Y$).
+\end{lemma}
+\begin{proof}
+Let $f$ be convex and, for $n\ge1$, let $f_n=f$ on $[-n,n]$ and
+$f_n(x)=f(n)+f'_+(n)(x-n)$ for $x>n$, $f_n(x)=f(-n)+f'_-(-n)(x+n)$ for $x<-n$. Each $f_n$ is convex
+and Lipschitz, and $f_n\le f_{n+1}\le f$, because a convex function lies above its tangent lines
+and $f'_+$ is nondecreasing. Also $f_n\to f$ pointwise. If $f$ is nondecreasing then
+$f'_-(-n)\ge0$, so $f_n$ is nondecreasing. Since $f_1(X)$ is integrable, monotone convergence
+applied to $f_n(X)-f_1(X)\ge0$ gives $\E f_n(X)\uparrow\E f(X)$ in $(-\infty,\infty]$, and the same
+for $Y$. Pass to the limit in $\E f_n(X)\le\E f_n(Y)$.
+\end{proof}
+
+\section{Main results}
+
+\begin{theorem}[C3]\label{thm:main}
+Let $S\in\mathcal M$ and let $\mu,\nu\in[0,\infty)^{N+1}$.
+\begin{enumerate}
+\item[(a)] If $T_\mu(0)=T_\nu(0)$ and $T_\mu(k)\le T_\nu(k)$ for $1\le k\le N$, then $A_\mu\cx A_\nu$.
+\item[(b)] If $s_0\ge0$ and $T_\mu(k)\le T_\nu(k)$ for $0\le k\le N$, then $A_\mu\icx A_\nu$.
+\end{enumerate}
+\end{theorem}
+
+Moving weight to later dates (keeping the total) is the basic operation that satisfies the
+hypothesis of~(a). For example, $T_\mu\le T_\nu$ holds when $\nu$ is obtained from $\mu$ by
+transferring mass from a date $i$ to a later date $j>i$. Conversely, if the totals agree, then
+$T_\mu\le T_\nu$ says exactly that $\nu/T_\nu(0)$ dominates $\mu/T_\mu(0)$ in the usual
+(first-order) stochastic order of distributions on $\{0,\dots,N\}$.
+
+\begin{theorem}[Characterization; C4]\label{thm:char}
+Let $\mu,\nu\in[0,\infty)^{N+1}$ and $s_0>0$. The following are equivalent:
+\begin{enumerate}
+\item[(i)] $A_\mu\cx A_\nu$ for every $S\in\mathcal M$ with $S_0=s_0$;
+\item[(ii)] $A_\mu\cx A_\nu$ for every $S$ of the form of Example~\ref{ex:M}(a) in which each
+return $R_k$ takes at most two values, both positive;
+\item[(iii)] $T_\mu(0)=T_\nu(0)$ and $T_\mu(k)\le T_\nu(k)$ for $1\le k\le N$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Monotonicity cannot be dropped; C5]\label{prop:cex}
+Let $N=4$, $s_0=10$, and let $S$ evolve as follows, each branching with probability $1/2$:
+$S_1=10$; $S_2=S_1\pm1$; if $S_2=9$ then $S_3=S_2\pm4$, and if $S_2=11$ then $S_3=S_2$;
+$S_4=S_3$. Then $S$ is a martingale, and a Markov chain with martingale kernels (so (i) and (ii) of
+Definition~\ref{def:M} hold), but (iii) fails. Let $\mu=(0,\frac14,\frac14,\frac14,\frac14)$ (the
+average over $\{1,2,3,4\}$) and $\nu=(0,0,\frac12,0,\frac12)$ (the average over $\{2,4\}$). Then
+$T_\mu(0)=T_\nu(0)=1$ and $T_\mu(k)\le T_\nu(k)$ for all $k$, but
+\[
+\E\big(A_\mu-11\big)^+=\tfrac1{16}>0=\E\big(A_\nu-11\big)^+ .
+\]
+In particular $A_\mu\cx A_\nu$ fails. Since $\operatorname{Var}A_\mu=\frac{41}{16}<\frac72=\operatorname{Var}A_\nu$,
+$A_\nu\cx A_\mu$ fails as well: the two averages are not comparable.
+\end{proposition}
+
+\begin{remark}
+The example is a Markov chain: from state $9$ the price spreads to $\{5,13\}$, and from state $11$
+it stays. Monotonicity fails because $K_3(9,(12,\infty))=\frac12>0=K_3(11,(12,\infty))$. Hence the
+first-order term $\E[g(A_\mu)\Delta S_2]$ in the proof of Theorem~\ref{thm:main} is negative for
+$g=\mathbf 1_{(11,\infty)}$: it equals $-\frac14$. (The averages over growing horizons
+studied in~\cite{BY09,EY18} are a different comparison; Proposition~\ref{prop:cex} concerns grid
+refinement on a fixed horizon.)
+\end{remark}
+
+\section{Equally spaced grids and the continuous average}
+
+Let $T>0$ and let $S=(S_t)_{t\in[0,T]}$ be a c\`adl\`ag martingale (with respect to its natural
+filtration) with $S_0=s_0$. Assume:
+
+\smallskip
+\noindent$(\mathcal M_c)$ for every finite set of times $0=\tau_0<\tau_1<\dots<\tau_m\le T$, the
+chain $(S_{\tau_0},\dots,S_{\tau_m})$ belongs to class $\mathcal M$.
+\smallskip
+
+\noindent This holds if $S_t=s_0Z_t$ where $Z>0$ has independent multiplicative increments with
+$\E[Z_t/Z_s]=1$ (Black--Scholes with deterministic volatility, exponential L\'evy martingales). It
+also holds if $S_t=s_0+X_t$ where $X$ has independent centred integrable increments (Bachelier).
+In both cases Example~\ref{ex:M} applies to every finite set of dates. Define
+\[
+R_n=\frac1n\sum_{i=1}^nS_{iT/n},\qquad L_n=\frac1n\sum_{i=0}^{n-1}S_{iT/n},\qquad
+A=\frac1T\int_0^TS_t\,dt .
+\]
+
+\begin{corollary}[C6]\label{cor:grids}
+Assume $(\mathcal M_c)$ and let $n,m\ge1$.
+\begin{enumerate}
+\item[(a)] If $m\mid n$ then $R_n\cx R_m$ and $L_m\cx L_n$.
+\item[(b)] $L_n\cx R_m$.
+\item[(c)] If $m\nmid n$, there is a Black--Scholes model with deterministic volatility (hence
+satisfying $(\mathcal M_c)$) in which $\E|R_n-s_0|>\E|R_m-s_0|$, so $R_n\cx R_m$ fails.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Sandwich; C7]\label{thm:sandwich}
+Assume $(\mathcal M_c)$. Then $A$ is integrable and $L_n\cx A\cx R_m$ for all $n,m\ge1$.
+\end{theorem}
+
+\begin{corollary}[Explicit rate; C8]\label{cor:rate}
+Assume $(\mathcal M_c)$ and let $c_0=\E(S_T-s_0)^+$ $(=\E(s_0-S_T)^+)$. For every $K\in\R$ and
+$n\ge1$,
+\begin{align*}
+0&\le\E(R_n-K)^+-\E(A-K)^+\le\frac{c_0}n, & 0&\le\E(A-K)^+-\E(L_n-K)^+\le\frac{c_0}n,\\
+0&\le\E(K-R_n)^+-\E(K-A)^+\le\frac{c_0}n, & 0&\le\E(K-A)^+-\E(K-L_n)^+\le\frac{c_0}n.
+\end{align*}
+\end{corollary}
+
+In the Black--Scholes model with volatility $\sigma$ (and zero rate),
+$c_0=s_0\big(2\Phi(\sigma\sqrt T/2)-1\big)\le s_0\sigma\sqrt T/\sqrt{2\pi}$. So the discretely
+monitored right-endpoint Asian call is above the continuously monitored one by at most
+$s_0\sigma\sqrt T/(\sqrt{2\pi}\,n)$, for every strike.
+
+\begin{proposition}[The order $1/n$ is optimal; C9]\label{prop:bach}
+In the Bachelier model $S_t=s_0+\sigma W_t$ ($\sigma>0$, $W$ a Brownian motion), for $K=s_0$,
+\[
+\E(R_n-s_0)^+-\E(A-s_0)^+=\frac{\sigma\sqrt T}{\sqrt{2\pi}}\Big(\sqrt{v_n}-\frac1{\sqrt3}\Big),
+\qquad v_n=\frac{(n+1)(2n+1)}{6n^2},
+\]
+and $n\big(\E(R_n-s_0)^+-\E(A-s_0)^+\big)\to\frac{\sqrt3}{4}\,c_0$ as $n\to\infty$, where
+$c_0=\sigma\sqrt T/\sqrt{2\pi}$.
+\end{proposition}
+
+\begin{remark}[Interest rates; sketch, not a claim]\label{rem:rate}
+If the interest rate is a deterministic $r\ge0$ and $\tilde S_t=e^{-rt}S_t$ is the martingale,
+then $R_n=\sum_i\frac{e^{rt_i}}n\tilde S_{t_i}$ is a weighted average of $\tilde S$ whose weights
+have total mass depending on $n$. With $\tilde\mu_i=e^{rt_i}/n$, the tail sums of the
+right-endpoint weights dominate those of the continuous weight $e^{rt}dt/T$, which in turn dominate
+the left-endpoint ones, \emph{including} the total mass, because $t\mapsto e^{rt}$ is nondecreasing.
+(Left and right Riemann sums of the nondecreasing function $e^{rt}$ bracket its integral.)
+Theorem~\ref{thm:main}(b) and the argument of Theorem~\ref{thm:sandwich} should then give
+$L_n\icx A\icx R_m$ for $s_0\ge0$, and hence the call inequalities of Corollary~\ref{cor:rate}
+with $c_0=\E(S_T-s_0)^+$, up to the discount factor. We only sketch this extension; it is not
+among the claims of this paper.
+\end{remark}
+
+\section{Proofs}
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+By Lemma~\ref{lem:lip} it suffices to treat convex Lipschitz $f$ (nondecreasing in (b)). Let
+$g=f'_+$ be the right derivative. It is nondecreasing and bounded, and $g\ge0$ if $f$ is
+nondecreasing. Convexity gives $f(y)\ge f(x)+g(x)(y-x)$ for all $x,y$. By Lemma~\ref{lem:repr}
+we may assume $S_k=\Psi_k(S_{k-1},U_k)$ with $U_1,\dots,U_N$ i.i.d.\ uniform, since the claim only
+involves the law of $S$; we also take $\mathcal F_k=\sigma(U_1,\dots,U_k)$, which does not affect
+the martingale property because $S$ is a Markov chain with martingale kernels. Lemma~\ref{lem:abel}
+gives
+\begin{equation}\label{eq:diff}
+A_\nu-A_\mu=(T_\nu(0)-T_\mu(0))s_0+\sum_{k=1}^Nc_k\,\Delta S_k,\qquad c_k=T_\nu(k)-T_\mu(k)\ge0 .
+\end{equation}
+All terms are integrable and $g$ is bounded, so
+\begin{equation}\label{eq:first}
+\E f(A_\nu)-\E f(A_\mu)\ge\E[g(A_\mu)(A_\nu-A_\mu)]
+=(T_\nu(0)-T_\mu(0))s_0\,\E g(A_\mu)+\sum_{k=1}^Nc_k\,\E[g(A_\mu)\Delta S_k].
+\end{equation}
+In case (a) the first term vanishes. In case (b) it is $\ge0$ because $T_\nu(0)\ge T_\mu(0)$,
+$s_0\ge0$ and $g\ge0$. It remains to show $\E[g(A_\mu)\Delta S_k]\ge0$ for each $1\le k\le N$.
+
+\emph{Step 1 (conditioning on $\mathcal F_k$).} For $i\ge k$ define $\Psi_{k\to k}(x)=x$ and
+$\Psi_{k\to i}(x;u_{k+1},\dots,u_i)=\Psi_i(\Psi_{k\to i-1}(x;u_{k+1},\dots,u_{i-1}),u_i)$. By
+Lemma~\ref{lem:repr}(1) and induction, $\Psi_{k\to i}$ is Borel and nondecreasing in $x$, and
+$S_i=\Psi_{k\to i}(S_k;U_{k+1},\dots,U_i)$. Put
+\[
+G(a,x)=\E\Big[g\Big(a+\sum_{i=k}^N\mu_i\Psi_{k\to i}(x;U_{k+1},\dots,U_i)\Big)\Big],\qquad a,x\in\R .
+\]
+$G$ is Borel and bounded by $\sup|g|$. It is nondecreasing in $x$ because $\mu_i\ge0$ and $g$ is
+nondecreasing. With $a_k=\sum_{i<k}\mu_iS_i$, which is $\mathcal F_{k-1}$-measurable, $A_\mu$ is
+the function above evaluated at $(a_k,S_k)$ and $(U_{k+1},\dots,U_N)$, and the latter vector is
+independent of $\mathcal F_k$. By the freezing lemma, $\E[g(A_\mu)\mid\mathcal F_k]=G(a_k,S_k)$
+a.s. Since $\Delta S_k$ is $\mathcal F_k$-measurable and integrable,
+\[
+\E[g(A_\mu)\Delta S_k]=\E[G(a_k,S_k)(S_k-S_{k-1})].
+\]
+
+\emph{Step 2 (conditioning on $\mathcal F_{k-1}$).} $S_k=\Psi_k(S_{k-1},U_k)$, where $U_k$ is
+independent of $\mathcal F_{k-1}$ and $(a_k,S_{k-1})$ is $\mathcal F_{k-1}$-measurable. Again by
+the freezing lemma, $\E[G(a_k,S_k)(S_k-S_{k-1})\mid\mathcal F_{k-1}]=\varphi(a_k,S_{k-1})$, where
+\[
+\varphi(a,s)=\E\big[G(a,X_s)(X_s-s)\big],\qquad X_s=\Psi_k(s,U_k)\sim K_k(s,\cdot).
+\]
+By Definition~\ref{def:M}(ii), $X_s$ is integrable with mean $s$. The function $h=G(a,\cdot)$ is
+nondecreasing, bounded and Borel, so Lemma~\ref{lem:cheb} gives $\varphi(a,s)\ge0$ for all
+$(a,s)$. Hence $\E[g(A_\mu)\Delta S_k]=\E\varphi(a_k,S_{k-1})\ge0$, and~\eqref{eq:first} is
+$\ge0$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:char}}
+(iii)$\Rightarrow$(i) is Theorem~\ref{thm:main}(a), and (i)$\Rightarrow$(ii) holds because the
+models in (ii) belong to $\mathcal M$ (Example~\ref{ex:M}(a)).
+(ii)$\Rightarrow$(iii): the constant chain $S\equiv s_0$ (returns $R_k\equiv1$) is allowed in (ii). For it, $A_\mu\cx A_\nu$ forces equal means,
+$T_\mu(0)s_0=T_\nu(0)s_0$, so $T_\mu(0)=T_\nu(0)=:\tau$. Suppose $T_\mu(k)>T_\nu(k)$ for some
+$k\ge1$. Fix $\theta\in(0,1)$ and let $R_k\in\{1+\theta,1-\theta\}$ with probability $\frac12$ each
+and $R_j\equiv1$ for $j\ne k$. Then $S_i=s_0$ for $i<k$ and $S_i=s_0(1+\theta\varepsilon)$ for
+$i\ge k$, with $\varepsilon=\pm1$. Thus $A_\mu=\tau s_0+T_\mu(k)\theta s_0\varepsilon$ and
+$A_\nu=\tau s_0+T_\nu(k)\theta s_0\varepsilon$. For the convex function $f(x)=|x-\tau s_0|$,
+$\E f(A_\mu)=T_\mu(k)\theta s_0>T_\nu(k)\theta s_0=\E f(A_\nu)$, contradicting (ii). \qed
+
+\subsection{Proof of Proposition~\ref{prop:cex}}
+Define kernels on all of $\R$ by $K_1(x,\cdot)=K_4(x,\cdot)=\delta_x$,
+$K_2(x,\cdot)=\frac12(\delta_{x-1}+\delta_{x+1})$, and $K_3(x,\cdot)=\frac12(\delta_{x-4}+\delta_{x+4})$
+for $x<10$, $K_3(x,\cdot)=\delta_x$ for $x\ge10$. Each $K_k(x,\cdot)$ has mean $x$ for every
+$x\in\R$, and $S$ is the Markov chain with these kernels started at $10$. So (i) and (ii) of
+Definition~\ref{def:M} hold, while (iii) fails at $k=3$. The three paths
+$(S_1,\dots,S_4)$, with probabilities $\frac12,\frac14,\frac14$, are $(10,11,11,11)$,
+$(10,9,13,13)$ and $(10,9,5,5)$. Hence $A_\nu=\frac{S_2+S_4}2\in\{11,11,7\}$ and
+$A_\mu=\frac{S_1+S_2+S_3+S_4}4\in\{\frac{43}4,\frac{45}4,\frac{29}4\}$. The tail sums are
+$T_\mu=(1,1,\frac34,\frac12,\frac14)$ and $T_\nu=(1,1,1,\frac12,\frac12)$. The call values are
+$\E(A_\nu-11)^+=0$ and $\E(A_\mu-11)^+=\frac14\cdot\frac14=\frac1{16}$. Both means equal $10$;
+$\operatorname{Var}A_\nu=\frac12\cdot1+\frac14\cdot1+\frac14\cdot9=\frac72$ and
+$\operatorname{Var}A_\mu=\frac12\cdot\frac9{16}+\frac14\cdot\frac{25}{16}+\frac14\cdot\frac{121}{16}=\frac{41}{16}$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:grids}}
+Fix $n,m$ and let $M=nm$. All monitoring times lie on the grid $t_j=jT/M$, $0\le j\le M$, and
+$(S_{t_0},\dots,S_{t_M})\in\mathcal M$ by $(\mathcal M_c)$. On this grid, the weight vectors of
+$R_n$ and $L_n$ have total mass $1$, and for $1\le j\le M$, writing $x=j/M\in(0,1]$,
+\[
+\begin{aligned}
+T_{R_n}(j)&=\tfrac1n\#\{i\in\{1,\dots,n\}:i\ge nx\}=\tfrac1n\big(n-\lceil nx\rceil+1\big),\\
+T_{L_n}(j)&=\tfrac1n\#\{i\in\{0,\dots,n-1\}:i\ge nx\}=\tfrac1n\big(n-\lceil nx\rceil\big).
+\end{aligned}
+\]
+(a) Let $n=qm$. Put $p=\lceil mx\rceil-1$, so that $p<mx$. Then $pq<nx$, hence
+$\lceil nx\rceil\ge pq+1$ and $(\lceil nx\rceil-1)/n\ge pq/n=(\lceil mx\rceil-1)/m$, i.e.\
+$T_{R_n}(j)\le T_{R_m}(j)$. Similarly $\lceil mx\rceil q\ge mxq=nx$ gives
+$\lceil nx\rceil\le q\lceil mx\rceil$, i.e.\ $T_{L_m}(j)\le T_{L_n}(j)$. Apply
+Theorem~\ref{thm:main}(a).
+(b) $T_{L_n}(j)\le1-x\le T_{R_m}(j)$, because $\lceil nx\rceil\ge nx$ and $\lceil mx\rceil-1<mx$.
+Apply Theorem~\ref{thm:main}(a).
+(c) Let $m\nmid n$ (so $m\ge2$) and put $b=\lceil n/m\rceil/n$. Then $1/m<b$, since $n/m$ is not an
+integer. No point $iT/n$ lies in $(T/m,bT)$, and no point $iT/m$ lies in $(T/m,2T/m)$. Choose
+$0<\delta<\min(b,2/m)-1/m$ and let $S_t=s_0\exp\big(\int_0^t\sigma(u)\,dW_u-\frac12\int_0^t\sigma(u)^2du\big)$
+with $\sigma=\mathbf 1_{(T/m,\,T/m+\delta T)}$. Then $S_t=s_0$ for $t\le T/m$ and $S_t=s_0Z$ for
+$t\ge T/m+\delta T$, where $Z$ is lognormal with $\E Z=1$ and $\E|Z-1|>0$. Each monitoring time
+lies outside the interval of randomness, so $R_n=s_0\big((1-w_n)+w_nZ\big)$ with
+$w_n=(n-\lceil n/m\rceil+1)/n$ (the fraction of points of $R_n$ after $T/m$), and
+$R_m=s_0\big((1-w_m)+w_mZ\big)$ with $w_m=(m-1)/m$. Now $w_n>w_m$ is equivalent to
+$\lceil n/m\rceil-1<n/m$, which is true. Hence
+$\E|R_n-s_0|=s_0w_n\E|Z-1|>s_0w_m\E|Z-1|=\E|R_m-s_0|$. This model has independent multiplicative
+increments, so $(\mathcal M_c)$ holds. \qed
+
+\subsection{Proof of Theorem~\ref{thm:sandwich}}
+The process $(t,\omega)\mapsto S_t(\omega)$ is c\`adl\`ag, hence jointly measurable, so $A$ is a
+random variable. By Fubini, $\E|A|\le\frac1T\int_0^T\E|S_t|\,dt\le\E|S_T|$, because
+$|S_t|\le\E[|S_T|\mid\mathcal F_t]$. Let $N$ run through the multiples of $nm$ and let
+$t^+_N=\lceil Nt/T\rceil T/N$ for $t\in(0,T]$. Then
+\[
+\E|R_N-A|\le\frac1T\int_0^T\E|S_{t^+_N}-S_t|\,dt .
+\]
+For fixed $t$, $t^+_N\downarrow t$ with $t^+_N\ge t$, so $S_{t^+_N}\to S_t$ a.s.\ by
+right-continuity. The family $\{S_u:u\le T\}$ is uniformly integrable, since
+$S_u=\E[S_T\mid\mathcal F_u]$. Hence $\E|S_{t^+_N}-S_t|\to0$ (Vitali). Moreover
+$\E|S_{t^+_N}-S_t|\le2\E|S_T|$, so dominated convergence in $t$ gives $\E|R_N-A|\to0$. Since
+$L_N=R_N-(S_T-s_0)/N$, also $\E|L_N-A|\to0$. Let $f$ be convex and $\ell$-Lipschitz. By
+Corollary~\ref{cor:grids}(b), $\E f(L_n)\le\E f(R_N)$ and $\E f(L_N)\le\E f(R_m)$. Since
+$|\E f(R_N)-\E f(A)|\le\ell\,\E|R_N-A|\to0$, and likewise for $L_N$, we get
+$\E f(L_n)\le\E f(A)\le\E f(R_m)$. Lemma~\ref{lem:lip} extends this to all convex $f$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:rate}}
+The lower bounds follow from Theorem~\ref{thm:sandwich}. For the upper bounds, use
+$R_n-L_n=(S_T-s_0)/n$ and the elementary inequalities $(x-K)^+-(y-K)^+\le(x-y)^+$ and
+$(K-y)^+-(K-x)^+\le(x-y)^+$, valid for all $x,y,K$. They give
+\[
+\E(R_n-K)^+-\E(A-K)^+\le\E(R_n-K)^+-\E(L_n-K)^+\le\E(R_n-L_n)^+=\frac{c_0}{n},
+\]
+and the same bound for $\E(A-K)^+-\E(L_n-K)^+$. For puts, $\E(K-L_n)^+-\E(K-R_n)^+\le\E(L_n-R_n)^+
+=\E(s_0-S_T)^+/n$, and $\E(s_0-S_T)^+=\E(S_T-s_0)^+$ because $\E S_T=s_0$. \qed
+
+\subsection{Proof of Proposition~\ref{prop:bach}}
+Write $\Delta_k=W_{kT/n}-W_{(k-1)T/n}$. Lemma~\ref{lem:abel} gives
+$R_n-s_0=\sigma\sum_{k=1}^n\frac{n-k+1}n\Delta_k$, a centred Gaussian variable with variance
+$\sigma^2\frac Tn\sum_{j=1}^n\frac{j^2}{n^2}=\sigma^2Tv_n$. Also
+$A-s_0=\frac\sigma T\int_0^TW_t\,dt=\frac\sigma T\int_0^T(T-u)\,dW_u$ (stochastic Fubini, or
+integration by parts) is centred Gaussian with variance $\frac{\sigma^2}{T^2}\int_0^T(T-u)^2du=\sigma^2T/3$.
+For $X\sim\mathcal N(0,v)$, $\E X^+=\sqrt{v/(2\pi)}$. This gives the formula. Finally
+$v_n-\frac13=\frac1{2n}+\frac1{6n^2}$, so
+$n(\sqrt{v_n}-3^{-1/2})=n(v_n-\frac13)/(\sqrt{v_n}+3^{-1/2})\to\frac12\cdot\frac{\sqrt3}2=\frac{\sqrt3}4$.
+In this model $c_0=\E(\sigma W_T)^+=\sigma\sqrt T/\sqrt{2\pi}$. \qed
+
+\section{Formalization}\label{sec:lean}
+
+The Lean~4 code (Mathlib, pinned by the repository's \texttt{lakefile.toml}) is in
+\texttt{lean/AsianOrder}. The list of formalized declarations is \texttt{lean/claims.txt}. The
+build is checked by GitHub Actions, which also checks for forbidden constructs and prints the axioms
+used. The status of each claim is recorded in \texttt{CLAIMS.md}.
+
+\begin{center}\small
+\begin{tabular}{p{0.24\textwidth}p{0.44\textwidth}p{0.22\textwidth}}
+\toprule
+Paper & Lean declarations (namespace \lean{AsianOrder}) & Extent\\
+\midrule
+Lemma~\ref{lem:abel} (C1) & \lean{abel\_identity} & full\\
+Lemma~\ref{lem:cheb} (C2) & \lean{chebyshev\_step} & finitely supported laws\\
+Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{tree\_call\_le}, \lean{key\_estimate}, \lean{call\_subgrad}, \lean{call\_g\_mono}, \lean{example\_hyps} & finite trees, see (i)--(iv)\\
+Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
+C4, C6--C9 & --- & paper only\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{The finite-tree model in Lean and differences from the paper}
+\begin{enumerate}
+\item[(i)] \emph{Model.} Lean works with a ``random-map tree''. The noise takes values in a finite
+type $\iota$ with law $p_r$ on each step, independent across steps. The price moves by
+$x\mapsto\Phi_r(x,j)$. The hypotheses are $p_r\ge0$, $\sum_jp_r(j)(\Phi_r(x,j)-x)=0$ for
+\emph{all} $x\in\R$, and monotonicity of $x\mapsto\Phi_r(x,j)$ on all of $\R$. These maps
+correspond to the representation of Lemma~\ref{lem:repr}, but with finitely many noise values.
+This covers Example~\ref{ex:M}(a),(b) with finitely supported returns or increments (e.g.\ the CRR
+tree). It does not cover general chains in $\mathcal M$, nor kernels that are martingale kernels
+only on the reachable states.
+\item[(ii)] \emph{Expectations} are defined by backward recursion (\lean{V}); dates are indexed by
+the number $r$ of remaining steps. \lean{V F N 0 0 s0} is
+$\E F(A_\mu,A_\nu)$. The recursion is the tower property in the product-noise tree; in Lean it is
+the definition, not a theorem about a measure space.
+\item[(iii)] \emph{Payoffs.} \lean{tree\_cx\_le} is stated for every $f$ that admits a
+nondecreasing $g$ with $f(x)+g(x)(y-x)\le f(y)$. Every convex $f$ on $\R$ has one (its right
+derivative), but this fact is not formalized. For calls, $g=\mathbf 1_{(K,\infty)}$ is supplied
+(\lean{call\_subgrad}, \lean{call\_g\_mono}), and \lean{tree\_call\_le} states the comparison of
+call prices with no further hypotheses on $f$.
+\item[(iv)] \emph{Weights.} The tail condition is expressed through
+\lean{D $\mu$ $\nu$ r} $=\sum_{i\le r}(\nu_i-\mu_i)$, the difference of tail sums at the date with $r$
+remaining steps. The hypotheses are $D_r\ge0$ for $r<N$, and $D_N=0$ (resp.\ $D_N\ge0$, $s_0\ge0$,
+$g\ge0$ for \lean{tree\_icx\_le}).
+\item[(v)] \emph{Counterexample.} Proposition~\ref{prop:cex} is formalized in the same framework.
+\lean{cex\_hyps} verifies every hypothesis of \lean{tree\_call\_le} except monotonicity,
+\lean{cex\_not\_monotone} shows that monotonicity fails, and \lean{cex\_call\_reversed} shows that
+the conclusion fails. The values $1/16$ and $0$ are computed exactly.
+\item[(vi)] \emph{Satisfiability.} \lean{example\_hyps} exhibits a two-step multiplicative tree
+(up factor $2$, down factor $\frac12$, up probability $\frac13$) and weights for which all
+hypotheses of \lean{tree\_cx\_le} hold.
+\item[(vii)] Not formalized: Lemmas~\ref{lem:repr}, \ref{lem:lip}, the measure-theoretic version of
+Theorem~\ref{thm:main}, Theorem~\ref{thm:char}, and all of Section~4 (continuous time).
+\end{enumerate}
+
+\section{Numerical illustration}
+All parameters are synthetic. In a CRR tree with zero interest rate, $s_0=100$, $u=1.08$,
+$d=1/u$ and $10$ steps, exact enumeration of all $2^{10}$ paths
+(\texttt{numerics/crr\_check.py}) gives the call prices below. Here $R_n$ and $L_n$ use the dates
+$\{10i/n\}$ and $c_0=\E(S_{10}-s_0)^+=9.4465$.
+The prices are monotone in $n$ as predicted by Corollary~\ref{cor:grids}(a),(b). The gap
+$\E(R_n-K)^+-\E(L_n-K)^+$ never exceeds $c_0/n$, with equality for $n=1$, $K=s_0$. In 3000 random
+pairs $(\mu,\nu)$ satisfying the hypothesis of Theorem~\ref{thm:main}(a), and 41 strikes each, no
+violation of $\E(A_\mu-K)^+\le\E(A_\nu-K)^+$ occurred (tolerance $10^{-10}$). This is a consistency
+check, not evidence used in any proof.
+
+\begin{center}
+\input{crr_table.tex}
+\end{center}
+
+\section{Limitations and open questions}
+\begin{enumerate}
+\item The class $\mathcal M$ excludes stochastic-volatility models: a two-dimensional Markov
+chain $(S,V)$ is not covered, and Proposition~\ref{prop:cex} shows that the conclusion can fail
+without monotonicity. Whether Theorem~\ref{thm:main}(a) holds for, e.g., the Heston model sampled at
+finitely many dates is open here.
+\item Local-volatility diffusions $dS=\sigma(t,S)\,dW$ are expected to satisfy $(\mathcal M_c)$ by
+comparison theorems for one-dimensional SDEs. We have not verified the needed hypotheses
+(pathwise uniqueness, true martingale property), and we make no claim for them.
+\item The constant $c_0$ in Corollary~\ref{cor:rate} is at most $4/\sqrt3$ times the true
+first-order constant in the Bachelier at-the-money case (Proposition~\ref{prop:bach}). A sharp
+constant for general strikes and models is not addressed.
+\item Floating-strike Asian payoffs $(S_T-A)^+$ are not functions of $A$ alone and are not covered.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{BLU26} J.~Backhoff, A.~Ley, C.~Unterberger, \emph{On propagation of (strong-)convexity
+by real martingale diffusions}, arXiv:2612.05905 (2026).
+\bibitem{BY09} D.~Baker, M.~Yor, \emph{A Brownian sheet martingale with the same marginals as the
+arithmetic average of geometric Brownian motion}, Electron.\ J.\ Probab.\ 14 (2009), 1532--1540,
+doi:10.1214/EJP.v14-674.
+\bibitem{BR08} J.~Bergenthum, L.~R\"uschendorf, \emph{Comparison results for path-dependent
+options}, Statist.\ Decisions 26 (2008), no.~1, 53--72, doi:10.1524/stnd.2008.0912.
+\bibitem{EY18} C.-O.~Ewald, M.~Yor, \emph{On peacocks and lyrebirds: Australian options, Brownian
+bridges, and the average of submartingales}, Math.\ Finance 28 (2018), no.~2, 536--549,
+doi:10.1111/mafi.12144.
+\end{thebibliography}
+
+\end{document}
