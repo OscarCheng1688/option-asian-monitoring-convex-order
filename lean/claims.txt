@@ -40,3 +40,5 @@ C12  AsianOrder.hr_necessity_core
 C12  AsianOrder.nec_payoff
 C12  AsianOrder.exists_mul_eq
 C12  AsianOrder.hr_necessity_example
+C12  AsianOrder.unif_weights_hr
+C12  AsianOrder.tree_unif_growing_cx

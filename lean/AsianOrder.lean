@@ -9,3 +9,4 @@ import AsianOrder.HazardRate
 import AsianOrder.HazardTree
 import AsianOrder.HazardTree2
 import AsianOrder.HazardNec
+import AsianOrder.HazardUniform
