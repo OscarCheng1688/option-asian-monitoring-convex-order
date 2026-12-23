@@ -743,7 +743,7 @@ Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{t
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
-Theorem~\ref{thm:hr} (C12) & \lean{tree\_hr\_cx\_le\_gen}, \lean{key\_hr\_gen}, \lean{V\_flat}, \lean{hr\_gen\_example\_weights}, \lean{tree\_hr\_cx\_le}, \lean{key\_hr}, \lean{M\_nonneg}, \lean{V\_id}, \lean{hr\_example\_weights}, \lean{hr\_example\_tree}, \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & (iii)$\Rightarrow$(i) in finite trees; see (x)\\
+Theorem~\ref{thm:hr} (C12) & \lean{tree\_hr\_cx\_le\_gen}, \lean{hr\_necessity\_core}, \lean{nec\_payoff}, \lean{exists\_mul\_eq}, \lean{hr\_necessity\_example}, \lean{key\_hr\_gen}, \lean{V\_flat}, \lean{hr\_gen\_example\_weights}, \lean{tree\_hr\_cx\_le}, \lean{key\_hr}, \lean{M\_nonneg}, \lean{V\_id}, \lean{hr\_example\_weights}, \lean{hr\_example\_tree}, \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & (iii)$\Rightarrow$(i) in finite trees; two-increment core of (ii)$\Rightarrow$(iii); see (x)\\
 C6 (rest), C7--C11 & --- & paper only\\
 \bottomrule
 \end{tabular}
@@ -837,7 +837,14 @@ Zero tails of $\mu$ are allowed (\lean{V\_flat}: if $\mu$ vanishes on the remain
 $A_\mu$ is already known). Its induction \lean{key\_hr\_gen} uses the coefficient
 $\kappa'=D_r/P_\mu(r)$ when $P_\mu(r)>0$ and $\kappa'=0$ otherwise.
 \lean{hr\_gen\_example\_weights} gives weights with $P_\mu(0)=0<P_\nu(0)$ that satisfy the hypotheses.
-The necessity part (ii)$\Rightarrow$(iii) is not formalized.
+For the necessity part (ii)$\Rightarrow$(iii), only the two-increment core of the case $k\ge1$ is
+formalized: \lean{hr\_necessity\_core} states that if $0\le a'\le a$, $b'\ge0$ and $ab'<a'b$, there are
+$h>0$, $K$, $u>0$ and $q\in(0,1)$ with $(1-q)u-q=0$ such that, for the law of $(X,Y)$ in the proof
+($X=u$ with probability $1-q$ and $Y=0$; $X=-1$ and $Y=\pm h$ with probability $q/2$ each),
+$\E(bX+b'Y-K)^+=0<\E(aX+a'Y-K)^+$, written as explicit three-term sums (\lean{nec\_payoff}).
+The choice of $h$ and $K$ is a particular instance of the choice in the proof.
+\lean{hr\_necessity\_example} instantiates it. The reduction from the chain to $(X,Y)$ (Abel
+summation, positivity, membership in class (ii)) and the case $k=0$ are not formalized.
 \end{enumerate}
 
 \section{Numerical illustration}
