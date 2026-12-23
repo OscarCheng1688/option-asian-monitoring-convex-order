@@ -9,6 +9,7 @@ C3  AsianOrder.call_subgrad
 C3  AsianOrder.call_g_mono
 C3  AsianOrder.key_estimate
 C3  AsianOrder.example_hyps
+C4  AsianOrder.tree_necessity
 C5  AsianOrder.cex_hyps
 C5  AsianOrder.cex_not_monotone
 C5  AsianOrder.cex_fine_value

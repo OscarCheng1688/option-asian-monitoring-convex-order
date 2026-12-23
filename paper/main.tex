@@ -28,14 +28,14 @@
 \begin{abstract}
 For a martingale $S_0,\dots,S_N$ and nonnegative weights $\mu$, let $A_\mu=\sum_i\mu_iS_i$ be the
 weighted (Asian) average. We show that if $S$ is a Markov chain with stochastically monotone
-transition kernels (for example a binomial tree, or the Black--Scholes, Bachelier or exponential
-L\'evy model sampled at finitely many dates), then $A_\mu\cx A_\nu$ in the convex order whenever
+transition kernels (for example the Cox--Ross--Rubinstein tree, or the Black--Scholes, Bachelier or
+exponential L\'evy model sampled at finitely many dates), then $A_\mu\cx A_\nu$ in the convex order whenever
 $\mu$ and $\nu$ have the same total mass and every tail sum $\sum_{i\ge k}\mu_i$ is at most
-$\sum_{i\ge k}\nu_i$. The condition is also necessary for the comparison to hold in all such models.
+$\sum_{i\ge k}\nu_i$. For $S_0>0$ the condition is also necessary for the comparison to hold in all such models.
 For general martingales the condition is not sufficient: an explicit four-date tree shows that
 refining the monitoring grid $\{2,4\}$ to $\{1,2,3,4\}$ can increase a call price. For equally
 spaced grids on $[0,T]$ we get the following. Right-endpoint averages decrease in convex order
-under refinement by an integer factor, but not under other refinements. Every left-endpoint average
+under refinement by an integer factor, but not in general when $n>m$ and $m\nmid n$. Every left-endpoint average
 lies below the continuous average, which lies below every right-endpoint average. Calls and puts on
 the $n$-date average differ from those on the continuous average by at most $c_0/n$, where $c_0$ is
 the at-the-money European call price. The order $1/n$ cannot be improved. The finite-tree version
@@ -97,11 +97,15 @@ for all $n,m\ge1$.
 \item Corollary~\ref{cor:rate} (C8): $0\le\E(R_n-K)^+-\E(A-K)^+\le c_0/n$ and
 $0\le\E(A-K)^+-\E(L_n-K)^+\le c_0/n$ for all strikes $K$, where $c_0=\E(S_T-S_0)^+$.
 The same bounds hold for puts. Proposition~\ref{prop:bach} (C9) shows in the Bachelier model
-that the order $1/n$ is optimal and that the constant is off by at most the factor $4/\sqrt3$
-at the money.
-\item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2), the finite-tree version of
-Theorem~\ref{thm:main} and Proposition~\ref{prop:cex} are formalized in Lean~4
-(Section~\ref{sec:lean}).
+that the order $1/n$ is optimal; at the money, $c_0$ exceeds the true first-order constant
+by the factor $4/\sqrt3$ asymptotically as $n\to\infty$ (and by a factor between $4/\sqrt3$ and
+$2.37$ for every $n$).
+\item Corollary~\ref{cor:rate-r} (C10): with a deterministic interest rate $r\ge0$, the call
+statements of Theorem~\ref{thm:sandwich} and Corollary~\ref{cor:rate} hold in increasing convex
+order.
+\item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
+Theorem~\ref{thm:main}, Theorem~\ref{thm:char} and Proposition~\ref{prop:cex} are formalized in
+Lean~4 (Section~\ref{sec:lean}).
 \end{itemize}
 
 The proof of Theorem~\ref{thm:main} is short. By convexity,
@@ -118,7 +122,7 @@ Fix $N\ge1$ and dates $0,1,\dots,N$. On a probability space $(\Omega,\mathcal F,
 $S=(S_0,\dots,S_N)$ be real-valued and integrable, with $S_0=s_0\in\R$ deterministic. Let
 $\mathcal F_k=\sigma(S_0,\dots,S_k)$, and assume $S$ is a martingale with respect to
 $(\mathcal F_k)$. Financially, $S$ is the (forward or discounted) price under a risk-neutral
-measure with zero interest rate; Remark~\ref{rem:rate} discusses deterministic interest rates. We
+measure with zero interest rate; Corollary~\ref{cor:rate-r} treats deterministic interest rates. We
 write $\Delta S_k=S_k-S_{k-1}$. Weights are vectors $\mu=(\mu_0,\dots,\mu_N)\in[0,\infty)^{N+1}$,
 \[
 A_\mu=\sum_{i=0}^N\mu_iS_i,\qquad T_\mu(k)=\sum_{i=k}^N\mu_i\quad(0\le k\le N).
@@ -130,26 +134,33 @@ part, so $\E f(X)\in(-\infty,\infty]$ is well defined.)
 
 \begin{definition}[Class $\mathcal M$]\label{def:M}
 $S$ belongs to class $\mathcal M$ if it is a time-inhomogeneous Markov chain in the following
-sense. There are probability kernels $K_k$ ($1\le k\le N$) from $\R$ to $\R$ such that
+sense. There are probability kernels $Q_k$ ($1\le k\le N$) from $\R$ to $\R$ such that
 \begin{enumerate}
-\item[(i)] $\mathbb P(S_k\in B\mid\mathcal F_{k-1})=K_k(S_{k-1},B)$ a.s. for Borel $B$
+\item[(i)] $\mathbb P(S_k\in B\mid\mathcal F_{k-1})=Q_k(S_{k-1},B)$ a.s. for Borel $B$
 (Markov property);
-\item[(ii)] for every $x\in\R$, $\int|y|\,K_k(x,dy)<\infty$ and $\int y\,K_k(x,dy)=x$
+\item[(ii)] for every $x\in\R$, $\int|y|\,Q_k(x,dy)<\infty$ and $\int y\,Q_k(x,dy)=x$
 (martingale kernels);
-\item[(iii)] for $x\le x'$ and every $y\in\R$, $K_k(x,(y,\infty))\le K_k(x',(y,\infty))$
+\item[(iii)] for $x\le x'$ and every $y\in\R$, $Q_k(x,(y,\infty))\le Q_k(x',(y,\infty))$
 (stochastic monotonicity).
 \end{enumerate}
 \end{definition}
 
 \begin{example}\label{ex:M}
 (a) \emph{Independent returns.} $S_k=S_{k-1}R_k$ with $R_1,\dots,R_N\ge0$ independent and
-$\E R_k=1$. Here $K_k(x,\cdot)$ is the law of $xR_k$; since $xR_k\le x'R_k$ pointwise for
+$\E R_k=1$. Here $Q_k(x,\cdot)$ is the law of $xR_k$; since $xR_k\le x'R_k$ pointwise for
 $x\le x'$, (iii) holds. This covers the Cox--Ross--Rubinstein tree with zero interest rate,
 $R_k\in\{u,d\}$ with $\mathbb P(R_k=u)=(1-d)/(u-d)$. It also covers the Black--Scholes model and
 exponential L\'evy martingales sampled at finitely many dates.
 (b) \emph{Independent increments.} $S_k=S_{k-1}+X_k$ with $X_k$ independent, integrable and
 centred (e.g.\ the Bachelier model with time-dependent volatility).
 (c) Composition: a chain in which each step is of type (a) or (b).
+(d) \emph{Two-point local volatility.} $S_k=S_{k-1}+\sigma_k(S_{k-1})\varepsilon_k$ with
+$\sigma_k\ge0$ Borel and $\varepsilon_k=\pm1$ fair coins, independent. Here
+$Q_k(x,\cdot)=\frac12(\delta_{x-\sigma_k(x)}+\delta_{x+\sigma_k(x)})$, and (iii) holds if and
+only if $x\mapsto x-\sigma_k(x)$ and $x\mapsto x+\sigma_k(x)$ are both nondecreasing, i.e.\
+$|\sigma_k(x)-\sigma_k(x')|\le|x-x'|$. (The two quantile functions are ordered iff the lower
+and the upper points are ordered.) The chain of Proposition~\ref{prop:cex} below is of this form
+with $\sigma_3=4\cdot\mathbf 1_{(-\infty,10)}$, which is not $1$-Lipschitz.
 \end{example}
 
 \subsection{Three lemmas}
@@ -173,7 +184,7 @@ $\E[h(X)(X-m)]=\E[(h(X)-h(m))(X-m)]+h(m)\E[X-m]\ge0$.
 \end{proof}
 
 \begin{lemma}[Monotone representation]\label{lem:repr}
-Let $S\in\mathcal M$ with kernels $K_k$ and let $F_{k,x}(y)=K_k(x,(-\infty,y])$. Define
+Let $S\in\mathcal M$ with kernels $Q_k$ and let $F_{k,x}(y)=Q_k(x,(-\infty,y])$. Define
 \[\Psi_k(x,u)=\inf\{y\in\R:F_{k,x}(y)\ge u\},\qquad x\in\R,\ u\in(0,1).\]
 Then:
 \begin{enumerate}
@@ -183,14 +194,14 @@ $S'_k=\Psi_k(S'_{k-1},U_k)$ defines a process with the same law as $S$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-(1) For fixed $x$, $u\mapsto\Psi_k(x,u)$ is the quantile function of $K_k(x,\cdot)$, hence
+(1) For fixed $x$, $u\mapsto\Psi_k(x,u)$ is the quantile function of $Q_k(x,\cdot)$, hence
 nondecreasing. By (iii), $F_{k,x'}\le F_{k,x}$ for $x\le x'$, so
 $\{y:F_{k,x'}(y)\ge u\}\subseteq\{y:F_{k,x}(y)\ge u\}$ and $\Psi_k(x,u)\le\Psi_k(x',u)$.
 By right-continuity of $F_{k,x}$, $\{\Psi_k\le y\}=\{(x,u):u\le F_{k,x}(y)\}$, which is Borel
-because $x\mapsto K_k(x,(-\infty,y])$ is Borel.
-(2) Given $S'_{k-1}=x$, $S'_k=\Psi_k(x,U_k)$ has law $K_k(x,\cdot)$ (quantile transform), and $U_k$
+because $x\mapsto Q_k(x,(-\infty,y])$ is Borel.
+(2) Given $S'_{k-1}=x$, $S'_k=\Psi_k(x,U_k)$ has law $Q_k(x,\cdot)$ (quantile transform), and $U_k$
 is independent of $(U_1,\dots,U_{k-1})$. So $S'$ is a Markov chain with initial value $s_0$ and
-kernels $K_k$. By (i), so is $S$. The finite-dimensional law of a Markov chain is determined by its
+kernels $Q_k$. By (i), so is $S$. The finite-dimensional law of a Markov chain is determined by its
 initial law and kernels.
 \end{proof}
 
@@ -220,7 +231,7 @@ Let $S\in\mathcal M$ and let $\mu,\nu\in[0,\infty)^{N+1}$.
 
 Moving weight to later dates (keeping the total) is the basic operation that satisfies the
 hypothesis of~(a). For example, $T_\mu\le T_\nu$ holds when $\nu$ is obtained from $\mu$ by
-transferring mass from a date $i$ to a later date $j>i$. Conversely, if the totals agree, then
+transferring mass from a date $i$ to a later date $j>i$. Conversely, if the totals agree and are positive, then
 $T_\mu\le T_\nu$ says exactly that $\nu/T_\nu(0)$ dominates $\mu/T_\mu(0)$ in the usual
 (first-order) stochastic order of distributions on $\{0,\dots,N\}$.
 
@@ -244,15 +255,15 @@ $T_\mu(0)=T_\nu(0)=1$ and $T_\mu(k)\le T_\nu(k)$ for all $k$, but
 \[
 \E\big(A_\mu-11\big)^+=\tfrac1{16}>0=\E\big(A_\nu-11\big)^+ .
 \]
-In particular $A_\mu\cx A_\nu$ fails. Since $\operatorname{Var}A_\mu=\frac{41}{16}<\frac72=\operatorname{Var}A_\nu$,
+In particular $A_\mu\cx A_\nu$ fails. Since $\operatorname{Var}A_\mu=\frac{41}{16}<3=\operatorname{Var}A_\nu$,
 $A_\nu\cx A_\mu$ fails as well: the two averages are not comparable.
 \end{proposition}
 
 \begin{remark}
 The example is a Markov chain: from state $9$ the price spreads to $\{5,13\}$, and from state $11$
-it stays. Monotonicity fails because $K_3(9,(12,\infty))=\frac12>0=K_3(11,(12,\infty))$. Hence the
+it stays. Monotonicity fails because $Q_3(9,(12,\infty))=\frac12>0=Q_3(11,(12,\infty))$. Hence the
 first-order term $\E[g(A_\mu)\Delta S_2]$ in the proof of Theorem~\ref{thm:main} is negative for
-$g=\mathbf 1_{(11,\infty)}$: it equals $-\frac14$. (The averages over growing horizons
+$g=f'_+=\mathbf 1_{[11,\infty)}$, $f(x)=(x-11)^+$: it equals $-\frac14$. (The averages over growing horizons
 studied in~\cite{BY09,EY18} are a different comparison; Proposition~\ref{prop:cex} concerns grid
 refinement on a fixed horizon.)
 \end{remark}
@@ -314,18 +325,17 @@ and $n\big(\E(R_n-s_0)^+-\E(A-s_0)^+\big)\to\frac{\sqrt3}{4}\,c_0$ as $n\to\inft
 $c_0=\sigma\sqrt T/\sqrt{2\pi}$.
 \end{proposition}
 
-\begin{remark}[Interest rates; sketch, not a claim]\label{rem:rate}
-If the interest rate is a deterministic $r\ge0$ and $\tilde S_t=e^{-rt}S_t$ is the martingale,
-then $R_n=\sum_i\frac{e^{rt_i}}n\tilde S_{t_i}$ is a weighted average of $\tilde S$ whose weights
-have total mass depending on $n$. With $\tilde\mu_i=e^{rt_i}/n$, the tail sums of the
-right-endpoint weights dominate those of the continuous weight $e^{rt}dt/T$, which in turn dominate
-the left-endpoint ones, \emph{including} the total mass, because $t\mapsto e^{rt}$ is nondecreasing.
-(Left and right Riemann sums of the nondecreasing function $e^{rt}$ bracket its integral.)
-Theorem~\ref{thm:main}(b) and the argument of Theorem~\ref{thm:sandwich} should then give
-$L_n\icx A\icx R_m$ for $s_0\ge0$, and hence the call inequalities of Corollary~\ref{cor:rate}
-with $c_0=\E(S_T-s_0)^+$, up to the discount factor. We only sketch this extension; it is not
-among the claims of this paper.
-\end{remark}
+\begin{corollary}[Deterministic interest rate; C10]\label{cor:rate-r}
+Let $r\ge0$ and let $S=(S_t)_{t\in[0,T]}$ be c\`adl\`ag with $S_0=s_0\ge0$. Suppose that the
+discounted price $\tilde S_t=e^{-rt}S_t$ is a martingale (with respect to its natural filtration)
+satisfying $(\mathcal M_c)$. Define $R_n$, $L_n$ and $A$ as above, from the undiscounted prices $S$.
+Then $L_n\icx A\icx R_m$ for all $n,m\ge1$, and for every $K\in\R$ and $n\ge1$
+\[
+0\le\E(R_n-K)^+-\E(A-K)^+\le\frac{c_r}n,\qquad 0\le\E(A-K)^+-\E(L_n-K)^+\le\frac{c_r}n,
+\qquad c_r=\E(S_T-s_0)^+ .
+\]
+The call prices are these expectations multiplied by $e^{-rT}$.
+\end{corollary}
 
 \section{Proofs}
 
@@ -368,9 +378,10 @@ a.s. Since $\Delta S_k$ is $\mathcal F_k$-measurable and integrable,
 independent of $\mathcal F_{k-1}$ and $(a_k,S_{k-1})$ is $\mathcal F_{k-1}$-measurable. Again by
 the freezing lemma, $\E[G(a_k,S_k)(S_k-S_{k-1})\mid\mathcal F_{k-1}]=\varphi(a_k,S_{k-1})$, where
 \[
-\varphi(a,s)=\E\big[G(a,X_s)(X_s-s)\big],\qquad X_s=\Psi_k(s,U_k)\sim K_k(s,\cdot).
+\varphi(a,s)=\E\big[G(a,X_s)(X_s-s)\big],\qquad X_s=\Psi_k(s,U_k)\sim Q_k(s,\cdot).
 \]
-By Definition~\ref{def:M}(ii), $X_s$ is integrable with mean $s$. The function $h=G(a,\cdot)$ is
+By Definition~\ref{def:M}(ii), $X_s$ is integrable with mean $s$; since $|G|\le\sup|g|$, the
+random variable $G(a,X_s)(X_s-s)$ is integrable for every $(a,s)$, as the freezing lemma requires. The function $h=G(a,\cdot)$ is
 nondecreasing, bounded and Borel, so Lemma~\ref{lem:cheb} gives $\varphi(a,s)\ge0$ for all
 $(a,s)$. Hence $\E[g(A_\mu)\Delta S_k]=\E\varphi(a_k,S_{k-1})\ge0$, and~\eqref{eq:first} is
 $\ge0$. \qed
@@ -387,17 +398,19 @@ $A_\nu=\tau s_0+T_\nu(k)\theta s_0\varepsilon$. For the convex function $f(x)=|x
 $\E f(A_\mu)=T_\mu(k)\theta s_0>T_\nu(k)\theta s_0=\E f(A_\nu)$, contradicting (ii). \qed
 
 \subsection{Proof of Proposition~\ref{prop:cex}}
-Define kernels on all of $\R$ by $K_1(x,\cdot)=K_4(x,\cdot)=\delta_x$,
-$K_2(x,\cdot)=\frac12(\delta_{x-1}+\delta_{x+1})$, and $K_3(x,\cdot)=\frac12(\delta_{x-4}+\delta_{x+4})$
-for $x<10$, $K_3(x,\cdot)=\delta_x$ for $x\ge10$. Each $K_k(x,\cdot)$ has mean $x$ for every
+Define kernels on all of $\R$ by $Q_1(x,\cdot)=Q_4(x,\cdot)=\delta_x$,
+$Q_2(x,\cdot)=\frac12(\delta_{x-1}+\delta_{x+1})$, and $Q_3(x,\cdot)=\frac12(\delta_{x-4}+\delta_{x+4})$
+for $x<10$, $Q_3(x,\cdot)=\delta_x$ for $x\ge10$. Each $Q_k(x,\cdot)$ has mean $x$ for every
 $x\in\R$, and $S$ is the Markov chain with these kernels started at $10$. So (i) and (ii) of
-Definition~\ref{def:M} hold, while (iii) fails at $k=3$. The three paths
+Definition~\ref{def:M} hold. Since $\mathbb P(S_2=9)=\mathbb P(S_2=11)=\frac12>0$, every family
+of kernels satisfying (i) has $Q_3(9,\cdot)=\frac12(\delta_5+\delta_{13})$ and $Q_3(11,\cdot)=\delta_{11}$,
+so (iii) fails for every such choice. The three paths
 $(S_1,\dots,S_4)$, with probabilities $\frac12,\frac14,\frac14$, are $(10,11,11,11)$,
 $(10,9,13,13)$ and $(10,9,5,5)$. Hence $A_\nu=\frac{S_2+S_4}2\in\{11,11,7\}$ and
 $A_\mu=\frac{S_1+S_2+S_3+S_4}4\in\{\frac{43}4,\frac{45}4,\frac{29}4\}$. The tail sums are
 $T_\mu=(1,1,\frac34,\frac12,\frac14)$ and $T_\nu=(1,1,1,\frac12,\frac12)$. The call values are
 $\E(A_\nu-11)^+=0$ and $\E(A_\mu-11)^+=\frac14\cdot\frac14=\frac1{16}$. Both means equal $10$;
-$\operatorname{Var}A_\nu=\frac12\cdot1+\frac14\cdot1+\frac14\cdot9=\frac72$ and
+$\operatorname{Var}A_\nu=\frac12\cdot1+\frac14\cdot1+\frac14\cdot9=3$ and
 $\operatorname{Var}A_\mu=\frac12\cdot\frac9{16}+\frac14\cdot\frac{25}{16}+\frac14\cdot\frac{121}{16}=\frac{41}{16}$. \qed
 
 \subsection{Proof of Corollary~\ref{cor:grids}}
@@ -419,7 +432,7 @@ Theorem~\ref{thm:main}(a).
 Apply Theorem~\ref{thm:main}(a).
 (c) Let $m\nmid n$ (so $m\ge2$) and put $b=\lceil n/m\rceil/n$. Then $1/m<b$, since $n/m$ is not an
 integer. No point $iT/n$ lies in $(T/m,bT)$, and no point $iT/m$ lies in $(T/m,2T/m)$. Choose
-$0<\delta<\min(b,2/m)-1/m$ and let $S_t=s_0\exp\big(\int_0^t\sigma(u)\,dW_u-\frac12\int_0^t\sigma(u)^2du\big)$
+$0<\delta<\min(b,2/m)-1/m$ (then $T/m+\delta T<T$, since $\min(b,2/m)\le1$) and let $S_t=s_0\exp\big(\int_0^t\sigma(u)\,dW_u-\frac12\int_0^t\sigma(u)^2du\big)$
 with $\sigma=\mathbf 1_{(T/m,\,T/m+\delta T)}$. Then $S_t=s_0$ for $t\le T/m$ and $S_t=s_0Z$ for
 $t\ge T/m+\delta T$, where $Z$ is lognormal with $\E Z=1$ and $\E|Z-1|>0$. Each monitoring time
 lies outside the interval of randomness, so $R_n=s_0\big((1-w_n)+w_nZ\big)$ with
@@ -432,18 +445,18 @@ increments, so $(\mathcal M_c)$ holds. \qed
 \subsection{Proof of Theorem~\ref{thm:sandwich}}
 The process $(t,\omega)\mapsto S_t(\omega)$ is c\`adl\`ag, hence jointly measurable, so $A$ is a
 random variable. By Fubini, $\E|A|\le\frac1T\int_0^T\E|S_t|\,dt\le\E|S_T|$, because
-$|S_t|\le\E[|S_T|\mid\mathcal F_t]$. Let $N$ run through the multiples of $nm$ and let
-$t^+_N=\lceil Nt/T\rceil T/N$ for $t\in(0,T]$. Then
+$|S_t|\le\E[|S_T|\mid\mathcal F_t]$. For $J\ge1$ let $t^+_J=\lceil Jt/T\rceil T/J$ for $t\in(0,T]$, so that
+$R_J=\frac1T\int_0^TS_{t^+_J}\,dt$ and
 \[
-\E|R_N-A|\le\frac1T\int_0^T\E|S_{t^+_N}-S_t|\,dt .
+\E|R_J-A|\le\frac1T\int_0^T\E|S_{t^+_J}-S_t|\,dt .
 \]
-For fixed $t$, $t^+_N\downarrow t$ with $t^+_N\ge t$, so $S_{t^+_N}\to S_t$ a.s.\ by
+For fixed $t$, $t\le t^+_J\le t+T/J$, so $t^+_J\to t$ from above and $S_{t^+_J}\to S_t$ a.s.\ by
 right-continuity. The family $\{S_u:u\le T\}$ is uniformly integrable, since
-$S_u=\E[S_T\mid\mathcal F_u]$. Hence $\E|S_{t^+_N}-S_t|\to0$ (Vitali). Moreover
-$\E|S_{t^+_N}-S_t|\le2\E|S_T|$, so dominated convergence in $t$ gives $\E|R_N-A|\to0$. Since
-$L_N=R_N-(S_T-s_0)/N$, also $\E|L_N-A|\to0$. Let $f$ be convex and $\ell$-Lipschitz. By
-Corollary~\ref{cor:grids}(b), $\E f(L_n)\le\E f(R_N)$ and $\E f(L_N)\le\E f(R_m)$. Since
-$|\E f(R_N)-\E f(A)|\le\ell\,\E|R_N-A|\to0$, and likewise for $L_N$, we get
+$S_u=\E[S_T\mid\mathcal F_u]$. Hence $\E|S_{t^+_J}-S_t|\to0$ (Vitali). Moreover
+$\E|S_{t^+_J}-S_t|\le2\E|S_T|$, so dominated convergence in $t$ gives $\E|R_J-A|\to0$. Since
+$L_J=R_J-(S_T-s_0)/J$, also $\E|L_J-A|\to0$. Let $f$ be convex and $\ell$-Lipschitz. By
+Corollary~\ref{cor:grids}(b), $\E f(L_n)\le\E f(R_J)$ and $\E f(L_J)\le\E f(R_m)$ for every $J$.
+Since $|\E f(R_J)-\E f(A)|\le\ell\,\E|R_J-A|\to0$, and likewise for $L_J$, we get
 $\E f(L_n)\le\E f(A)\le\E f(R_m)$. Lemma~\ref{lem:lip} extends this to all convex $f$. \qed
 
 \subsection{Proof of Corollary~\ref{cor:rate}}
@@ -453,8 +466,39 @@ $(K-y)^+-(K-x)^+\le(x-y)^+$, valid for all $x,y,K$. They give
 \[
 \E(R_n-K)^+-\E(A-K)^+\le\E(R_n-K)^+-\E(L_n-K)^+\le\E(R_n-L_n)^+=\frac{c_0}{n},
 \]
-and the same bound for $\E(A-K)^+-\E(L_n-K)^+$. For puts, $\E(K-L_n)^+-\E(K-R_n)^+\le\E(L_n-R_n)^+
-=\E(s_0-S_T)^+/n$, and $\E(s_0-S_T)^+=\E(S_T-s_0)^+$ because $\E S_T=s_0$. \qed
+and in the same way $\E(A-K)^+-\E(L_n-K)^+\le\E(R_n-K)^+-\E(L_n-K)^+\le c_0/n$. For puts, use
+$(K-x)^+=(x-K)^+-(x-K)$ and $\E R_n=\E A=\E L_n=s_0$: each difference of put expectations equals
+the corresponding difference of call expectations, e.g.\
+$\E(K-R_n)^+-\E(K-A)^+=\E(R_n-K)^+-\E(A-K)^+$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:rate-r}}
+Write $e(u)=e^{ru}$, a nondecreasing function. Fix $n,m$ and $J\ge1$, and let $M=nmJ$ and $t_l=lT/M$.
+On this grid, $R_n,L_n,R_{nJ},L_{nJ},R_m$ and $L_{mJ}$ are weighted averages of
+$\tilde S_{t_0},\dots,\tilde S_{t_M}$ with nonnegative weights: a monitoring date $t$ carries weight
+$e(t)$ times its weight in the undiscounted average. For a grid of mesh $h=T/q$ ($q\mid M$), the
+right-endpoint average puts weight $\frac1qe(ih)$ on $ih$ ($1\le i\le q$) and the left-endpoint
+average puts weight $\frac1qe(ih)$ on $ih$ ($0\le i\le q-1$). For $0\le l\le M$, let
+$I_l=[t_l,T]$ and $x=t_l$. Since $e$ is nondecreasing,
+\[
+\tfrac1qe(ih)\le\tfrac1T\int_{ih}^{(i+1)h}e(u)\,du,\qquad \tfrac1qe(ih)\ge\tfrac1T\int_{(i-1)h}^{ih}e(u)\,du .
+\]
+For the left-endpoint average, the points $ih\ge x$ with $i\le q-1$ have intervals $[ih,(i+1)h]$
+that are disjoint and contained in $I_l$. For the right-endpoint average, the points $ih\ge x$
+with $1\le i\le q$ have intervals $[(i-1)h,ih]$ that cover $I_l$, because $(\lceil x/h\rceil-1)h<x$
+when $x>0$, and all of $[0,T]$ when $x=0$. Summing gives, for every $l$ (including $l=0$, the total
+mass),
+\[
+T_{L}(l)\le\frac1T\int_{t_l}^Te(u)\,du\le T_{R}(l)
+\]
+for any left-endpoint average $L$ and any right-endpoint average $R$ whose dates lie on the grid. By
+Theorem~\ref{thm:main}(b), applied to the chain $(\tilde S_{t_l})_l$ (in $\mathcal M$ by
+$(\mathcal M_c)$, with $\tilde S_0=s_0\ge0$), $L_n\icx R_{nJ}$ and $L_{mJ}\icx R_m$. As in the proof
+of Theorem~\ref{thm:sandwich}, $\E|R_{nJ}-A|\to0$ and $\E|L_{mJ}-A|\to0$ as $J\to\infty$. Indeed,
+$S_t=e(t)\tilde S_t$ is right-continuous, $\{S_u:u\le T\}$ is uniformly integrable because
+$|S_u|\le e(T)\E[|\tilde S_T|\mid\mathcal F_u]$, and $R_q-L_q=(S_T-s_0)/q$. For nondecreasing convex
+Lipschitz $f$ we obtain $\E f(L_n)\le\E f(A)\le\E f(R_m)$, and Lemma~\ref{lem:lip} gives
+$L_n\icx A\icx R_m$. The upper bounds follow as in Corollary~\ref{cor:rate}: $R_n-L_n=(S_T-s_0)/n$,
+and $(x-K)^+-(y-K)^+\le(x-y)^+$. \qed
 
 \subsection{Proof of Proposition~\ref{prop:bach}}
 Write $\Delta_k=W_{kT/n}-W_{(k-1)T/n}$. Lemma~\ref{lem:abel} gives
@@ -483,7 +527,8 @@ Lemma~\ref{lem:abel} (C1) & \lean{abel\_identity} & full\\
 Lemma~\ref{lem:cheb} (C2) & \lean{chebyshev\_step} & finitely supported laws\\
 Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{tree\_call\_le}, \lean{key\_estimate}, \lean{call\_subgrad}, \lean{call\_g\_mono}, \lean{example\_hyps} & finite trees, see (i)--(iv)\\
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
-C4, C6--C9 & --- & paper only\\
+Theorem~\ref{thm:char} (C4) & \lean{tree\_necessity} (with \lean{tree\_cx\_le}) & finite trees, see (viii)\\
+C6--C10 & --- & paper only\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -518,8 +563,14 @@ the conclusion fails. The values $1/16$ and $0$ are computed exactly.
 \item[(vi)] \emph{Satisfiability.} \lean{example\_hyps} exhibits a two-step multiplicative tree
 (up factor $2$, down factor $\frac12$, up probability $\frac13$) and weights for which all
 hypotheses of \lean{tree\_cx\_le} hold.
-\item[(vii)] Not formalized: Lemmas~\ref{lem:repr}, \ref{lem:lip}, the measure-theoretic version of
-Theorem~\ref{thm:main}, Theorem~\ref{thm:char}, and all of Section~4 (continuous time).
+\item[(vii)] Not formalized: Lemmas~\ref{lem:repr}, \ref{lem:lip}, the measure-theoretic versions of
+Theorems~\ref{thm:main} and~\ref{thm:char}, and all of Section~4 (continuous time and grids).
+\item[(viii)] \emph{Necessity.} \lean{tree\_necessity} shows: if $D_k<0$ for some $k<N$, then the
+tree with $S_0=0$, a single fair $\pm1$ step (arriving at the date with $k$ remaining steps) and
+all other steps deterministic satisfies every hypothesis of \lean{tree\_cx\_le}, and
+$\E|A_\nu|<\E|A_\mu|$. This is the additive analogue of the multiplicative two-point model used in
+the proof of Theorem~\ref{thm:char}. The equal-mass part of (ii)$\Rightarrow$(iii) (constant chain)
+is not formalized.
 \end{enumerate}
 
 \section{Numerical illustration}
@@ -527,7 +578,8 @@ All parameters are synthetic. In a CRR tree with zero interest rate, $s_0=100$, 
 $d=1/u$ and $10$ steps, exact enumeration of all $2^{10}$ paths
 (\texttt{numerics/crr\_check.py}) gives the call prices below. Here $R_n$ and $L_n$ use the dates
 $\{10i/n\}$ and $c_0=\E(S_{10}-s_0)^+=9.4465$.
-The prices are monotone in $n$ as predicted by Corollary~\ref{cor:grids}(a),(b). The gap
+The prices are monotone in $n$. Corollary~\ref{cor:grids}(a),(b) predicts this for the pairs
+$n\mid n'$; for $n=2$ versus $n=5$ it is observed, not predicted. The gap
 $\E(R_n-K)^+-\E(L_n-K)^+$ never exceeds $c_0/n$, with equality for $n=1$, $K=s_0$. In 3000 random
 pairs $(\mu,\nu)$ satisfying the hypothesis of Theorem~\ref{thm:main}(a), and 41 strikes each, no
 violation of $\E(A_\mu-K)^+\le\E(A_\nu-K)^+$ occurred (tolerance $10^{-10}$). This is a consistency
