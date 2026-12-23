@@ -23,3 +23,6 @@ C6  AsianOrder.gridR_partial
 C6  AsianOrder.gridR_total
 C6  AsianOrder.gridR_tail
 C6  AsianOrder.tree_grid_cx_le
+C12  AsianOrder.scale_step
+C12  AsianOrder.uniform_tail_ratio
+C12  AsianOrder.scale_step_example

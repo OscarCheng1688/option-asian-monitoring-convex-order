@@ -5,3 +5,4 @@ import AsianOrder.Necessity
 import AsianOrder.NecessityPos
 import AsianOrder.Characterization
 import AsianOrder.Grid
+import AsianOrder.HazardRate
