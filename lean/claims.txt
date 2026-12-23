@@ -15,3 +15,6 @@ C5  AsianOrder.cex_not_monotone
 C5  AsianOrder.cex_fine_value
 C5  AsianOrder.cex_coarse_value
 C5  AsianOrder.cex_call_reversed
+C4  AsianOrder.V_above_gen
+C4  AsianOrder.tree_necessity_mass
+C4  AsianOrder.tree_necessity_pos
