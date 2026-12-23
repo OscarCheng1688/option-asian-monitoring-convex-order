@@ -26,3 +26,9 @@ C6  AsianOrder.tree_grid_cx_le
 C12  AsianOrder.scale_step
 C12  AsianOrder.uniform_tail_ratio
 C12  AsianOrder.scale_step_example
+C12  AsianOrder.tree_hr_cx_le
+C12  AsianOrder.key_hr
+C12  AsianOrder.M_nonneg
+C12  AsianOrder.V_id
+C12  AsianOrder.hr_example_weights
+C12  AsianOrder.hr_example_tree
