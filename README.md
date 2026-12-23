@@ -43,6 +43,9 @@ Asian prices?
   `F(R_m) ≤ F(R_n) ≤ F(L_n) ≤ F(L_m)` for `m | n`. The reduction (change of numéraire and time
   reversal) is that of Eberlein–Papapantoleon (2005). Within this model class the head-sum condition
   is also necessary.
+* **C14 (Corollary 4.8).** In the same model class with càdlàg paths and the continuous average
+  `A = (1/T)∫ S_t dt`: `F(R_n) ≤ F(A) ≤ F(L_n)` for floating-strike calls and puts, and both gaps are
+  at most `|λ| c₀ / n` with `c₀ = E(S_T − s₀)^+`.
 
 ## Status
 
@@ -61,11 +64,12 @@ Asian prices?
 | C10 Interest rate and dividend yield, r ≥ q (Corollary 4.6) | yes | paper only | — | reviewed (latest: d78bcad): no errors found |
 | C11 Constant c_0/n best possible (Proposition 4.5) | yes | paper only | — | reviewed (latest: d78bcad): no errors found |
 | C13 Floating strike (Corollary 4.7) | yes | paper only | — | not yet reviewed |
+| C14 Floating strike vs continuous average (Corollary 4.8) | yes | paper only | — | not yet reviewed |
 
 The "Review" column summarizes the independent review reports written for handed-off commits (it is
 maintained by the repository author, not by the reviewer). Reviews of commits c832917 to d78bcad found no
 mathematical errors; the requested literature comparison is in Section 1 of the paper (Theorem 3.1(a) and
-Remark 3.6(c) are known results, see above). Later commits (including C13) have not been reviewed yet.
+Remark 3.6(c) are known results, see above). Later commits (including C13, C14) have not been reviewed yet.
 
 "Formalized" means zero `sorry`, only the standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`) according to the CI report, and a Lean statement checked against the paper. The exact

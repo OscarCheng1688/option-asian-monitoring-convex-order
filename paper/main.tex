@@ -154,6 +154,9 @@ puts are ordered in the \emph{reverse} direction: more weight on early dates (la
 gives larger prices, and $F(R_m)\le F(R_n)\le F(L_n)\le F(L_m)$ for $m\mid n$; the head-sum condition
 is also necessary within this model class. The reduction to
 Theorem~\ref{thm:main}(a) is the change of num\'eraire and time reversal of~\cite{EP05}.
+\item Corollary~\ref{cor:float-rate} (C14): in the same model class with c\`adl\`ag paths,
+$F(R_n)\le F(A)\le F(L_n)$ for the continuous average $A$, and both gaps are at most $|\lambda|c_0/n$,
+$c_0=\E(S_T-s_0)^+$.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
 Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, of
 Proposition~\ref{prop:cex}, of the statement $R_n\cx R_m$ ($m\mid n$) in Corollary~\ref{cor:grids}(a), and of
@@ -518,6 +521,17 @@ floating- and fixed-strike Asian options for exponential L\'evy processes; we us
 independent returns in discrete time, where it is elementary. We have not found the ordering in
 (a) or (b) stated in~\cite{EP05}. Part (c) shows that the head-sum condition is also necessary; its proof uses only the constant chain and models with a single non-trivial two-point return.
 
+\begin{corollary}[Floating strike, continuous average; C14]\label{cor:float-rate}
+Let $S$ be as in Corollary~\ref{cor:float}(b) and in addition c\`adl\`ag, let $A=\frac1T\int_0^TS_t\,dt$,
+$c_0=\E(S_T-s_0)^+$, $\lambda\in\R$, and let $F$ be as in Corollary~\ref{cor:float}(b). Then for every $n\ge1$
+\[
+0\le F(A)-F(R_n)\le\frac{|\lambda|\,c_0}{n},\qquad 0\le F(L_n)-F(A)\le\frac{|\lambda|\,c_0}{n}.
+\]
+\end{corollary}
+
+This is the floating-strike counterpart of Corollary~\ref{cor:rate}, with the order of $R_n$ and
+$L_n$ reversed. We do not know whether the constant $|\lambda|c_0$ is best possible.
+
 \section{Proofs}\label{sec:proofs}
 
 \subsection{Proof of Theorem~\ref{thm:main}}
@@ -806,6 +820,29 @@ $A_\mu=s_0H_\mu(i)+(\tau-H_\mu(i))S_N$. With $\lambda=1/\tau$,
 \E(1-\rho_{i+1})^+=\frac{1+\theta}2\Bigl(1-\frac1{1+\theta}\Bigr)=\frac\theta2,\]
 so $\E(\lambda A_\mu-S_N)^+=s_0H_\mu(i)\theta/(2\tau)>s_0H_\nu(i)\theta/(2\tau)=\E(\lambda A_\nu-S_N)^+$, a
 contradiction. \qed
+
+\subsection{Proof of Corollary~\ref{cor:float-rate}}
+Since $S\ge0$ is c\`adl\`ag, it is jointly measurable, $A$ is well defined and, by Tonelli,
+$\E A=\frac1T\int_0^T\E S_t\,dt=s_0$; also $\E R_n=\E L_n=s_0$ because $\E S_t=s_0\E Z_t=s_0$.
+It suffices to treat the call $F(X)=\E(S_T-\lambda X)^+$: for $X\in\{A,R_n,L_n\}$ we have
+$X\ge0$, $\E X=s_0$, and $(\lambda X-S_T)^+=(S_T-\lambda X)^+-S_T+\lambda X$, so the put value is
+the call value plus the constant $(\lambda-1)s_0$, and both differences in the statement are
+unchanged. If $\lambda\le0$ then $(S_T-\lambda X)^+=S_T+|\lambda|X$ and $F(X)=(1+|\lambda|)s_0$
+for all three $X$, so the claim holds. Let $\lambda>0$.
+
+\emph{Sandwich.} Fix $n$ and let $k\ge1$. By Corollary~\ref{cor:float}(b)(i) with $(m,n)$ replaced by $(n,kn)$,
+\[F(R_n)\le F(R_{kn})\le F(L_{kn})\le F(L_n).\]
+Each path $t\mapsto S_t$ is c\`adl\`ag, hence bounded on $[0,T]$ with at most countably many
+discontinuities, hence Riemann integrable; so $R_{kn}\to A$ and $L_{kn}\to A$ pointwise as
+$k\to\infty$. Since $0\le(S_T-\lambda X)^+\le S_T$ for $X\ge0$ and $\E S_T=s_0<\infty$, dominated
+convergence gives $F(R_{kn})\to F(A)$ and $F(L_{kn})\to F(A)$. Hence $F(R_n)\le F(A)\le F(L_n)$.
+
+\emph{Rate.} The function $x\mapsto(S_T-\lambda x)^+$ is $\lambda$-Lipschitz and non-increasing, so
+$(S_T-\lambda L_n)^+-(S_T-\lambda R_n)^+\le\lambda(R_n-L_n)^+$ pointwise. As
+$R_n-L_n=(S_T-s_0)/n$,
+\[F(L_n)-F(R_n)\le\frac{\lambda}{n}\E(S_T-s_0)^+=\frac{\lambda c_0}{n}.\]
+Both differences $F(A)-F(R_n)$ and $F(L_n)-F(A)$ are non-negative by the sandwich and their sum is
+$F(L_n)-F(R_n)$, so each is at most $\lambda c_0/n$. \qed
 
 \subsection{Proof of Proposition~\ref{prop:bach}}
 Write $\Delta_k=W_{kT/n}-W_{(k-1)T/n}$. Lemma~\ref{lem:abel} gives
