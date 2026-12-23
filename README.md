@@ -13,10 +13,14 @@ Asian prices?
 * **C3 (Theorem 3.1).** Suppose `S` is a Markov chain with stochastically monotone martingale kernels
   (e.g. CRR trees, Black–Scholes / exponential Lévy / Bachelier models sampled at finitely many
   dates). If `μ, ν` have equal total mass and tail sums `Σ_{i≥k} μ_i ≤ Σ_{i≥k} ν_i` for all `k ≥ 1`,
-  then `A_μ ≤cx A_ν`. There is an increasing-convex-order version.
+  then `A_μ ≤cx A_ν`. **This part is a known result**: it is a special case of Theorem 5.2 of
+  Bogso, Profeta and Roynette, *Some examples of peacocks in a Markovian set-up*, Séminaire de
+  Probabilités XLIV (2012), doi:10.1007/978-3-642-27461-9_15. The paper gives a self-contained proof
+  (the one formalized in Lean) and an increasing-convex-order version for unequal masses.
 * **C4 (Theorem 3.2).** For `S_0 > 0` the tail condition is necessary for this to hold in all such models.
 * **C5 (Proposition 3.3).** Without monotonicity it fails. In an explicit 4-date martingale tree,
   refining the grid `{2,4}` to `{1,2,3,4}` raises the call price with strike 11 from `0` to `1/16`.
+  So the comparison property studied by Bogso–Profeta–Roynette does not hold for every martingale.
 * **C6–C7 (Corollary 4.1, Theorem 4.2).** For equally spaced grids, right-endpoint averages satisfy
   `R_n ≤cx R_m` iff `m | n`, in the sense that a Black–Scholes model with deterministic volatility
   violates the comparison otherwise. In continuous time,
@@ -26,24 +30,28 @@ Asian prices?
   `c_0 = E(S_T − S_0)^+` is the at-the-money European call. The order `1/n` is optimal
   (Bachelier model), and **C11 (Proposition 4.5)** shows that the constant `c_0/n` itself cannot be
   lowered uniformly over the model class.
-* **C10 (Corollary 4.6).** With a deterministic interest rate `r ≥ 0`, the call statements hold
-  in increasing convex order, with `c_r = E(S_T − S_0)^+`.
+* **C10 (Corollary 4.6).** With a constant interest rate `r` and dividend yield `q`, `r ≥ q`, the
+  call statements hold in increasing convex order, with `c_r = E(S_T − S_0)^+`.
 
 ## Status
 
 | Claim | Complete proof in paper | Lean | Last passing build | Review |
 |---|---|---|---|---|
-| C1 Abel summation (Lemma 2.3) | yes | formalized | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51401409636) | not yet reviewed |
-| C2 Chebyshev step (Lemma 2.4) | yes | formalized (finitely supported laws) | same | not yet reviewed |
-| C3 Main theorem (Theorem 3.1) | yes | formalized for finite random-map trees; general case paper only | same | not yet reviewed |
-| C4 Characterization (Theorem 3.2) | yes | formalized: (ii)⇔(iii) for fair-coin two-point multiplicative trees (`tree_characterization`); statement (i) paper only | same | not yet reviewed |
-| C5 Counterexample (Proposition 3.3) | yes | formalized (exact values) | same | not yet reviewed |
-| C6 Grids (Corollary 4.1) | yes | partial: R_n ≤cx R_m for m∣n formalized in finite trees (`tree_grid_cx_le`); rest paper only | same | not yet reviewed |
-| C7 Sandwich (Theorem 4.2) | yes | paper only | — | not yet reviewed |
-| C8 Explicit rate c_0/n (Corollary 4.3) | yes | paper only | — | not yet reviewed |
-| C9 Optimality of 1/n (Proposition 4.4) | yes | paper only | — | not yet reviewed |
-| C10 Interest rate r ≥ 0 (Corollary 4.6) | yes | paper only | — | not yet reviewed |
-| C11 Constant c_0/n best possible (Proposition 4.5) | yes | paper only | — | not yet reviewed |
+| C1 Abel summation (Lemma 2.3) | yes | formalized (finite sums; exact statement) | [run](https://github.com/OscarCheng1688/option-asian-monitoring-convex-order/actions/runs/51401409636) | checkpoint review of c832917: proof checked, no errors found |
+| C2 Chebyshev step (Lemma 2.4) | yes | formalized (finitely supported laws) | same | checkpoint review of c832917: proof checked, no errors found |
+| C3 Sufficiency theorem (Theorem 3.1; part (a) known, BPR 2012 Thm 5.2) | yes | formalized (finite trees): finite random-map trees; general case paper only | same | checkpoint review of c832917: proof checked, no errors found |
+| C4 Characterization (Theorem 3.2) | yes | formalized (finite trees): (ii)⇔(iii) for fair-coin two-point multiplicative trees (`tree_characterization`); statement (i) paper only | same | checkpoint review of c832917: proof checked, no errors found |
+| C5 Counterexample (Proposition 3.3) | yes | formalized (finite tree, exact values) | same | checkpoint review of c832917: proof checked, no errors found |
+| C6 Grids (Corollary 4.1) | yes | partial: R_n ≤cx R_m for m∣n formalized in finite trees (`tree_grid_cx_le`); rest paper only | same | checkpoint review of c832917: proof checked, no errors found |
+| C7 Sandwich (Theorem 4.2) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
+| C8 Explicit rate c_0/n (Corollary 4.3) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
+| C9 Optimality of 1/n (Proposition 4.4) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
+| C10 Interest rate and dividend yield, r ≥ q (Corollary 4.6) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
+| C11 Constant c_0/n best possible (Proposition 4.5) | yes | paper only | — | checkpoint review of c832917: proof checked, no errors found |
+
+The checkpoint review of commit c832917 found no mathematical errors and asked for a comparison with the
+conditional-monotonicity literature; this comparison is now in Section 1 of the paper (Theorem 3.1(a) is
+known, see above). Later versions have not been reviewed yet.
 
 "Formalized" means zero `sorry`, only the standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`) according to the CI report, and a Lean statement checked against the paper. The exact
