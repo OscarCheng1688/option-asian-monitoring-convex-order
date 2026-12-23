@@ -105,7 +105,8 @@ $2.37$ for every $n$).
 statements of Theorem~\ref{thm:sandwich} and Corollary~\ref{cor:rate} hold in increasing convex
 order.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
-Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, and of Proposition~\ref{prop:cex} are formalized in
+Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, of
+Proposition~\ref{prop:cex}, and of the statement $R_n\cx R_m$ ($m\mid n$) in Corollary~\ref{cor:grids}(a) are formalized in
 Lean~4 (Section~\ref{sec:lean}).
 \end{itemize}
 
@@ -559,7 +560,8 @@ Lemma~\ref{lem:cheb} (C2) & \lean{chebyshev\_step} & finitely supported laws\\
 Theorem~\ref{thm:main} (C3) & \lean{tree\_cx\_le}, \lean{tree\_icx\_le}, \lean{tree\_call\_le}, \lean{key\_estimate}, \lean{call\_subgrad}, \lean{call\_g\_mono}, \lean{example\_hyps} & finite trees, see (i)--(iv)\\
 Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \lean{cex\_fine\_value}, \lean{cex\_coarse\_value}, \lean{cex\_call\_reversed} & full (exact arithmetic)\\
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
-C6--C10 & --- & paper only\\
+Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
+C6 (rest), C7--C11 & --- & paper only\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -596,7 +598,8 @@ the conclusion fails. The values $1/16$ and $0$ are computed exactly.
 (up factor $2$, down factor $\frac12$, up probability $\frac13$) and weights for which all
 hypotheses of \lean{tree\_cx\_le} hold.
 \item[(vii)] Not formalized: Lemmas~\ref{lem:repr}, \ref{lem:lip}, the measure-theoretic versions of
-Theorems~\ref{thm:main} and~\ref{thm:char}, and all of Section~4 (continuous time and grids).
+Theorems~\ref{thm:main} and~\ref{thm:char}, and all of Section~4 (continuous time and grids) except the part of Corollary~\ref{cor:grids}(a)
+described in (ix).
 \item[(viii)] \emph{Characterization.} \lean{tree\_characterization} is the finite-tree form of
 (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}. Let $s_0>0$ and $\mu,\nu\ge0$. The following
 are equivalent:
@@ -618,6 +621,15 @@ $f(x)=|x-T_\mu(0)s_0|$.
 Statement (i) of Theorem~\ref{thm:char} (all of $\mathcal M$) rests on the measure-theoretic
 Theorem~\ref{thm:main} and is not formalized. \lean{tree\_necessity} is an earlier and weaker variant:
 it starts at $S_0=0$ and uses an additive $\pm1$ step.
+\item[(ix)] \emph{Grids.} Let $N\ge1$ and $q\mid N$. \lean{gridR N q} is the weight vector that puts
+mass $q/N$ on each date $q,2q,\dots,N$; it is the weight vector of $R_{N/q}$ on the grid with $N$ steps.
+\lean{gridR\_tail} shows that for $q_1\mid q_2\mid N$ the finer weights $\mu=$\lean{gridR N q$_1$}
+and the coarser weights $\nu=$\lean{gridR N q$_2$} satisfy $D_r\ge0$ for $r<N$ and $D_N=0$.
+This is the computation in the proof of Corollary~\ref{cor:grids}(a) for right endpoints.
+\lean{tree\_grid\_cx\_le} combines it with \lean{tree\_cx\_le}: in every finite random-map tree
+satisfying the hypotheses of (i), $R_{N/q_1}\cx R_{N/q_2}$, tested on $f$ with a nondecreasing
+subgradient. The statement about $L$, parts (b) and (c), and the continuous-time setting are not
+formalized.
 \end{enumerate}
 
 \section{Numerical illustration}
