@@ -22,8 +22,8 @@ Asian prices?
   refining the grid `{2,4}` to `{1,2,3,4}` raises the call price with strike 11 from `0` to `1/16`.
   So the comparison property studied by Bogso–Profeta–Roynette does not hold for every martingale.
 * **C12 (Theorem 3.5).** For *all* martingales (no monotonicity), with `S_0 > 0`, `A_μ ≤cx A_ν`
-  holds iff the masses are equal and `T_ν(k)/T_μ(k)` is nondecreasing in `k` (hazard rate order of the
-  weights), where `T_μ(k) = Σ_{i≥k} μ_i`. In particular `(1/n)Σ_{i≤n} S_i` increases in convex order in `n`
+  holds iff the masses are equal and `T_ν(k)T_μ(l) ≤ T_ν(l)T_μ(k)` for `k < l` (so `T_ν(k)/T_μ(k)` is
+  nondecreasing in `k` while `T_μ(k) > 0`; hazard rate order of the weights), where `T_μ(k) = Σ_{i≥k} μ_i`. In particular `(1/n)Σ_{i≤n} S_i` increases in convex order in `n`
   for every martingale.
 * **C6–C7 (Corollary 4.1, Theorem 4.2).** For equally spaced grids, right-endpoint averages satisfy
   `R_n ≤cx R_m` iff `m | n`, in the sense that a Black–Scholes model with deterministic volatility

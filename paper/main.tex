@@ -38,7 +38,8 @@ necessary for the comparison to hold in all such models. Without monotonicity it
 sufficient, even for Markov martingales: an explicit four-date tree shows that refining the
 monitoring grid $\{2,4\}$ to $\{1,2,3,4\}$ can increase a call price. For general martingales we show that the right condition is the hazard rate
 order of the weights: $A_\mu\cx A_\nu$ holds for every martingale if and only if the masses are equal
-and $\sum_{i\ge k}\nu_i/\sum_{i\ge k}\mu_i$ is nondecreasing in $k$. For equally spaced grids on
+and $\sum_{i\ge k}\nu_i/\sum_{i\ge k}\mu_i$ is nondecreasing in $k$ (in the cross-multiplied
+form $T_\nu(k)T_\mu(l)\le T_\nu(l)T_\mu(k)$, $k<l$, which also covers vanishing tails). For equally spaced grids on
 $[0,T]$, right-endpoint averages decrease in convex order under refinement by an integer factor,
 but not in general when $n>m$ and $m\nmid n$. Calls and puts on the $n$-date (left- or
 right-endpoint) average differ from those on the continuous average by at most $c_0/n$, where $c_0$
@@ -124,7 +125,8 @@ the grids $\{2,4\}\subset\{1,2,3,4\}$, yet the call with strike $11$ on the fine
 $1/16$ and on the coarser average $0$. In particular, the comparison property studied
 in~\cite[Section~5]{BPR12} does not hold for every martingale.
 \item Theorem~\ref{thm:hr} (C12): for \emph{all} martingales (with $S_0>0$), $A_\mu\cx A_\nu$ holds
-if and only if the masses are equal and $T_\nu(k)/T_\mu(k)$ is nondecreasing in $k$, i.e.\ the
+if and only if the masses are equal and $T_\nu(k)T_\mu(l)\le T_\nu(l)T_\mu(k)$ for $k<l$ (that is,
+$T_\nu(k)/T_\mu(k)$ is nondecreasing in $k$ while $T_\mu(k)>0$), i.e.\ the
 normalized weights are ordered in the hazard rate order. Two-valued Markov martingale kernels
 already detect a violation. As a special case, $\frac1n\sum_{i=1}^nS_i$ is increasing in convex order in
 $n$ for every martingale (Remark~\ref{rem:hr}).
