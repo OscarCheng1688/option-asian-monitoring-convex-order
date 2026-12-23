@@ -156,7 +156,7 @@ is also necessary within this model class. The reduction to
 Theorem~\ref{thm:main}(a) is the change of num\'eraire and time reversal of~\cite{EP05}.
 \item Corollary~\ref{cor:float-rate} (C14): in the same model class with c\`adl\`ag paths,
 $F(R_n)\le F(A)\le F(L_n)$ for the continuous average $A$, and both gaps are at most $|\lambda|c_0/n$,
-$c_0=\E(S_T-s_0)^+$.
+$c_0=\E(S_T-s_0)^+$; for $\lambda=1$ this constant is best possible.
 \item Lemmas~\ref{lem:abel} and~\ref{lem:cheb} (C1, C2) and finite-tree versions of
 Theorem~\ref{thm:main}, of the equivalence (ii)$\Leftrightarrow$(iii) in Theorem~\ref{thm:char}, of
 Proposition~\ref{prop:cex}, of the statement $R_n\cx R_m$ ($m\mid n$) in Corollary~\ref{cor:grids}(a), and of
@@ -522,15 +522,21 @@ independent returns in discrete time, where it is elementary. We have not found 
 (a) or (b) stated in~\cite{EP05}. Part (c) shows that the head-sum condition is also necessary; its proof uses only the constant chain and models with a single non-trivial two-point return.
 
 \begin{corollary}[Floating strike, continuous average; C14]\label{cor:float-rate}
-Let $S$ be as in Corollary~\ref{cor:float}(b) and in addition c\`adl\`ag, let $A=\frac1T\int_0^TS_t\,dt$,
+(a) Let $S$ be as in Corollary~\ref{cor:float}(b) and in addition c\`adl\`ag (the assumption
+$(\mathcal M_c)$ is not needed), let $A=\frac1T\int_0^TS_t\,dt$ (pathwise),
 $c_0=\E(S_T-s_0)^+$, $\lambda\in\R$, and let $F$ be as in Corollary~\ref{cor:float}(b). Then for every $n\ge1$
 \[
 0\le F(A)-F(R_n)\le\frac{|\lambda|\,c_0}{n},\qquad 0\le F(L_n)-F(A)\le\frac{|\lambda|\,c_0}{n}.
 \]
+(b) For $\lambda=1$ the constant is best possible: for every $n\ge1$, $s_0>0$ and
+$\varepsilon\in(0,1)$ there are Black--Scholes models with deterministic volatility (so the
+hypotheses of (a) hold) with $c_0>0$ and $F(A)-F(R_n)\ge(1-\varepsilon)c_0/n$, respectively
+$F(L_n)-F(A)\ge(1-\varepsilon)c_0/n$, for $F$ the floating call and for $F$ the floating put.
 \end{corollary}
 
-This is the floating-strike counterpart of Corollary~\ref{cor:rate}, with the order of $R_n$ and
-$L_n$ reversed. We do not know whether the constant $|\lambda|c_0$ is best possible.
+This is the floating-strike counterpart of Corollary~\ref{cor:rate} and
+Proposition~\ref{prop:sharpc}, with the order of $R_n$ and $L_n$ reversed. Whether $|\lambda|c_0$
+is best possible for $\lambda\ne1$ is not addressed here.
 
 \section{Proofs}\label{sec:proofs}
 
@@ -822,10 +828,10 @@ so $\E(\lambda A_\mu-S_N)^+=s_0H_\mu(i)\theta/(2\tau)>s_0H_\nu(i)\theta/(2\tau)=
 contradiction. \qed
 
 \subsection{Proof of Corollary~\ref{cor:float-rate}}
-Since $S\ge0$ is c\`adl\`ag, it is jointly measurable, $A$ is well defined and, by Tonelli,
+Since $S>0$ is c\`adl\`ag, it is jointly measurable, $A$ is well defined and, by Tonelli,
 $\E A=\frac1T\int_0^T\E S_t\,dt=s_0$; also $\E R_n=\E L_n=s_0$ because $\E S_t=s_0\E Z_t=s_0$.
 It suffices to treat the call $F(X)=\E(S_T-\lambda X)^+$: for $X\in\{A,R_n,L_n\}$ we have
-$X\ge0$, $\E X=s_0$, and $(\lambda X-S_T)^+=(S_T-\lambda X)^+-S_T+\lambda X$, so the put value is
+$X>0$ (as $S>0$), $\E X=s_0$, and $(\lambda X-S_T)^+=(S_T-\lambda X)^+-S_T+\lambda X$, so the put value is
 the call value plus the constant $(\lambda-1)s_0$, and both differences in the statement are
 unchanged. If $\lambda\le0$ then $(S_T-\lambda X)^+=S_T+|\lambda|X$ and $F(X)=(1+|\lambda|)s_0$
 for all three $X$, so the claim holds. Let $\lambda>0$.
@@ -833,8 +839,9 @@ for all three $X$, so the claim holds. Let $\lambda>0$.
 \emph{Sandwich.} Fix $n$ and let $k\ge1$. By Corollary~\ref{cor:float}(b)(i) with $(m,n)$ replaced by $(n,kn)$,
 \[F(R_n)\le F(R_{kn})\le F(L_{kn})\le F(L_n).\]
 Each path $t\mapsto S_t$ is c\`adl\`ag, hence bounded on $[0,T]$ with at most countably many
-discontinuities, hence Riemann integrable; so $R_{kn}\to A$ and $L_{kn}\to A$ pointwise as
-$k\to\infty$. Since $0\le(S_T-\lambda X)^+\le S_T$ for $X\ge0$ and $\E S_T=s_0<\infty$, dominated
+discontinuities, hence Riemann integrable, and its Riemann integral equals the pathwise Lebesgue integral defining
+$A$; since the mesh $T/(kn)$ tends to $0$, both the right-endpoint sums $R_{kn}$ and the
+left-endpoint sums $L_{kn}$ converge to $A$ pointwise as $k\to\infty$. Since $0\le(S_T-\lambda X)^+\le S_T$ for $X\ge0$ and $\E S_T=s_0<\infty$, dominated
 convergence gives $F(R_{kn})\to F(A)$ and $F(L_{kn})\to F(A)$. Hence $F(R_n)\le F(A)\le F(L_n)$.
 
 \emph{Rate.} The function $x\mapsto(S_T-\lambda x)^+$ is $\lambda$-Lipschitz and non-increasing, so
@@ -842,7 +849,19 @@ $(S_T-\lambda L_n)^+-(S_T-\lambda R_n)^+\le\lambda(R_n-L_n)^+$ pointwise. As
 $R_n-L_n=(S_T-s_0)/n$,
 \[F(L_n)-F(R_n)\le\frac{\lambda}{n}\E(S_T-s_0)^+=\frac{\lambda c_0}{n}.\]
 Both differences $F(A)-F(R_n)$ and $F(L_n)-F(A)$ are non-negative by the sandwich and their sum is
-$F(L_n)-F(R_n)$, so each is at most $\lambda c_0/n$. \qed
+$F(L_n)-F(R_n)$, so each is at most $\lambda c_0/n$. This proves (a).
+
+\emph{(b)} By the put--call reduction above it suffices to treat the call, $F(X)=\E(S_T-X)^+$. Use
+the two models of the proof of Proposition~\ref{prop:sharpc}, with $0<\delta\le\varepsilon T/(4n)$;
+both have deterministic volatility, so the ratios $Z_{t_k}/Z_{t_{k-1}}$ are independent with mean~$1$,
+and $c_0>0$. In the first model (volatility $\mathbf 1_{(T-\delta,T]}$), $R_n=s_0+(S_T-s_0)/n$, so
+$F(R_n)=\E\big((1-\frac1n)(S_T-s_0)\big)^+=(1-\frac1n)c_0$, and
+$F(A)\ge\E(S_T-s_0)^+-\E|A-s_0|\ge c_0-\frac{\varepsilon c_0}{2n}$ by the estimate
+$\E|A-s_0|\le2\delta c_0/T$ shown there. Hence $F(A)-F(R_n)\ge(1-\frac{\varepsilon}2)\frac{c_0}n$.
+In the second model (volatility $\mathbf 1_{(0,\delta]}$), $L_n=s_0+(1-\frac1n)(S_T-s_0)$, so
+$S_T-L_n=(S_T-s_0)/n$ and $F(L_n)=c_0/n$, while
+$F(A)\le\E|S_T-A|\le\frac1T\int_0^\delta\E|S_T-S_t|\,dt\le\frac{4\delta c_0}T\le\frac{\varepsilon c_0}{n}$.
+Hence $F(L_n)-F(A)\ge(1-\varepsilon)c_0/n$. \qed
 
 \subsection{Proof of Proposition~\ref{prop:bach}}
 Write $\Delta_k=W_{kT/n}-W_{(k-1)T/n}$. Lemma~\ref{lem:abel} gives

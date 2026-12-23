@@ -45,7 +45,7 @@ Asian prices?
   is also necessary.
 * **C14 (Corollary 4.8).** In the same model class with càdlàg paths and the continuous average
   `A = (1/T)∫ S_t dt`: `F(R_n) ≤ F(A) ≤ F(L_n)` for floating-strike calls and puts, and both gaps are
-  at most `|λ| c₀ / n` with `c₀ = E(S_T − s₀)^+`.
+  at most `|λ| c₀ / n` with `c₀ = E(S_T − s₀)^+`; for `λ = 1` this constant is best possible.
 
 ## Status
 
