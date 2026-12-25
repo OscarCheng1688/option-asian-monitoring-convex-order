@@ -153,7 +153,9 @@ Corollary~\ref{cor:rate} hold in increasing convex order.
 puts are ordered in the \emph{reverse} direction: more weight on early dates (larger head sums)
 gives larger prices, and $F(R_m)\le F(R_n)\le F(L_n)\le F(L_m)$ for $m\mid n$; the head-sum condition
 is also necessary within this model class. The reduction to
-Theorem~\ref{thm:main}(a) is the change of num\'eraire and time reversal of~\cite{EP05}.
+Theorem~\ref{thm:main}(a) is the change of num\'eraire and time reversal of~\cite{HW02} (continuous
+averaging, Black--Scholes), extended to discrete averaging in~\cite{VDLDG06} and to exponential
+L\'evy models in~\cite{EP05}.
 \item Corollary~\ref{cor:float-rate} (C14): in the same model class with c\`adl\`ag paths,
 $F(R_n)\le F(A)\le F(L_n)$ for the continuous average $A$, and both gaps are at most $|\lambda|c_0/n$,
 $c_0=\E(S_T-s_0)^+$; for $\lambda=1$ this constant is best possible.
@@ -516,9 +518,14 @@ $H_\mu(N)=H_\nu(N)$ and $H_\mu(k)\le H_\nu(k)$ for $0\le k\le N-1$.
 So for floating strikes the direction is the reverse of Theorem~\ref{thm:main}: moving averaging
 weight to \emph{earlier} dates (larger head sums) increases both floating-strike prices, and
 refining a right-endpoint grid increases them, while refining a left-endpoint grid decreases them. The reduction in the proof (share measure, time
-reversal) is the argument of~\cite[Theorem~3.1]{EP05}, which proves the equivalence of
-floating- and fixed-strike Asian options for exponential L\'evy processes; we use it only for
-independent returns in discrete time, where it is elementary. We have not found the ordering in
+reversal) is the symmetry between floating- and fixed-strike Asian options of
+Henderson and Wojakowski~\cite{HW02} (continuous averaging in the Black--Scholes model), extended
+to discrete averaging by Vanmaele et al.~\cite{VDLDG06} and to exponential L\'evy processes
+in~\cite[Theorem~3.1]{EP05}; we use it only for independent returns in discrete time, where it is
+elementary. As everywhere in this paper the interest rate is zero and there are no dividends
+(equivalently $r=q$, with all prices multiplied by $e^{-rT}$); for $r\ne q$ the effective weights
+$\mu_ie^{-(r-q)(T-t_i)}$ no longer have equal totals and Corollaries~\ref{cor:float}
+and~\ref{cor:float-rate} do not apply directly. We have not found the ordering in
 (a) or (b) stated in~\cite{EP05}. Part (c) shows that the head-sum condition is also necessary; its proof uses only the constant chain and models with a single non-trivial two-point return.
 
 \begin{corollary}[Floating strike, continuous average; C14]\label{cor:float-rate}
@@ -535,8 +542,9 @@ $F(L_n)-F(A)\ge(1-\varepsilon)c_0/n$, for $F$ the floating call and for $F$ the 
 \end{corollary}
 
 This is the floating-strike counterpart of Corollary~\ref{cor:rate} and
-Proposition~\ref{prop:sharpc}, with the order of $R_n$ and $L_n$ reversed. Whether $|\lambda|c_0$
-is best possible for $\lambda\ne1$ is not addressed here.
+Proposition~\ref{prop:sharpc}, with the order of $R_n$ and $L_n$ reversed. It assumes zero interest
+rate and no dividends (or $r=q$, prices multiplied by $e^{-rT}$); the case $r\ne q$ is not covered.
+Whether $|\lambda|c_0$ is best possible for $\lambda\ne1$ is not addressed here.
 
 \section{Proofs}\label{sec:proofs}
 
@@ -903,7 +911,7 @@ Proposition~\ref{prop:cex} (C5) & \lean{cex\_hyps}, \lean{cex\_not\_monotone}, \
 Theorem~\ref{thm:char} (C4) & \lean{tree\_characterization}, \lean{tree\_necessity\_mass}, \lean{tree\_necessity\_pos}, \lean{V\_above\_gen}, \lean{tree\_necessity} & (ii)$\Leftrightarrow$(iii) for fair-coin trees, see (viii)\\
 Corollary~\ref{cor:grids}(a) (C6) & \lean{gridR\_tail}, \lean{tree\_grid\_cx\_le}, \lean{gridR\_partial}, \lean{gridR\_total} & $R_n\cx R_m$ in finite trees, see (ix)\\
 Theorem~\ref{thm:hr} (C12) & \lean{tree\_hr\_cx\_le\_gen}, \lean{hr\_necessity\_core}, \lean{nec\_payoff}, \lean{exists\_mul\_eq}, \lean{hr\_necessity\_example}, \lean{key\_hr\_gen}, \lean{V\_flat}, \lean{hr\_gen\_example\_weights}, \lean{tree\_hr\_cx\_le}, \lean{key\_hr}, \lean{M\_nonneg}, \lean{V\_id}, \lean{hr\_example\_weights}, \lean{hr\_example\_tree}, \lean{scale\_step}, \lean{uniform\_tail\_ratio}, \lean{scale\_step\_example} & (iii)$\Rightarrow$(i) in finite trees; two-increment core of (ii)$\Rightarrow$(iii); see (x)\\
-C6 (rest), C7--C11, C13 & --- & paper only\\
+C6 (rest), C7--C11, C13, C14 & --- & paper only\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1034,7 +1042,9 @@ check, not evidence used in any proof.
 As a consistency check of Corollary~\ref{cor:float}(a) (not part of its proof),
 \texttt{numerics/floating\_check.py} computes floating-strike calls and puts exactly by enumeration for
 i.i.d.\ three-point mean-one returns, $N\in\{2,\dots,5\}$, $\lambda\in\{0.5,1,1.5\}$ and $188$ random
-pairs of weights with $H_\mu\le H_\nu$ and equal totals; no violation of the inequality was found.
+pairs of weights with $H_\mu\le H_\nu$ and equal totals (random seed $1$); no violation of the
+inequality was found. The script covers only i.i.d.\ returns, whereas Corollary~\ref{cor:float}(a)
+allows the returns to have different distributions.
 
 \section{Limitations and open questions}
 \begin{enumerate}
@@ -1049,8 +1059,9 @@ comparison theorems for one-dimensional SDEs. We have not verified the needed hy
 $(3+\sqrt3)/2$ times the true error, and $4/\sqrt3$ times asymptotically (Proposition~\ref{prop:bach}). A sharp
 constant for general strikes and models is not addressed.
 \item Floating-strike Asian payoffs $(S_T-\lambda A)^+$ are not functions of $A$ alone. They are
-covered only for independent returns (Corollary~\ref{cor:float}); what holds beyond independent
-returns (e.g.\ an analogue of Theorem~\ref{thm:hr}) is open here.
+covered only for independent returns and zero interest rate without dividends, or $r=q$
+(Corollaries~\ref{cor:float} and~\ref{cor:float-rate}); the case $r\ne q$ and what holds beyond
+independent returns (e.g.\ an analogue of Theorem~\ref{thm:hr}) are open here.
 \end{enumerate}
 
 \begin{thebibliography}{99}
@@ -1076,9 +1087,15 @@ and lookback options}, Stochastic Process.\ Appl.\ 115 (2005), 31--40, doi:10.10
 \bibitem{EY18} C.-O.~Ewald, M.~Yor, \emph{On peacocks and lyrebirds: Australian options, Brownian
 bridges, and the average of submartingales}, Math.\ Finance 28 (2018), no.~2, 536--549,
 doi:10.1111/mafi.12144.
+\bibitem{HW02} V.~Henderson, R.~Wojakowski, \emph{On the equivalence of floating- and
+fixed-strike Asian options}, J.\ Appl.\ Probab.\ 39(2) (2002) 391--394,
+doi:10.1017/s0021900200022592.
 \bibitem{HPRY11} F.~Hirsch, C.~Profeta, B.~Roynette, M.~Yor, \emph{Peacocks and Associated
 Martingales, with Explicit Constructions}, Bocconi \& Springer Series 3, Springer, Milan, 2011,
 doi:10.1007/978-88-470-1908-9.
+\bibitem{VDLDG06} M.~Vanmaele, G.~Deelstra, J.~Liinev, J.~Dhaene, M.~J.~Goovaerts, \emph{Bounds for
+the price of discrete arithmetic Asian options}, J.\ Comput.\ Appl.\ Math.\ 185(1) (2006) 51--90,
+doi:10.1016/j.cam.2005.01.027.
 \end{thebibliography}
 
 \end{document}
